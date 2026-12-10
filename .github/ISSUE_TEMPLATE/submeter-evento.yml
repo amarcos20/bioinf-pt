@@ -1,0 +1,51 @@
+name: Submeter evento
+description: Propõe um evento, formação, bolsa ou novidade para a agenda do Bioinf.pt
+title: "[Evento] "
+labels: ["submissão"]
+body:
+  - type: input
+    id: titulo
+    attributes:
+      label: Título
+      placeholder: "Ex.: Workshop de Nextflow e Pipelines Genómicos"
+    validations:
+      required: true
+  - type: dropdown
+    id: categoria
+    attributes:
+      label: Categoria
+      options: [Evento, Formação, Novidade, Bolsa]
+    validations:
+      required: true
+  - type: input
+    id: data
+    attributes:
+      label: Data(s) e prazo de inscrição
+      placeholder: "Ex.: 12 fev 2027 · inscrições até 1 fev"
+    validations:
+      required: true
+  - type: input
+    id: local
+    attributes:
+      label: Local
+      placeholder: "Porto · Presencial / Online"
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte / instituição
+    validations:
+      required: true
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo (2 linhas)
+      description: O que é, para quem é, e o que se aprende/ganha.
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link oficial
+      placeholder: "https://…"
