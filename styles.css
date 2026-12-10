@@ -136,7 +136,9 @@ a{color:inherit}
   .footer-grid{grid-template-columns:1fr 1fr}
 }
 @media (max-width:640px){
-  .topnav a{display:none}
+  .topbar-inner{flex-wrap:wrap;gap:10px 18px;padding:12px 24px}
+  .topnav{gap:16px;margin-left:0;flex-wrap:wrap}
+  .topnav a{font-size:.88rem}
   .masthead{padding-top:44px}
   .entry{grid-template-columns:1fr;gap:10px}
   .entry-thumb{display:none}
