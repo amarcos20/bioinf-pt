@@ -2,10 +2,35 @@ const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades:
 const STORAGE_KEY = "bioinf-pt-submissions";
 const NEWSLETTER_KEY = "bioinf-pt-newsletter";
 
-const seedItems = Array.isArray(window.BIOINF_ITEMS) ? window.BIOINF_ITEMS : [];
+let seedItems = [];
 let submissions = [];
 try { submissions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { submissions = []; }
-let items = [...submissions, ...seedItems];
+let items = [...submissions];
+
+function dateLabelOf(it) {
+  if (it.dateLabel) return it.dateLabel;
+  if (!it.date) return "";
+  const d = new Date(it.date + "T12:00:00");
+  return isNaN(d) ? it.date : d.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
+}
+function normalize(list) {
+  return (Array.isArray(list) ? list : [])
+    .filter((it) => it && it.published !== false)
+    .map((it) => ({ ...it, dateLabel: dateLabelOf(it), details: it.details || it.summary || "" }));
+}
+
+async function loadItems() {
+  try {
+    const res = await fetch("data/items.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    seedItems = normalize(await res.json());
+  } catch {
+    seedItems = [];
+    grid.innerHTML = '<p class="empty">Não foi possível carregar a agenda. Recarrega a página ou vê o repositório no GitHub.</p>';
+  }
+  items = [...normalize(submissions), ...seedItems];
+  render();
+}
 
 const grid = document.getElementById("cardsGrid");
 const emptyState = document.getElementById("emptyState");
@@ -149,4 +174,4 @@ document.getElementById("newsletterForm").addEventListener("submit", (e) => {
   e.target.reset();
 });
 
-render();
+loadItems();

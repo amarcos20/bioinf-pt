@@ -1,0 +1,75 @@
+# Pages CMS — edição de conteúdos sem código.
+# Entra em https://app.pagescms.org com a conta GitHub amarcos20,
+# instala a app só neste repositório e edita a "Agenda".
+# Cada gravação é um commit; o GitHub Pages atualiza o site em 1–2 minutos.
+media:
+  input: assets
+  output: assets
+
+content:
+  - name: agenda
+    label: Agenda (eventos, formações, novidades, bolsas)
+    type: file
+    path: data/items.json
+    list: true
+    fields:
+      - name: id
+        label: Identificador único
+        type: string
+        required: true
+        pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
+        description: "Slug sem espaços nem acentos, ex.: workshop-nextflow-porto. Não repetir."
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: category
+        label: Categoria
+        type: select
+        required: true
+        options:
+          values:
+            - { value: eventos, label: Evento }
+            - { value: formacoes, label: Formação }
+            - { value: novidades, label: Novidade }
+            - { value: bolsas, label: Bolsa }
+      - name: date
+        label: Data (início ou prazo)
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: dateLabel
+        label: Texto da data (opcional)
+        type: string
+        description: "Ex.: «10–11 dez 2026» ou «Prazo: 17 dez 2026». Se ficar vazio, é gerado a partir da data."
+      - name: location
+        label: Local
+        type: string
+        required: true
+        description: "Ex.: Porto · Presencial, Lisboa · Híbrido, Online."
+      - name: summary
+        label: Resumo (2 linhas)
+        type: text
+        required: true
+      - name: details
+        label: Detalhes (modal)
+        type: text
+        description: "Texto completo ao clicar no cartão. Se ficar vazio, usa o resumo."
+      - name: source
+        label: Fonte / instituição
+        type: string
+        required: true
+      - name: url
+        label: Link oficial
+        type: string
+        description: "Página oficial de inscrição ou da fonte (https://…)."
+      - name: badge
+        label: Destaque (opcional)
+        type: string
+        description: "Ex.: Últimos dias, A decorrer, Novo."
+      - name: published
+        label: Publicado no site
+        type: boolean
+        default: true
+        description: "Desativa para manter como rascunho (não aparece no site)."

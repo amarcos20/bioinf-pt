@@ -21,16 +21,28 @@ python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
-Também funciona abrindo `index.html` diretamente (os dados estão em `data/items.js`, sem fetch).
+A agenda é carregada de `data/items.json`, por isso usa um servidor local (abrir o ficheiro diretamente pode bloquear o carregamento).
 
 ## Publicar (GitHub Pages)
 
 O workflow `.github/workflows/pages.yml` publica o site automaticamente a cada push para `main`.
 Ativa uma vez em **Settings → Pages → Source: GitHub Actions**.
 
-## Editar a agenda
+## Editar a agenda sem código (Pages CMS)
 
-A fonte única de dados é [`data/items.js`](data/items.js) (`window.BIOINF_ITEMS`). Cada item:
+1. Entra em [app.pagescms.org](https://app.pagescms.org) e faz **Sign in with GitHub** (conta `amarcos20`).
+2. Instala a app do Pages CMS **só neste repositório** (`bioinf-pt`).
+3. Abre **Agenda** e usa **New entry**: preenche título, categoria, data, local, resumo, fonte e link — sem tocar em código.
+4. **Save** = um commit automático; o GitHub Pages atualiza o site em 1–2 minutos.
+5. Para guardar sem publicar, desativa **Publicado no site** (fica rascunho).
+
+A configuração do editor está em [`.pages.yml`](.pages.yml). Colaboradores podem ser convidados por e-mail, sem conta GitHub.
+
+Alternativas sem CMS: usar o botão **+ Submeter Evento** no site (gera uma issue para revisão) ou pedir ao Muse para adicionar o conteúdo.
+
+### Editar a agenda em código
+
+A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
 
 ```js
 {
