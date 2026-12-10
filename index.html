@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bioinf.pt — Bioinformática e Biologia Computacional em Portugal</title>
+  <meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de Bioinformática e Biologia Computacional em Portugal, num só lugar." />
+  <meta property="og:title" content="Bioinf.pt" />
+  <meta property="og:description" content="Eventos, formações e ciência computacional num só lugar." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#" aria-label="Bioinf.pt — início">
+        <img class="brand-icon" src="assets/logo-icon.png" alt="" />
+        <span class="brand-text">Bioinf<span class="brand-dot">.</span><span class="brand-pt">pt</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#agenda">Agenda</a>
+        <a href="#agenda" data-nav-filter="formacoes">Formações</a>
+        <a href="#agenda" data-nav-filter="novidades">Novidades</a>
+        <a href="#fontes">Fontes</a>
+      </nav>
+      <button class="btn btn-primary" id="openSubmit" type="button">+ Submeter Evento</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="badge"><span class="badge-dot" aria-hidden="true"></span> O ponto de encontro da Bioinformática em Portugal</p>
+        <h1>Eventos, formações e ciência computacional num só lugar.</h1>
+        <p class="hero-sub">Curadoria independente de workshops, conferências, escolas e oportunidades em Bioinformática e Biologia Computacional — do Porto a Lisboa, de Aveiro a Braga, e também online.</p>
+
+        <div class="search-box" role="search">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" placeholder="Pesquisar por cidade, tema ou instituição — ex.: Porto, Nextflow, genómica…" aria-label="Pesquisar eventos e formações" />
+          <button class="btn btn-primary" id="searchBtn" type="button">Pesquisar</button>
+        </div>
+
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por categoria">
+          <button class="chip is-active" type="button" data-filter="todos">Todos</button>
+          <button class="chip" type="button" data-filter="eventos">Eventos</button>
+          <button class="chip" type="button" data-filter="formacoes">Formações</button>
+          <button class="chip" type="button" data-filter="novidades">Novidades</button>
+          <button class="chip" type="button" data-filter="bolsas">Bolsas</button>
+        </div>
+
+        <p class="hero-meta"><span id="resultCount"></span> · Atualizado a 10 de dezembro de 2026 · Projeto comunitário independente</p>
+      </div>
+    </section>
+
+    <section class="section" id="agenda">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Agenda e oportunidades</h2>
+            <p>Selecionadas a partir de fontes portuguesas e europeias. Confirma sempre prazos e inscrições na fonte oficial.</p>
+          </div>
+          <label class="sort-label">Ordenar
+            <select id="sortSelect" aria-label="Ordenar resultados">
+              <option value="date">Data mais próxima</option>
+              <option value="title">Título (A–Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid" id="cardsGrid"></div>
+        <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou categoria — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="fontes">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Fontes que seguimos</h2>
+            <p>Agregamos e referenciamos — não substituímos as páginas oficiais de cada iniciativa.</p>
+          </div>
+        </div>
+        <div class="sources">
+          <a class="source-card" href="https://events.biodata.pt/event/20/timetable/" target="_blank" rel="noopener">
+            <strong>BioData.pt / ELIXIR Portugal</strong>
+            <span>Infraestrutura nacional de dados biológicos e eventos da comunidade.</span>
+            <span class="source-link">events.biodata.pt →</span>
+          </a>
+          <a class="source-card" href="https://observador.pt/" target="_blank" rel="noopener">
+            <strong>Observador</strong>
+            <span>Referência de imprensa para novidades de ciência e tecnologia em Portugal.</span>
+            <span class="source-link">observador.pt →</span>
+          </a>
+          <a class="source-card" href="https://tess.elixir-europe.org/nodes/portugal" target="_blank" rel="noopener">
+            <strong>ELIXIR TeSS — Portugal</strong>
+            <span>Catálogo europeu de formação em ciências da vida, filtrável por Portugal.</span>
+            <span class="source-link">tess.elixir-europe.org →</span>
+          </a>
+          <a class="source-card" href="https://www.biopolis.pt/en/news-and-events/dna-metabarcoding-how-to-analyze-next-generation-sequencing-data-for-biodiversity-monitoring/" target="_blank" rel="noopener">
+            <strong>BIOPOLIS / CIBIO</strong>
+            <span>Cursos e workshops de bioinformática aplicada à biodiversidade, no Porto/Vairão.</span>
+            <span class="source-link">biopolis.pt →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="newsletter">
+        <p class="badge badge-light"><span class="badge-dot" aria-hidden="true"></span> Quinzenal · Sem spam</p>
+        <h2>Recebe a agenda quinzenal no teu e-mail.</h2>
+        <p>Os próximos eventos, formações com inscrições abertas e prazos a terminar — em dois minutos de leitura.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="o.teu@email.pt" required aria-label="Endereço de e-mail" />
+          <button class="btn btn-primary" type="submit">Subscrever</button>
+        </form>
+        <p class="newsletter-ok" id="newsletterOk" hidden>Obrigado! A subscrição ficou registada neste navegador (demonstração). Liga um serviço de e-mail para envios reais — vê o README.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img class="footer-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
+        <p>Projeto comunitário independente, feito em Portugal, para quem trabalha e estuda Bioinformática e Biologia Computacional.</p>
+      </div>
+      <div>
+        <h3>Portal</h3>
+        <a href="#agenda">Agenda</a>
+        <a href="#fontes">Fontes</a>
+        <button class="linklike footer-link" id="footerSubmit" type="button">Submeter evento</button>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <a href="https://observador.pt/" target="_blank" rel="noopener">Observador</a>
+        <a href="https://events.biodata.pt/event/20/timetable/" target="_blank" rel="noopener">BioData.pt</a>
+        <a href="https://tess.elixir-europe.org/nodes/portugal" target="_blank" rel="noopener">ELIXIR TeSS</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
+        <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">GitHub</a>
+        <p class="footer-note">Sem afiliação oficial às instituições referenciadas.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">© 2026 Bioinf.pt · Feito em Portugal · <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">Código aberto no GitHub</a></div>
+  </footer>
+
+  <dialog class="modal" id="detailModal" aria-labelledby="detailTitle">
+    <button class="modal-close" id="detailClose" type="button" aria-label="Fechar">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
+    <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
+    <h2 id="submitTitle">Submeter evento</h2>
+    <p class="modal-sub">Preenche os dados essenciais. O cartão aparece de imediato na grelha (guardado neste navegador); para publicação permanente, abre também uma issue no GitHub.</p>
+    <form id="submitForm" class="submit-form">
+      <label>Título <input name="title" required placeholder="Ex.: Workshop de Nextflow e Pipelines Genómicos" /></label>
+      <div class="form-row">
+        <label>Categoria
+          <select name="category" required>
+            <option value="eventos">Evento</option>
+            <option value="formacoes">Formação</option>
+            <option value="novidades">Novidade</option>
+            <option value="bolsas">Bolsa</option>
+          </select>
+        </label>
+        <label>Data <input name="date" type="date" required /></label>
+      </div>
+      <div class="form-row">
+        <label>Local <input name="location" required placeholder="Porto · Presencial / Online" /></label>
+        <label>Fonte / instituição <input name="source" required placeholder="Ex.: FCUP, BioData.pt…" /></label>
+      </div>
+      <label>Resumo (2 linhas) <textarea name="summary" rows="3" required placeholder="O que é, para quem é, e o que se aprende."></textarea></label>
+      <label>Link oficial <input name="url" type="url" placeholder="https://…" /></label>
+      <div class="form-actions">
+        <button class="btn btn-ghost" type="button" id="submitCancel">Cancelar</button>
+        <button class="btn btn-primary" type="submit">Adicionar à agenda</button>
+      </div>
+      <p class="form-note" id="submitNote" hidden>Adicionado! <a id="issueLink" href="#" target="_blank" rel="noopener">Abrir issue no GitHub para revisão editorial →</a></p>
+    </form>
+  </dialog>
+
+  <script src="data/items.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
