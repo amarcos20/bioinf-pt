@@ -163,3 +163,6 @@ a{color:inherit}
   .modal{padding:28px 22px}
   .footer-grid{grid-template-columns:1fr}
 }
+
+/* Páginas de secção: o título já está no masthead */
+body:not([data-view="inicio"]) #sectionTitle{display:none}
