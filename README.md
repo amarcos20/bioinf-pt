@@ -1,6 +1,6 @@
 # Bioinf.pt
 
-Portal web leve e minimalista, em Português de Portugal, que agrega **eventos, formações, bolsas e novidades** de Bioinformática e Biologia Computacional em Portugal.
+Portal web leve e minimalista, em Português de Portugal, que agrega **eventos, formações, bolsas, carreiras e novidades** de Bioinformática e Biologia Computacional em Portugal. O desenho segue um registo editorial (masthead, história em destaque e agenda em lista), com capas geométricas geradas a partir do motivo do logótipo.
 
 ![Bioinf.pt](assets/logo-wordmark.png)
 
@@ -47,7 +47,7 @@ A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
 ```js
 {
   id: "slug-unico",
-  category: "eventos" | "formacoes" | "novidades" | "bolsas",
+  category: "eventos" | "formacoes" | "novidades" | "bolsas" | "carreiras",
   title: "…", date: "2027-02-12", dateLabel: "12 fev 2027",
   location: "Porto · Presencial", summary: "Resumo de 2 linhas.",
   details: "Texto completo do modal.",

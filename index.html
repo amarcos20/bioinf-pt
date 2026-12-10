@@ -24,6 +24,7 @@
       <nav class="topnav" aria-label="Navegação principal">
         <a href="#agenda">Agenda</a>
         <a href="#agenda" data-nav-filter="formacoes">Formações</a>
+        <a href="#agenda" data-nav-filter="carreiras">Carreiras</a>
         <a href="#agenda" data-nav-filter="novidades">Novidades</a>
         <a href="#fontes">Fontes</a>
         <button class="btn-dark" id="openSubmit" type="button">Submeter evento</button>
@@ -69,6 +70,7 @@
         <button class="chip" type="button" data-filter="formacoes">Formações</button>
         <button class="chip" type="button" data-filter="novidades">Novidades</button>
         <button class="chip" type="button" data-filter="bolsas">Bolsas</button>
+        <button class="chip" type="button" data-filter="carreiras">Carreiras</button>
       </div>
       <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
       <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou categoria — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
@@ -90,8 +92,8 @@
             <p>Workshops e cursos sobre métodos e ferramentas: pipelines genómicos, gestão de dados FAIR, inteligência artificial aplicada à saúde.</p>
           </div>
           <div>
-            <h3>Oportunidades</h3>
-            <p>Bolsas, prazos e novidades que afetam quem trabalha na área, sempre com a fonte oficial para confirmar detalhes e inscrições.</p>
+            <h3>Oportunidades e carreiras</h3>
+            <p>Bolsas, vagas de investigação e prazos que afetam quem trabalha na área em Portugal, sempre com a fonte oficial para confirmar detalhes e candidaturas.</p>
           </div>
         </div>
       </div>
@@ -105,6 +107,7 @@
         <li><a href="https://observador.pt/" target="_blank" rel="noopener"><span class="source-name">Observador</span><span class="source-desc">Referência de imprensa para novidades de ciência e tecnologia</span><span class="source-arrow">↗</span></a></li>
         <li><a href="https://tess.elixir-europe.org/nodes/portugal" target="_blank" rel="noopener"><span class="source-name">ELIXIR TeSS — Portugal</span><span class="source-desc">Catálogo europeu de formação em ciências da vida</span><span class="source-arrow">↗</span></a></li>
         <li><a href="https://www.biopolis.pt/en/news-and-events/dna-metabarcoding-how-to-analyze-next-generation-sequencing-data-for-biodiversity-monitoring/" target="_blank" rel="noopener"><span class="source-name">BIOPOLIS / CIBIO</span><span class="source-desc">Cursos de bioinformática aplicada à biodiversidade, no Porto/Vairão</span><span class="source-arrow">↗</span></a></li>
+        <li><a href="https://euraxess.ec.europa.eu/jobs/478502" target="_blank" rel="noopener"><span class="source-name">EURAXESS</span><span class="source-desc">Portal europeu de vagas de investigação — a principal fonte de concursos em Portugal</span><span class="source-arrow">↗</span></a></li>
       </ul>
     </section>
 
@@ -169,6 +172,7 @@
             <option value="formacoes">Formação</option>
             <option value="novidades">Novidade</option>
             <option value="bolsas">Bolsa</option>
+            <option value="carreiras">Carreira / oportunidade</option>
           </select>
         </label>
         <label>Data <input name="date" type="date" required /></label>

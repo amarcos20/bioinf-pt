@@ -8,7 +8,7 @@ media:
 
 content:
   - name: agenda
-    label: Agenda (eventos, formações, novidades, bolsas)
+    label: Agenda (eventos, formações, novidades, bolsas, carreiras)
     type: file
     path: data/items.json
     list: true
@@ -33,6 +33,7 @@ content:
             - { value: formacoes, label: Formação }
             - { value: novidades, label: Novidade }
             - { value: bolsas, label: Bolsa }
+            - { value: carreiras, label: Carreira / oportunidade }
       - name: date
         label: Data (início ou prazo)
         type: date

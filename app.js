@@ -1,4 +1,4 @@
-const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades: "Novidade", bolsas: "Bolsa" };
+const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades: "Novidade", bolsas: "Bolsa", carreiras: "Carreira" };
 const STORAGE_KEY = "bioinf-pt-submissions";
 const NEWSLETTER_KEY = "bioinf-pt-newsletter";
 
@@ -70,7 +70,9 @@ function coverSVG(item) {
 }
 
 function kickerHTML(it) {
-  return `<span class="entry-kicker"><span class="${tagClass(it)}">${esc(CATEGORY_LABELS[it.category] || it.category)}</span>${it.badge ? `<span class="badge-urgent">${esc(it.badge)}</span>` : ""}</span>`;
+  const label = CATEGORY_LABELS[it.category] || it.category;
+  const badge = it.badge && normalize(it.badge) !== normalize(label) ? `<span class="badge-urgent">${esc(it.badge)}</span>` : "";
+  return `<span class="entry-kicker"><span class="${tagClass(it)}">${esc(label)}</span>${badge}</span>`;
 }
 
 function filteredItems() {

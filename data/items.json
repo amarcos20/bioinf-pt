@@ -42,7 +42,7 @@
     "published": true
   },
   {
-    "badge": "Novidade",
+    "badge": "",
     "category": "novidades",
     "date": "2026-12-10",
     "dateLabel": "Referência contínua",
@@ -81,6 +81,48 @@
     "summary": "Aprendizagem automática com dados clínicos e genómicos: validação, explicabilidade e privacidade, com estudos de caso portugueses.",
     "title": "Escola de Verão em IA Aplicada à Saúde",
     "url": "",
+    "published": true
+  },
+  {
+    "id": "champalimaud-senior-computational-biologist",
+    "title": "Senior Computational Biologist — Fundação Champalimaud",
+    "category": "carreiras",
+    "date": "2027-02-01",
+    "dateLabel": "Candidaturas abertas · até preencher a vaga",
+    "location": "Lisboa · Presencial",
+    "summary": "O Cancer Dormancy & Immunity Lab procura um biólogo computacional sénior (PhD) para liderar análises de transcriptómica single-cell e espacial sobre metástases hepáticas.",
+    "details": "Posição de investigação a tempo inteiro no Champalimaud Centre for the Unknown, em Lisboa, no laboratório de Ana Luísa Correia, com financiamento AACR Trailblazer. O trabalho cruza transcriptómica single-cell e espacial e genómica funcional para estudar interações neuro-imunes e neuro-estromais na formação de metástases no fígado, em colaboração estreita com colegas experimentais. Requisitos: PhD em Biologia Computacional, Bioinformática, Ciência de Computadores ou área afim; programação forte em Python e/ou R; experiência em dados single-cell/espaciais. Duração inicial de 12 meses, renovável. Candidaturas abertas desde 29 de outubro de 2026 e aceites até a vaga ser preenchida (referência CompBiologist_Correia_Oct2026). Entrada verificada na página oficial a 10 de dezembro de 2026.",
+    "source": "Fundação Champalimaud",
+    "url": "https://www.fchampalimaud.org/offers/senior-computational-biologist-0",
+    "badge": "PhD",
+    "published": true
+  },
+  {
+    "id": "ceb-uminho-victuai-doutorado-2026",
+    "title": "Investigador doutorado em Ciências da Computação e Informação (VictuAI) — CEB/UMinho",
+    "category": "carreiras",
+    "date": "2026-12-18",
+    "dateLabel": "Candidaturas até 18 dez 2026",
+    "location": "Braga · Presencial",
+    "summary": "Contrato de trabalho a termo incerto para doutorado no Centro de Engenharia Biológica da Universidade do Minho, em IA e mineração de textos aplicados à saúde (projeto VictuAI).",
+    "details": "Recrutamento de 1 doutorado(a) em Ciências da Computação e Informação, em contrato a termo incerto, no âmbito do projeto VictuAI – Inteligência Artificial para o ciclo de vida dos suplementos alimentares (NORTE2030-FEDER-02303300). O trabalho inclui ferramentas de mineração de textos regulamentares, técnicos e científicos, algoritmos e modelos de IA para alertas e suporte à decisão e uma plataforma computacional de nutrivigilância. Candidaturas por e-mail para jobs@ceb.uminho.pt até 18 de dezembro de 2026, com a referência CTTI-PI-59/26-CEB(1). Entrada verificada no portal de emprego do CEB a 10 de dezembro de 2026.",
+    "source": "CEB · Universidade do Minho (EURAXESS)",
+    "url": "https://euraxess.ec.europa.eu/jobs/482907",
+    "badge": "Últimos dias",
+    "published": true
+  },
+  {
+    "id": "euraxess-portugal-guia",
+    "title": "Onde encontrar vagas de investigação em Portugal: EURAXESS e concursos FCT",
+    "category": "carreiras",
+    "date": "2026-12-10",
+    "dateLabel": "Guia permanente",
+    "location": "Portugal · Online",
+    "summary": "A maioria dos concursos de bolsas e contratos de investigação em bioinformática em Portugal é publicada no EURAXESS e nos portais das instituições — este guia aponta para as fontes certas.",
+    "details": "Para carreiras em bioinformática e biologia computacional em Portugal, as fontes a seguir são: EURAXESS (portal europeu onde universidades e centros portugueses publicam bolsas e contratos), os portais de emprego científico de cada instituição (ex.: CEB/UMinho, i3S, ITQB NOVA, Instituto Gulbenkian de Ciência, Fundação Champalimaud) e os concursos da FCT (bolsas de doutoramento e projetos). Regra prática: confirma sempre o prazo e os requisitos no edital oficial antes de te candidatares — as entradas do Bioinf.pt resumem e ligam para a fonte. Entrada de referência editorial.",
+    "source": "EURAXESS · FCT",
+    "url": "https://euraxess.ec.europa.eu/jobs/478502",
+    "badge": "",
     "published": true
   }
 ]
