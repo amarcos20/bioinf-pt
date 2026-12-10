@@ -43,8 +43,34 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "
 const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 function tagClass(item) {
-  if (item.category === "novidades" || item.category === "bolsas") return "tag-red";
-  return "tag-green";
+  if (item.category === "novidades" || item.category === "bolsas") return "cat-red";
+  return "cat";
+}
+
+/* Capa editorial gerada: padrão geométrico determinístico a partir do id
+   (motivo de blocos do logótipo, em verde/vermelho/cinzento sobre papel). */
+function coverSVG(item) {
+  let h = 2166136261;
+  const s = String(item.id || item.title || "");
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return ((h >>> 0) % 1000) / 1000; };
+  const cols = 14, rows = 10, cw = 400 / cols, ch = 300 / rows;
+  let cells = "";
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const r = rnd();
+    const helix = Math.abs(x - (cols / 2 + Math.sin(y * 0.9) * 3.2)) < 1.6;
+    let fill = null;
+    if (helix && r > 0.25) fill = r > 0.82 ? "#C22F2F" : "#0B6B4F";
+    else if (r > 0.93) fill = "#C22F2F";
+    else if (r > 0.86) fill = "#0B6B4F";
+    else if (r > 0.78) fill = "#D8D8D2";
+    if (fill) cells += `<rect x="${(x * cw).toFixed(1)}" y="${(y * ch).toFixed(1)}" width="${(cw - 3).toFixed(1)}" height="${(ch - 3).toFixed(1)}" fill="${fill}"/>`;
+  }
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração geométrica de ${esc(item.title)}"><rect width="400" height="300" fill="#FAFAF8"/>${cells}</svg>`;
+}
+
+function kickerHTML(it) {
+  return `<span class="entry-kicker"><span class="${tagClass(it)}">${esc(CATEGORY_LABELS[it.category] || it.category)}</span>${it.badge ? `<span class="badge-urgent">${esc(it.badge)}</span>` : ""}</span>`;
 }
 
 function filteredItems() {
@@ -62,27 +88,49 @@ function filteredItems() {
   return list;
 }
 
+const featuredEl = document.getElementById("featured");
+const featuredSection = document.getElementById("featuredSection");
+
 function render() {
   const list = filteredItems();
-  resultCount.textContent = list.length === 1 ? "1 resultado" : `${list.length} resultados`;
+  resultCount.textContent = list.length === 1 ? "1 entrada" : `${list.length} entradas`;
   emptyState.hidden = list.length > 0;
-  grid.innerHTML = list.map((it) => `
-    <button class="card" type="button" data-id="${esc(it.id)}" aria-label="Ver detalhes: ${esc(it.title)}">
-      <span class="card-top">
-        <span class="tag ${tagClass(it)}">${esc(CATEGORY_LABELS[it.category] || it.category)}</span>
-        ${it.badge ? `<span class="tag tag-red">${esc(it.badge)}</span>` : ""}
-        ${it.userSubmitted ? `<span class="tag tag-neutral">Submetido por ti</span>` : ""}
+
+  const showFeatured = activeFilter === "todos" && !searchInput.value.trim() && sortSelect.value === "date" && list.length > 0;
+  let rest = list;
+  if (showFeatured) {
+    const f = list[0];
+    rest = list.slice(1);
+    featuredSection.hidden = false;
+    featuredEl.innerHTML = `
+      <button class="featured" type="button" data-id="${esc(f.id)}" aria-label="Em destaque: ${esc(f.title)}">
+        <span>
+          ${kickerHTML(f)}
+          <h2>${esc(f.title)}</h2>
+          <p>${esc(f.summary)}</p>
+          <span class="entry-meta"><strong>${esc(f.dateLabel)}</strong> · ${esc(f.location)} · ${esc(f.source)}</span>
+          <span class="readmore">Ler detalhes →</span>
+        </span>
+        <span class="featured-cover">${coverSVG(f)}</span>
+      </button>`;
+    featuredEl.querySelector(".featured").addEventListener("click", () => openDetail(f.id));
+  } else {
+    featuredSection.hidden = true;
+    featuredEl.innerHTML = "";
+  }
+
+  grid.innerHTML = rest.map((it) => `
+    <button class="entry" type="button" data-id="${esc(it.id)}" aria-label="Ver detalhes: ${esc(it.title)}">
+      <span class="entry-date"><span class="d">${esc(it.dateLabel)}</span>${esc(it.location)}</span>
+      <span>
+        ${kickerHTML(it)}
+        <h3>${esc(it.title)}</h3>
+        <p>${esc(it.summary)}</p>
+        <span class="entry-meta">${esc(it.source)}${it.userSubmitted ? " · Submetido por ti" : ""}</span>
       </span>
-      <span class="card-meta">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        ${esc(it.dateLabel)} · ${esc(it.location)}
-      </span>
-      <h3>${esc(it.title)}</h3>
-      <p>${esc(it.summary)}</p>
-      <span class="card-source">Fonte: <strong>${esc(it.source)}</strong></span>
-      <span class="card-link">Ver detalhes →</span>
+      <span class="entry-thumb">${coverSVG(it)}</span>
     </button>`).join("");
-  grid.querySelectorAll(".card").forEach((card) => card.addEventListener("click", () => openDetail(card.dataset.id)));
+  grid.querySelectorAll(".entry").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
 }
 
 function setFilter(f) {
@@ -94,7 +142,6 @@ function setFilter(f) {
 document.querySelectorAll("#filters .chip").forEach((c) => c.addEventListener("click", () => setFilter(c.dataset.filter)));
 document.querySelectorAll("[data-nav-filter]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.navFilter)));
 searchInput.addEventListener("input", render);
-document.getElementById("searchBtn").addEventListener("click", () => { render(); document.getElementById("agenda").scrollIntoView({ behavior: "smooth" }); });
 searchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda").scrollIntoView({ behavior: "smooth" }); });
 sortSelect.addEventListener("change", render);
 
@@ -105,16 +152,14 @@ function openDetail(id) {
   const it = items.find((x) => x.id === id);
   if (!it) return;
   detailBody.innerHTML = `
-    <span class="card-top">
-      <span class="tag ${tagClass(it)}">${esc(CATEGORY_LABELS[it.category] || it.category)}</span>
-      ${it.badge ? `<span class="tag tag-red">${esc(it.badge)}</span>` : ""}
-    </span>
+    ${kickerHTML(it)}
     <h2 id="detailTitle">${esc(it.title)}</h2>
-    <div class="detail-meta"><span>${esc(it.dateLabel)}</span><span>${esc(it.location)}</span><span>Fonte: ${esc(it.source)}</span></div>
-    <p>${esc(it.details || it.summary)}</p>
-    <div class="detail-actions">
-      ${it.url ? `<a class="btn btn-primary" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte / inscrição →</a>` : `<span class="tag tag-neutral">Link oficial por anunciar</span>`}
-      <button class="btn btn-ghost" type="button" id="detailShare">Copiar resumo</button>
+    <div class="article-cover">${coverSVG(it)}</div>
+    <div class="article-meta"><span><strong>${esc(it.dateLabel)}</strong></span><span>${esc(it.location)}</span><span>Fonte: ${esc(it.source)}</span></div>
+    <p class="article-body">${esc(it.details || it.summary)}</p>
+    <div class="article-actions">
+      ${it.url ? `<a class="btn-dark" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte / inscrição →</a>` : `<span class="entry-meta">Link oficial por anunciar</span>`}
+      <button class="btn-ghost" type="button" id="detailShare">Copiar resumo</button>
     </div>`;
   document.getElementById("detailShare").addEventListener("click", async (e) => {
     const text = `${it.title} — ${it.dateLabel}, ${it.location}. ${it.summary}${it.url ? " " + it.url : ""} (via Bioinf.pt)`;
