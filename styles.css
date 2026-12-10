@@ -14,10 +14,9 @@ a{color:inherit}
 /* Topbar */
 .topbar{border-bottom:1px solid var(--line)}
 .topbar-inner{display:flex;align-items:center;gap:32px;padding:16px 24px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:#16233A}
-.brand-icon{height:30px;width:auto}
-.brand-text{font-size:1.22rem;font-weight:600;letter-spacing:-.02em}
-.brand-dot{color:var(--green)} .brand-pt{color:var(--red)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand-logo{height:32px;width:auto;display:block}
+.menu-brand-logo{height:28px;width:auto;display:block}
 .top-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
 .burger{width:40px;height:40px;border:1px solid var(--line-dark);border-radius:50%;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;padding:0}
 .burger span{display:block;width:16px;height:1.8px;background:var(--ink);border-radius:2px}
