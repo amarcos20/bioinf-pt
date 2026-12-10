@@ -11,7 +11,8 @@
     "summary": "O encontro anual da comunidade BioData.pt / ELIXIR Portugal: dados FAIR, IA nas ciências da vida, comunidades e financiamento para 2027.",
     "title": "6.º BioData.pt All Hands 2026",
     "url": "https://events.biodata.pt/event/20/timetable/",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "badge": "Últimos dias",
@@ -25,7 +26,8 @@
     "summary": "Competição europeia para equipas de dois estudantes: desafio de conhecimento, Capture the Flag computacional e hackathon final na Universidade do Minho.",
     "title": "European Bioinformatics League 2027 — inscrições até 17 de dezembro",
     "url": "https://www.linkedin.com/company/BioDataPT/",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "badge": "",
@@ -39,7 +41,8 @@
     "summary": "Construir, testar e correr pipelines reprodutíveis de análise genómica com Nextflow e nf-core, do FASTQ ao relatório.",
     "title": "Workshop de Nextflow e Pipelines Genómicos",
     "url": "",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "badge": "",
@@ -53,7 +56,8 @@
     "summary": "Acompanha a cobertura de ciência, saúde e tecnologia em Portugal e cruza-a com os eventos e formações da agenda.",
     "title": "Novidades de ciência e tecnologia para seguir no Observador",
     "url": "https://observador.pt/",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "badge": "Prazo aberto",
@@ -67,7 +71,8 @@
     "summary": "Modelação computacional de redes reguladoras e integração de dados ómicos, para mestres em bioinformática ou áreas afins.",
     "title": "Bolsa de Investigação em Biologia de Sistemas",
     "url": "",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "badge": "",
@@ -81,7 +86,8 @@
     "summary": "Aprendizagem automática com dados clínicos e genómicos: validação, explicabilidade e privacidade, com estudos de caso portugueses.",
     "title": "Escola de Verão em IA Aplicada à Saúde",
     "url": "",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T17:40:00"
   },
   {
     "id": "champalimaud-senior-computational-biologist",
@@ -95,7 +101,8 @@
     "source": "Fundação Champalimaud",
     "url": "https://www.fchampalimaud.org/offers/senior-computational-biologist-0",
     "badge": "PhD",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T18:33:00"
   },
   {
     "id": "ceb-uminho-victuai-doutorado-2026",
@@ -109,7 +116,8 @@
     "source": "CEB · Universidade do Minho (EURAXESS)",
     "url": "https://euraxess.ec.europa.eu/jobs/482907",
     "badge": "Últimos dias",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T18:33:00"
   },
   {
     "id": "euraxess-portugal-guia",
@@ -123,6 +131,7 @@
     "source": "EURAXESS · FCT",
     "url": "https://euraxess.ec.europa.eu/jobs/478502",
     "badge": "",
-    "published": true
+    "published": true,
+    "addedAt": "2026-12-10T18:33:00"
   }
 ]

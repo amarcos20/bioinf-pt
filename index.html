@@ -21,16 +21,32 @@
         <img class="brand-icon" src="assets/logo-icon.png" alt="" />
         <span class="brand-text">Bioinf<span class="brand-dot">.</span><span class="brand-pt">pt</span></span>
       </a>
-      <nav class="topnav" aria-label="Navegação principal">
-        <a href="#agenda">Agenda</a>
-        <a href="#agenda" data-nav-filter="formacoes">Formações</a>
-        <a href="#agenda" data-nav-filter="carreiras">Carreiras</a>
-        <a href="#agenda" data-nav-filter="novidades">Novidades</a>
-        <a href="#fontes">Fontes</a>
+      <div class="top-actions">
         <button class="btn-dark" id="openSubmit" type="button">Submeter evento</button>
-      </nav>
+        <button class="burger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPanel">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+  <aside class="menu-panel" id="menuPanel" aria-label="Menu de secções" hidden>
+    <div class="menu-head">
+      <span class="menu-brand">Bioinf<span class="brand-dot">.</span><span class="brand-pt">pt</span></span>
+      <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="menu-nav">
+      <button class="menu-item is-active" type="button" data-view="inicio"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></button>
+      <button class="menu-item" type="button" data-view="eventos"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></button>
+      <button class="menu-item" type="button" data-view="formacoes"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Workshops, cursos e escolas</span></button>
+      <button class="menu-item" type="button" data-view="novidades"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></button>
+      <button class="menu-item" type="button" data-view="bolsas"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></button>
+      <button class="menu-item" type="button" data-view="carreiras"><span class="menu-item-title">Carreiras em Portugal</span><span class="menu-item-desc">Vagas e oportunidades de investigação</span></button>
+      <button class="menu-item" type="button" data-view="fontes"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></button>
+    </nav>
+    <p class="menu-foot">Projeto comunitário independente · Portugal</p>
+  </aside>
 
   <main>
     <section class="masthead wrap">
@@ -50,30 +66,26 @@
 
     <section class="wrap agenda" id="agenda">
       <div class="agenda-head">
-        <h2>Agenda</h2>
+        <div>
+          <h2 id="sectionTitle">Novidades recentes</h2>
+          <p class="section-intro" id="sectionIntro">As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras.</p>
+        </div>
         <div class="agenda-tools">
           <label class="search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="searchInput" type="search" placeholder="Pesquisar por cidade, tema ou instituição" aria-label="Pesquisar eventos e formações" />
+            <input id="searchInput" type="search" placeholder="Pesquisar por cidade, tema ou instituição" aria-label="Pesquisar na agenda" />
           </label>
           <label class="sort">Ordenar
             <select id="sortSelect" aria-label="Ordenar resultados">
-              <option value="date">Data</option>
+              <option value="recentes">Mais recentes</option>
+              <option value="date">Data / prazo</option>
               <option value="title">Título</option>
             </select>
           </label>
         </div>
       </div>
-      <div class="tabs" id="filters" role="group" aria-label="Filtrar por categoria">
-        <button class="chip is-active" type="button" data-filter="todos">Todos</button>
-        <button class="chip" type="button" data-filter="eventos">Eventos</button>
-        <button class="chip" type="button" data-filter="formacoes">Formações</button>
-        <button class="chip" type="button" data-filter="novidades">Novidades</button>
-        <button class="chip" type="button" data-filter="bolsas">Bolsas</button>
-        <button class="chip" type="button" data-filter="carreiras">Carreiras</button>
-      </div>
       <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
-      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou categoria — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
+      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou secção do menu — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
     </section>
 
     <section class="wrap about">

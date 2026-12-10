@@ -37,7 +37,15 @@ const emptyState = document.getElementById("emptyState");
 const resultCount = document.getElementById("resultCount");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
-let activeFilter = "todos";
+let activeView = "inicio";
+const VIEWS = {
+  inicio: { title: "Novidades recentes", intro: "As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras." },
+  eventos: { title: "Eventos", intro: "Conferências, encontros e competições da comunidade em Portugal." },
+  formacoes: { title: "Formações", intro: "Workshops, cursos e escolas sobre métodos e ferramentas da área." },
+  novidades: { title: "Notícias", intro: "Novidades de ciência e tecnologia relevantes para a área." },
+  bolsas: { title: "Bolsas", intro: "Bolsas de investigação e respetivos prazos de candidatura." },
+  carreiras: { title: "Carreiras em Portugal", intro: "Vagas e oportunidades de investigação em bioinformática e biologia computacional." }
+};
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -71,22 +79,24 @@ function coverSVG(item) {
 
 function kickerHTML(it) {
   const label = CATEGORY_LABELS[it.category] || it.category;
-  const badge = it.badge && normalize(it.badge) !== normalize(label) ? `<span class="badge-urgent">${esc(it.badge)}</span>` : "";
+  const badge = it.badge && norm(it.badge) !== norm(label) ? `<span class="badge-urgent">${esc(it.badge)}</span>` : "";
   return `<span class="entry-kicker"><span class="${tagClass(it)}">${esc(label)}</span>${badge}</span>`;
 }
 
 function filteredItems() {
   const q = norm(searchInput.value.trim());
   let list = items.filter((it) => {
-    const okCat = activeFilter === "todos" || it.category === activeFilter;
+    const okCat = activeView === "inicio" || it.category === activeView;
     if (!okCat) return false;
     if (!q) return true;
     const hay = norm([it.title, it.location, it.summary, it.source, it.dateLabel, CATEGORY_LABELS[it.category]].join(" "));
     return q.split(/\s+/).every((w) => hay.includes(w));
   });
+  const byDate = (a, b) => String(a.date).localeCompare(String(b.date));
+  const byRecent = (a, b) => String(b.addedAt || b.date).localeCompare(String(a.addedAt || a.date)) || byDate(a, b);
   list = [...list].sort((a, b) => sortSelect.value === "title"
     ? a.title.localeCompare(b.title, "pt")
-    : String(a.date).localeCompare(String(b.date)));
+    : sortSelect.value === "date" ? byDate(a, b) : byRecent(a, b));
   return list;
 }
 
@@ -98,11 +108,13 @@ function render() {
   resultCount.textContent = list.length === 1 ? "1 entrada" : `${list.length} entradas`;
   emptyState.hidden = list.length > 0;
 
-  const showFeatured = activeFilter === "todos" && !searchInput.value.trim() && sortSelect.value === "date" && list.length > 0;
+  const showFeatured = activeView === "inicio" && !searchInput.value.trim() && list.length > 0;
   let rest = list;
   if (showFeatured) {
-    const f = list[0];
-    rest = list.slice(1);
+    const today = new Date().toISOString().slice(0, 10);
+    const upcoming = [...items].filter((it) => it.date >= today).sort((a, b) => String(a.date).localeCompare(String(b.date)));
+    const f = upcoming[0] || list[0];
+    rest = list.filter((it) => it.id !== f.id);
     featuredSection.hidden = false;
     featuredEl.innerHTML = `
       <button class="featured" type="button" data-id="${esc(f.id)}" aria-label="Em destaque: ${esc(f.title)}">
@@ -135,14 +147,32 @@ function render() {
   grid.querySelectorAll(".entry").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
 }
 
-function setFilter(f) {
-  activeFilter = f;
-  document.querySelectorAll("#filters .chip").forEach((c) => c.classList.toggle("is-active", c.dataset.filter === f));
+function setView(view) {
+  activeView = view;
+  const v = VIEWS[view] || VIEWS.inicio;
+  document.getElementById("sectionTitle").textContent = v.title;
+  document.getElementById("sectionIntro").textContent = v.intro;
+  sortSelect.value = view === "inicio" ? "recentes" : "date";
+  document.querySelectorAll(".menu-item").forEach((c) => c.classList.toggle("is-active", c.dataset.view === view));
   render();
 }
 
-document.querySelectorAll("#filters .chip").forEach((c) => c.addEventListener("click", () => setFilter(c.dataset.filter)));
-document.querySelectorAll("[data-nav-filter]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.navFilter)));
+/* Menu hambúrguer */
+const menuPanel = document.getElementById("menuPanel");
+const menuBackdrop = document.getElementById("menuBackdrop");
+const menuOpenBtn = document.getElementById("menuOpen");
+function openMenu() { menuPanel.hidden = false; menuBackdrop.hidden = false; menuOpenBtn.setAttribute("aria-expanded", "true"); }
+function closeMenu() { menuPanel.hidden = true; menuBackdrop.hidden = true; menuOpenBtn.setAttribute("aria-expanded", "false"); }
+menuOpenBtn.addEventListener("click", openMenu);
+document.getElementById("menuClose").addEventListener("click", closeMenu);
+menuBackdrop.addEventListener("click", closeMenu);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menuPanel.hidden) closeMenu(); });
+document.querySelectorAll(".menu-item").forEach((item) => item.addEventListener("click", () => {
+  closeMenu();
+  if (item.dataset.view === "fontes") { document.getElementById("fontes").scrollIntoView({ behavior: "smooth" }); return; }
+  setView(item.dataset.view);
+  document.getElementById("agenda").scrollIntoView({ behavior: "smooth" });
+}));
 searchInput.addEventListener("input", render);
 searchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda").scrollIntoView({ behavior: "smooth" }); });
 sortSelect.addEventListener("change", render);
@@ -197,12 +227,13 @@ submitForm.addEventListener("submit", (e) => {
     source: String(fd.get("source")).trim(),
     url: String(fd.get("url") || "").trim(),
     badge: "Novo",
+    addedAt: new Date().toISOString(),
     userSubmitted: true,
   };
   submissions = [item, ...submissions];
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions)); } catch {}
   items = [...submissions, ...seedItems];
-  setFilter("todos");
+  setView("inicio");
   searchInput.value = "";
   render();
   const body = encodeURIComponent(`**Título:** ${item.title}\n**Categoria:** ${CATEGORY_LABELS[item.category]}\n**Data:** ${item.dateLabel} (${item.date})\n**Local:** ${item.location}\n**Fonte:** ${item.source}\n**Link:** ${item.url || "—"}\n\n${item.summary}`);

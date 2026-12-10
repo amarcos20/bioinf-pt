@@ -73,4 +73,11 @@ content:
         label: Publicado no site
         type: boolean
         default: true
+      - name: addedAt
+        label: Publicado no portal em
+        type: datetime
+        options:
+          format: "yyyy-MM-dd'T'HH:mm:ss"
+        default: now
+        description: "Controla a ordem nas «Novidades recentes» da página inicial. Deixa a data/hora atual para entradas novas."
         description: "Desativa para manter como rascunho (não aparece no site)."
