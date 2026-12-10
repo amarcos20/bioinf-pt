@@ -12,12 +12,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210c" />
+  <link rel="stylesheet" href="styles.css?v=20261210d" />
 </head>
-<body>
+<body data-view="inicio">
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="#" aria-label="Bioinf.pt — início">
+      <a class="brand" href="index.html" aria-label="Bioinf.pt — início">
         <img class="brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
       </a>
       <div class="top-actions">
@@ -36,13 +36,13 @@
       <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
     </div>
     <nav class="menu-nav">
-      <button class="menu-item is-active" type="button" data-view="inicio"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></button>
-      <button class="menu-item" type="button" data-view="eventos"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></button>
-      <button class="menu-item" type="button" data-view="formacoes"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Workshops, cursos e escolas</span></button>
-      <button class="menu-item" type="button" data-view="novidades"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></button>
-      <button class="menu-item" type="button" data-view="bolsas"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></button>
-      <button class="menu-item" type="button" data-view="carreiras"><span class="menu-item-title">Carreiras em Portugal</span><span class="menu-item-desc">Vagas e oportunidades de investigação</span></button>
-      <button class="menu-item" type="button" data-view="fontes"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></button>
+      <a class="menu-item is-active" href="index.html" data-view="inicio"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></a>
+      <a class="menu-item" href="eventos.html" data-view="eventos"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
+      <a class="menu-item" href="formacoes.html" data-view="formacoes"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Workshops, cursos e escolas</span></a>
+      <a class="menu-item" href="noticias.html" data-view="novidades"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
+      <a class="menu-item" href="bolsas.html" data-view="bolsas"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></a>
+      <a class="menu-item" href="carreiras.html" data-view="carreiras"><span class="menu-item-title">Carreiras em Portugal</span><span class="menu-item-desc">Vagas e oportunidades de investigação</span></a>
+      <a class="menu-item" href="fontes.html" data-view="fontes"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></a>
     </nav>
     <p class="menu-foot">Projeto comunitário independente · Portugal</p>
   </aside>
@@ -145,8 +145,13 @@
       </div>
       <div>
         <h3>Portal</h3>
-        <a href="#agenda">Agenda</a>
-        <a href="#fontes">Fontes</a>
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="formacoes.html">Formações</a>
+        <a href="noticias.html">Notícias</a>
+        <a href="bolsas.html">Bolsas</a>
+        <a href="carreiras.html">Carreiras em Portugal</a>
+        <a href="fontes.html">Fontes</a>
         <button class="linklike footer-link" id="footerSubmit" type="button">Submeter evento</button>
       </div>
       <div>
@@ -202,6 +207,6 @@
     </form>
   </dialog>
 
-  <script src="app.js?v=20261210c"></script>
+  <script src="app.js?v=20261210d"></script>
 </body>
 </html>

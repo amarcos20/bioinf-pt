@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notícias — Bioinf.pt</title>
+  <meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de Bioinformática e Biologia Computacional em Portugal." />
+  <meta property="og:title" content="Bioinf.pt" />
+  <meta property="og:description" content="Eventos, formações e ciência computacional num só lugar." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=20261210d" />
+</head>
+<body data-view="novidades">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="index.html" aria-label="Bioinf.pt — início">
+        <img class="brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
+      </a>
+      <div class="top-actions">
+        <button class="btn-dark" id="openSubmit" type="button">Submeter evento</button>
+        <button class="burger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPanel">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
+  <aside class="menu-panel" id="menuPanel" aria-label="Menu de secções" hidden>
+    <div class="menu-head">
+      <img class="menu-brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
+      <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
+    </div>
+    <nav class="menu-nav">
+      <a class="menu-item" href="index.html" data-view="inicio"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></a>
+      <a class="menu-item" href="eventos.html" data-view="eventos"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
+      <a class="menu-item" href="formacoes.html" data-view="formacoes"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Workshops, cursos e escolas</span></a>
+      <a class="menu-item is-active" href="noticias.html" data-view="novidades"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
+      <a class="menu-item" href="bolsas.html" data-view="bolsas"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></a>
+      <a class="menu-item" href="carreiras.html" data-view="carreiras"><span class="menu-item-title">Carreiras em Portugal</span><span class="menu-item-desc">Vagas e oportunidades de investigação</span></a>
+      <a class="menu-item" href="fontes.html" data-view="fontes"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></a>
+    </nav>
+    <p class="menu-foot">Projeto comunitário independente · Portugal</p>
+  </aside>
+
+  <main>
+    <section class="masthead wrap">
+      <p class="kicker">Bioinf.pt · Notícias</p>
+      <h1>Notícias</h1>
+      <p class="standfirst">Novidades de ciência e tecnologia relevantes para a área.</p>
+      <div class="masthead-meta">
+        <span>Curadoria independente</span><span class="sep">·</span>
+        <span id="resultCount"></span>
+      </div>
+    </section>
+
+
+    <section class="wrap agenda" id="agenda">
+      <div class="agenda-head">
+        <div>
+          <h2 id="sectionTitle">Notícias</h2>
+          <p class="section-intro" id="sectionIntro">Novidades de ciência e tecnologia relevantes para a área.</p>
+        </div>
+        <div class="agenda-tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input id="searchInput" type="search" placeholder="Pesquisar por cidade, tema ou instituição" aria-label="Pesquisar na agenda" />
+          </label>
+          <label class="sort">Ordenar
+            <select id="sortSelect" aria-label="Ordenar resultados">
+              <option value="recentes">Mais recentes</option>
+              <option value="date">Data / prazo</option>
+              <option value="title">Título</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
+      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou secção do menu — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
+    </section>
+
+
+
+    <section class="wrap newsletter">
+      <div class="newsletter-inner">
+        <div>
+          <h2>A agenda, quinzenalmente.</h2>
+          <p>Os próximos eventos, formações com inscrições abertas e prazos a terminar — em dois minutos de leitura, sem spam.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="o.teu@email.pt" required aria-label="Endereço de e-mail" />
+          <button class="btn-dark" type="submit">Subscrever</button>
+        </form>
+      </div>
+      <p class="newsletter-ok" id="newsletterOk" hidden>Obrigado! A subscrição ficou registada neste navegador (demonstração). Liga um serviço de e-mail para envios reais — vê o README.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <img class="footer-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
+        <p>Projeto comunitário independente, feito em Portugal, para quem trabalha e estuda Bioinformática e Biologia Computacional.</p>
+      </div>
+      <div>
+        <h3>Portal</h3>
+        <a href="index.html">Início</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="formacoes.html">Formações</a>
+        <a href="noticias.html">Notícias</a>
+        <a href="bolsas.html">Bolsas</a>
+        <a href="carreiras.html">Carreiras em Portugal</a>
+        <a href="fontes.html">Fontes</a>
+        <button class="linklike footer-link" id="footerSubmit" type="button">Submeter evento</button>
+      </div>
+      <div>
+        <h3>Referências</h3>
+        <a href="https://observador.pt/" target="_blank" rel="noopener">Observador</a>
+        <a href="https://events.biodata.pt/event/20/timetable/" target="_blank" rel="noopener">BioData.pt</a>
+        <a href="https://tess.elixir-europe.org/nodes/portugal" target="_blank" rel="noopener">ELIXIR TeSS</a>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
+        <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">GitHub</a>
+        <p class="footer-note">Sem afiliação oficial às instituições referenciadas.</p>
+      </div>
+    </div>
+    <div class="wrap footer-bottom">© 2026 Bioinf.pt · Feito em Portugal · <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">Código aberto</a></div>
+  </footer>
+
+  <dialog class="modal article-modal" id="detailModal" aria-labelledby="detailTitle">
+    <button class="modal-close" id="detailClose" type="button" aria-label="Fechar">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
+    <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
+    <h2 id="submitTitle">Submeter evento</h2>
+    <p class="modal-sub">Preenche os dados essenciais. O cartão aparece de imediato na agenda (guardado neste navegador); para publicação permanente, abre também uma issue no GitHub.</p>
+    <form id="submitForm" class="submit-form">
+      <label>Título <input name="title" required placeholder="Ex.: Workshop de Nextflow e Pipelines Genómicos" /></label>
+      <div class="form-row">
+        <label>Categoria
+          <select name="category" required>
+            <option value="eventos">Evento</option>
+            <option value="formacoes">Formação</option>
+            <option value="novidades">Novidade</option>
+            <option value="bolsas">Bolsa</option>
+            <option value="carreiras">Carreira / oportunidade</option>
+          </select>
+        </label>
+        <label>Data <input name="date" type="date" required /></label>
+      </div>
+      <div class="form-row">
+        <label>Local <input name="location" required placeholder="Porto · Presencial / Online" /></label>
+        <label>Fonte / instituição <input name="source" required placeholder="Ex.: FCUP, BioData.pt…" /></label>
+      </div>
+      <label>Resumo (2 linhas) <textarea name="summary" rows="3" required placeholder="O que é, para quem é, e o que se aprende."></textarea></label>
+      <label>Link oficial <input name="url" type="url" placeholder="https://…" /></label>
+      <div class="form-actions">
+        <button class="btn-ghost" type="button" id="submitCancel">Cancelar</button>
+        <button class="btn-dark" type="submit">Adicionar à agenda</button>
+      </div>
+      <p class="form-note" id="submitNote" hidden>Adicionado! <a id="issueLink" href="#" target="_blank" rel="noopener">Abrir issue no GitHub para revisão editorial →</a></p>
+    </form>
+  </dialog>
+
+  <script src="app.js?v=20261210d"></script>
+</body>
+</html>

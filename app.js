@@ -37,7 +37,7 @@ const emptyState = document.getElementById("emptyState");
 const resultCount = document.getElementById("resultCount");
 const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
-let activeView = "inicio";
+let activeView = document.body.dataset.view || "inicio";
 const VIEWS = {
   inicio: { title: "Novidades recentes", intro: "As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras." },
   eventos: { title: "Eventos", intro: "Conferências, encontros e competições da comunidade em Portugal." },
@@ -104,11 +104,12 @@ const featuredEl = document.getElementById("featured");
 const featuredSection = document.getElementById("featuredSection");
 
 function render() {
+  if (!grid) return;
   const list = filteredItems();
   resultCount.textContent = list.length === 1 ? "1 entrada" : `${list.length} entradas`;
   emptyState.hidden = list.length > 0;
 
-  const showFeatured = activeView === "inicio" && !searchInput.value.trim() && list.length > 0;
+  const showFeatured = activeView === "inicio" && featuredSection && !searchInput.value.trim() && list.length > 0;
   let rest = list;
   if (showFeatured) {
     const today = new Date().toISOString().slice(0, 10);
@@ -128,7 +129,7 @@ function render() {
         <span class="featured-cover">${coverSVG(f)}</span>
       </button>`;
     featuredEl.querySelector(".featured").addEventListener("click", () => openDetail(f.id));
-  } else {
+  } else if (featuredSection) {
     featuredSection.hidden = true;
     featuredEl.innerHTML = "";
   }
@@ -147,15 +148,7 @@ function render() {
   grid.querySelectorAll(".entry").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
 }
 
-function setView(view) {
-  activeView = view;
-  const v = VIEWS[view] || VIEWS.inicio;
-  document.getElementById("sectionTitle").textContent = v.title;
-  document.getElementById("sectionIntro").textContent = v.intro;
-  sortSelect.value = view === "inicio" ? "recentes" : "date";
-  document.querySelectorAll(".menu-item").forEach((c) => c.classList.toggle("is-active", c.dataset.view === view));
-  render();
-}
+if (sortSelect) sortSelect.value = activeView === "inicio" ? "recentes" : "date";
 
 /* Menu hambúrguer */
 const menuPanel = document.getElementById("menuPanel");
@@ -167,15 +160,10 @@ menuOpenBtn.addEventListener("click", openMenu);
 document.getElementById("menuClose").addEventListener("click", closeMenu);
 menuBackdrop.addEventListener("click", closeMenu);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menuPanel.hidden) closeMenu(); });
-document.querySelectorAll(".menu-item").forEach((item) => item.addEventListener("click", () => {
-  closeMenu();
-  if (item.dataset.view === "fontes") { document.getElementById("fontes").scrollIntoView({ behavior: "smooth" }); return; }
-  setView(item.dataset.view);
-  document.getElementById("agenda").scrollIntoView({ behavior: "smooth" });
-}));
-searchInput.addEventListener("input", render);
-searchInput.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda").scrollIntoView({ behavior: "smooth" }); });
-sortSelect.addEventListener("change", render);
+/* Os itens do menu são ligações para as páginas de cada secção. */
+searchInput?.addEventListener("input", render);
+searchInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" }); });
+sortSelect?.addEventListener("change", render);
 
 /* Detail modal */
 const detailModal = document.getElementById("detailModal");
@@ -233,14 +221,13 @@ submitForm.addEventListener("submit", (e) => {
   submissions = [item, ...submissions];
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions)); } catch {}
   items = [...submissions, ...seedItems];
-  setView("inicio");
   searchInput.value = "";
   render();
   const body = encodeURIComponent(`**Título:** ${item.title}\n**Categoria:** ${CATEGORY_LABELS[item.category]}\n**Data:** ${item.dateLabel} (${item.date})\n**Local:** ${item.location}\n**Fonte:** ${item.source}\n**Link:** ${item.url || "—"}\n\n${item.summary}`);
   document.getElementById("issueLink").href = `https://github.com/amarcos20/bioinf-pt/issues/new?title=${encodeURIComponent("[Evento] " + item.title)}&body=${body}`;
   document.getElementById("submitNote").hidden = false;
   submitForm.reset();
-  setTimeout(() => { submitModal.close(); document.getElementById("agenda").scrollIntoView({ behavior: "smooth" }); }, 1400);
+  setTimeout(() => { submitModal.close(); document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" }); }, 1400);
 });
 
 /* Newsletter (demonstração local — ligar serviço real no README) */
