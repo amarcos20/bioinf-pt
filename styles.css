@@ -14,11 +14,11 @@ a{color:inherit}
 /* Topbar */
 .topbar{border-bottom:1px solid var(--line)}
 .topbar-inner{display:flex;align-items:center;gap:32px;padding:16px 24px}
-.brand{display:flex;align-items:center;text-decoration:none}
-.brand-logo{height:32px;width:auto;display:block}
-.menu-brand-logo{height:28px;width:auto;display:block}
-.top-actions{display:flex;align-items:center;gap:14px;margin-left:auto}
-.burger{width:40px;height:40px;border:1px solid var(--line-dark);border-radius:50%;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;padding:0}
+.brand{display:flex;align-items:center;text-decoration:none;flex:0 1 auto;min-width:0}
+.brand-logo{height:30px;width:auto;max-width:180px;object-fit:contain;display:block}
+.menu-brand-logo{height:26px;width:auto;max-width:160px;object-fit:contain;display:block}
+.top-actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex:none}
+.burger{width:42px;height:42px;flex:none;border:1px solid var(--line-dark);border-radius:50%;background:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4.5px;padding:0}
 .burger span{display:block;width:16px;height:1.8px;background:var(--ink);border-radius:2px}
 .burger:hover{border-color:var(--ink)}
 .menu-backdrop{position:fixed;inset:0;background:rgba(20,20,20,.38);z-index:40}
