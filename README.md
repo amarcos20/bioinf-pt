@@ -60,7 +60,6 @@ A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
 
 - **Verificados na fonte:** 6.º BioData.pt All Hands 2026 (Lisboa, 10–11 dez 2026) e European Bioinformatics League 2027 (prazo 17 dez 2026; final em Braga), via BioData.pt.
 - **Referência de imprensa:** Observador (https://observador.pt/).
-- **Exemplos editoriais** (formato demonstrativo, marcados na fonte como tal): Workshop de Nextflow, Bolsa em Biologia de Sistemas e Escola de Verão em IA na Saúde. Substituir por editais/páginas oficiais antes de os divulgar como oportunidades reais.
 
 ## Newsletter real
 
