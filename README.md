@@ -9,7 +9,7 @@ Portal web leve e minimalista, em Português de Portugal, que agrega **eventos, 
 - Página única responsiva (HTML/CSS/JS, sem framework nem build)
 - Pesquisa em tempo real por cidade, tema ou instituição + filtros por categoria (Eventos, Formações, Novidades, Bolsas)
 - Cartões com fonte e link oficial; modal de detalhes com botão «Copiar resumo»
-- Modal «+ Submeter Evento»: adiciona o cartão de imediato (guardado no navegador) e gera uma issue do GitHub pré-preenchida para revisão editorial
+- Botão «Adicionar momento»: evento, formação, bolsa, vaga ou notícia. A proposta entra como rascunho e só é publicada depois de aprovada por email (ver `worker/README.md`)
 - Secção de fontes (BioData.pt/ELIXIR Portugal, Observador, ELIXIR TeSS, BIOPOLIS/CIBIO)
 - Banner de newsletter quinzenal (demonstração local — ver «Newsletter real»)
 - Identidade visual: verde esmeralda `#059669`, vermelho `#DC2626`, fundo branco/`#F8FAF9`, Plus Jakarta Sans
@@ -38,7 +38,7 @@ Ativa uma vez em **Settings → Pages → Source: GitHub Actions**.
 
 A configuração do editor está em [`.pages.yml`](.pages.yml). Colaboradores podem ser convidados por e-mail, sem conta GitHub.
 
-Alternativas sem CMS: usar o botão **+ Submeter Evento** no site (gera uma issue para revisão) ou pedir ao Muse para adicionar o conteúdo.
+Alternativas sem CMS: usar o botão **Adicionar momento** no site ou pedir ao Muse para adicionar o conteúdo.
 
 ### Editar a agenda em código
 
@@ -65,9 +65,9 @@ A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
 
 O formulário guarda o e-mail apenas no navegador (demonstração). Para envios reais, liga um serviço (ex.: Buttondown, Mailchimp, Brevo) substituindo o handler em `app.js` pelo endpoint do serviço — nunca guardes listas de e-mails neste repositório.
 
-## Submeter um evento
+## Adicionar um momento
 
-- No site: botão **+ Submeter Evento**.
+- No site: botão **Adicionar momento**.
 - No GitHub: abre uma issue com o template «Submeter evento».
 
 ## Licença e afiliações

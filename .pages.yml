@@ -18,7 +18,7 @@ content:
         type: string
         required: true
         pattern: "^[a-z0-9]+(-[a-z0-9]+)*$"
-        description: "Slug sem espaços nem acentos, ex.: workshop-nextflow-porto. Não repetir."
+        description: "Slug sem espaços nem acentos, ex.: workshop-nextflow-2027. Não repetir."
       - name: title
         label: Título
         type: string
@@ -73,6 +73,15 @@ content:
         label: Publicado no site
         type: boolean
         default: true
+        description: "Desativa para manter como rascunho (não aparece no site). As submissões do formulário entram aqui como rascunho."
+      - name: kind
+        label: Subtipo (opcional)
+        type: string
+        description: "Ex.: Workshop, Estágio, Doutoramento. Preenchido pelo formulário «Adicionar momento»."
+      - name: submitted
+        label: Veio do formulário
+        type: boolean
+        default: false
       - name: addedAt
         label: Publicado no portal em
         type: datetime
@@ -80,4 +89,3 @@ content:
           format: "yyyy-MM-dd'T'HH:mm:ss"
         default: now
         description: "Controla a ordem nas «Novidades recentes» da página inicial. Deixa a data/hora atual para entradas novas."
-        description: "Desativa para manter como rascunho (não aparece no site)."

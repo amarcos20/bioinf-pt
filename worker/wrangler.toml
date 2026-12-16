@@ -1,0 +1,14 @@
+name = "bioinf-pt-submissoes"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+GITHUB_REPO = "amarcos20/bioinf-pt"
+GITHUB_BRANCH = "main"
+# Origens que podem enviar o formulário (sem barra final nem caminho).
+ALLOWED_ORIGINS = "https://amarcos20.github.io"
+# Remetente. Sem domínio verificado no Resend, usa onboarding@resend.dev (só envia para o email da tua conta Resend).
+EMAIL_FROM = "Bioinf.pt <onboarding@resend.dev>"
+
+# Segredos (nunca no repositório): wrangler secret put GITHUB_TOKEN | RESEND_API_KEY | OWNER_EMAIL | SIGNING_SECRET
+# Opcional: TURNSTILE_SECRET (e BIOINF_TURNSTILE_SITEKEY em config.js do site).

@@ -1,11 +1,8 @@
 const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades: "Novidade", bolsas: "Bolsa", carreiras: "Carreira" };
-const STORAGE_KEY = "bioinf-pt-submissions";
 const NEWSLETTER_KEY = "bioinf-pt-newsletter";
 
 let seedItems = [];
-let submissions = [];
-try { submissions = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); } catch { submissions = []; }
-let items = [...submissions];
+let items = [];
 
 function dateLabelOf(it) {
   if (it.dateLabel) return it.dateLabel;
@@ -28,7 +25,7 @@ async function loadItems() {
     seedItems = [];
     grid.innerHTML = '<p class="empty">Não foi possível carregar a agenda. Recarrega a página ou vê o repositório no GitHub.</p>';
   }
-  items = [...normalize(submissions), ...seedItems];
+  items = [...seedItems];
   render();
 }
 
@@ -178,7 +175,7 @@ function openDetail(id) {
     <div class="article-meta"><span><strong>${esc(it.dateLabel)}</strong></span><span>${esc(it.location)}</span><span>Fonte: ${esc(it.source)}</span></div>
     <p class="article-body">${esc(it.details || it.summary)}</p>
     <div class="article-actions">
-      ${it.url ? `<a class="btn-dark" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte / inscrição →</a>` : `<span class="entry-meta">Link oficial por anunciar</span>`}
+      ${/^https?:\/\//i.test(it.url || "") ? `<a class="btn-dark" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte / inscrição →</a>` : `<span class="entry-meta">Link oficial por anunciar</span>`}
       <button class="btn-ghost" type="button" id="detailShare">Copiar resumo</button>
     </div>`;
   document.getElementById("detailShare").addEventListener("click", async (e) => {
@@ -190,44 +187,136 @@ function openDetail(id) {
 document.getElementById("detailClose").addEventListener("click", () => detailModal.close());
 detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.close(); });
 
-/* Submit modal */
+/* Adicionar momento: envia para o serviço de revisão (worker/); nada é publicado sem aprovação */
 const submitModal = document.getElementById("submitModal");
 const submitForm = document.getElementById("submitForm");
-const openSubmit = () => { document.getElementById("submitNote").hidden = true; submitModal.showModal(); };
+const stepType = document.getElementById("stepType");
+const stepDone = document.getElementById("stepDone");
+const dynFields = document.getElementById("dynFields");
+const formError = document.getElementById("formError");
+const API = (window.BIOINF_API || "").replace(/\/+$/, "");
+
+const MODES = [["presencial", "Presencial"], ["online", "Online"], ["hibrido", "Híbrido"]];
+const MOMENTS = {
+  evento: { label: "Evento", hint: "Conferência, encontro, hackathon", kinds: ["Conferência", "Encontro / meetup", "Seminário / webinar", "Hackathon / competição"], dates: "range", place: true },
+  formacao: { label: "Formação", hint: "Workshop, curso, escola de verão", kinds: ["Workshop", "Curso", "Escola de verão", "Tutorial online"], dates: "range", place: true, price: true },
+  bolsa: { label: "Bolsa", hint: "Bolsa de investigação, mestrado, doutoramento", kinds: ["Bolsa de iniciação (BI/BIC)", "Mestrado", "Doutoramento", "Pós-doutoramento", "Outra"], dates: "deadline", place: true },
+  vaga: { label: "Vaga", hint: "Emprego, estágio, posição de investigação", kinds: ["Emprego", "Estágio", "Posição de investigação", "Concurso"], dates: "deadline", place: true, contract: true },
+  noticia: { label: "Notícia", hint: "Novidade, preprint, ferramenta, comunidade", kinds: ["Notícia", "Publicação / preprint", "Ferramenta ou recurso", "Comunidade"], dates: "single", place: false },
+};
+const field = (name, label, control, extra = "") => `<label class="${extra}">${label}${control}<small class="err" data-err="${name}"></small></label>`;
+const input = (name, attrs = "") => `<input name="${name}" ${attrs} />`;
+const options = (list) => list.map((o) => (Array.isArray(o) ? `<option value="${o[0]}">${o[1]}</option>` : `<option>${o}</option>`)).join("");
+
+let currentType = "";
+let openedAt = 0;
+let turnstileToken = "";
+
+function buildFields(type) {
+  const m = MOMENTS[type];
+  const dateLabel = m.dates === "deadline" ? "Prazo de candidatura" : m.dates === "single" ? "Data de publicação" : "Data de início";
+  let html = field("kind", "Tipo", `<select name="kind">${options(m.kinds)}</select>`);
+  html += field("title", "Título", input("title", 'maxlength="140" placeholder="Ex.: Workshop de Nextflow e pipelines genómicos"'));
+  html += field("organizer", m.dates === "deadline" ? "Instituição / empresa" : "Organização / fonte", input("organizer", 'maxlength="120" placeholder="Ex.: FCUP, BioData.pt"'));
+  html += `<div class="form-row">${field("date", dateLabel, input("date", 'type="date"'))}${m.dates === "range" ? field("endDate", "Data de fim (opcional)", input("endDate", 'type="date"')) : ""}</div>`;
+  if (m.dates === "range") html += field("deadline", "Inscrições até (opcional)", input("deadline", 'type="date"'));
+  if (m.place) html += `<div class="form-row">${field("mode", "Modalidade", `<select name="mode">${options(MODES)}</select>`)}${field("city", "Cidade", input("city", 'maxlength="60" placeholder="Ex.: Porto"'))}</div>`;
+  if (m.price) html += field("price", "Preço (opcional)", input("price", 'maxlength="60" placeholder="Ex.: Gratuito, 120 €"'));
+  if (m.contract) html += field("contract", "Contrato (opcional)", input("contract", 'maxlength="60" placeholder="Ex.: Termo certo, 12 meses"'));
+  html += field("url", "Link oficial (https)", input("url", 'type="url" maxlength="300" placeholder="https://…"'));
+  html += field("summary", "Resumo (até 280 caracteres)", '<textarea name="summary" rows="3" maxlength="280" placeholder="O que é, para quem é, o que se ganha."></textarea>');
+  html += field("details", "Detalhes (opcional)", '<textarea name="details" rows="4" maxlength="1500" placeholder="Programa, requisitos, como candidatar."></textarea>');
+  html += field("contact", "O teu email (opcional, só eu vejo; não é publicado)", input("contact", 'type="email" maxlength="120" placeholder="para te responder se for preciso"'));
+  return html;
+}
+
+function showStep(step) {
+  stepType.hidden = step !== "type";
+  submitForm.hidden = step !== "form";
+  stepDone.hidden = step !== "done";
+}
+function pickType(type) {
+  currentType = type;
+  dynFields.innerHTML = buildFields(type);
+  document.getElementById("typeChip").textContent = MOMENTS[type].label;
+  formError.hidden = true;
+  const city = submitForm.elements.city, mode = submitForm.elements.mode;
+  if (mode && city) mode.addEventListener("change", () => { city.disabled = mode.value === "online"; if (city.disabled) city.value = ""; });
+  showStep("form");
+  submitForm.elements.title.focus();
+}
+document.getElementById("typeGrid").innerHTML = Object.entries(MOMENTS).map(([k, m]) => `<button type="button" class="type-card" data-type="${k}"><strong>${m.label}</strong><span>${m.hint}</span></button>`).join("");
+document.getElementById("typeGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (b) pickType(b.dataset.type); });
+document.getElementById("backToType").addEventListener("click", () => showStep("type"));
+
+function renderTurnstile() {
+  const key = window.BIOINF_TURNSTILE_SITEKEY;
+  const box = document.getElementById("turnstileBox");
+  if (!key || box.dataset.ready) return;
+  box.dataset.ready = "1";
+  const s = document.createElement("script");
+  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+  s.onload = () => window.turnstile.render(box, { sitekey: key, callback: (t) => { turnstileToken = t; } });
+  document.head.appendChild(s);
+}
+
+function openSubmit() {
+  showStep("type");
+  submitForm.reset();
+  openedAt = Date.now();
+  turnstileToken = "";
+  renderTurnstile();
+  submitModal.showModal();
+}
 ["openSubmit", "emptySubmit", "footerSubmit"].forEach((id) => document.getElementById(id)?.addEventListener("click", openSubmit));
-document.getElementById("submitClose").addEventListener("click", () => submitModal.close());
-document.getElementById("submitCancel").addEventListener("click", () => submitModal.close());
+["submitClose", "submitCancel", "doneClose"].forEach((id) => document.getElementById(id).addEventListener("click", () => submitModal.close()));
 submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.close(); });
 
-submitForm.addEventListener("submit", (e) => {
+function showErrors(errors) {
+  submitForm.querySelectorAll("[data-err]").forEach((n) => { n.textContent = ""; });
+  let first = true;
+  for (const [k, msg] of Object.entries(errors || {})) {
+    const n = submitForm.querySelector(`[data-err="${k}"]`);
+    if (n) { n.textContent = msg; if (first) { n.closest("label")?.querySelector("input,select,textarea")?.focus(); first = false; } }
+    else { formError.textContent = msg; formError.hidden = false; }
+  }
+}
+
+submitForm.addEventListener("submit", async (e) => {
   e.preventDefault();
-  const fd = new FormData(submitForm);
-  const date = String(fd.get("date") || "");
-  const dateLabel = date ? new Date(date + "T12:00:00").toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" }) : "";
-  const item = {
-    id: "sub-" + Date.now().toString(36),
-    category: String(fd.get("category")),
-    title: String(fd.get("title")).trim(),
-    date, dateLabel,
-    location: String(fd.get("location")).trim(),
-    summary: String(fd.get("summary")).trim(),
-    details: String(fd.get("summary")).trim(),
-    source: String(fd.get("source")).trim(),
-    url: String(fd.get("url") || "").trim(),
-    badge: "Novo",
-    addedAt: new Date().toISOString(),
-    userSubmitted: true,
-  };
-  submissions = [item, ...submissions];
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(submissions)); } catch {}
-  items = [...submissions, ...seedItems];
-  searchInput.value = "";
-  render();
-  const body = encodeURIComponent(`**Título:** ${item.title}\n**Categoria:** ${CATEGORY_LABELS[item.category]}\n**Data:** ${item.dateLabel} (${item.date})\n**Local:** ${item.location}\n**Fonte:** ${item.source}\n**Link:** ${item.url || "—"}\n\n${item.summary}`);
-  document.getElementById("issueLink").href = `https://github.com/amarcos20/bioinf-pt/issues/new?title=${encodeURIComponent("[Evento] " + item.title)}&body=${body}`;
-  document.getElementById("submitNote").hidden = false;
-  submitForm.reset();
-  setTimeout(() => { submitModal.close(); document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" }); }, 1400);
+  const fd = Object.fromEntries(new FormData(submitForm));
+  const payload = { ...fd, type: currentType, consent: submitForm.elements.consent.checked, t: openedAt, turnstile: turnstileToken };
+  formError.hidden = true;
+  showErrors({});
+  if (!API) {
+    const miss = {};
+    for (const k of ["title", "organizer", "url", "summary", "date"]) if (!String(fd[k] || "").trim()) miss[k] = "Campo obrigatório.";
+    if (!payload.consent) miss.consent = "É preciso aceitar para submeter.";
+    if (Object.keys(miss).length) { showErrors(miss); if (miss.consent) { formError.textContent = miss.consent; formError.hidden = false; } return; }
+    // Sem serviço configurado: abre uma issue já preenchida para revisão manual.
+    const lines = Object.entries(fd).filter(([k, v]) => v && !["website", "consent", "contact"].includes(k)).map(([k, v]) => `**${k}:** ${v}`).join("\n");
+    const url = `https://github.com/amarcos20/bioinf-pt/issues/new?title=${encodeURIComponent("[" + MOMENTS[currentType].label + "] " + (fd.title || ""))}&body=${encodeURIComponent(lines)}`;
+    window.open(url, "_blank", "noopener");
+    document.getElementById("doneMsg").textContent = "Abrimos uma issue no GitHub já preenchida. Basta submetê-la para a proposta ficar em revisão.";
+    showStep("done");
+    return;
+  }
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true; btn.textContent = "A enviar…";
+  try {
+    const res = await fetch(`${API}/submit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.ok) {
+      document.getElementById("doneMsg").textContent = "A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.";
+      showStep("done");
+    } else if (data.errors) showErrors(data.errors);
+    else { formError.textContent = data.error || "Não foi possível enviar. Tenta mais tarde."; formError.hidden = false; }
+  } catch {
+    formError.textContent = "Sem ligação ao serviço. Tenta outra vez dentro de instantes."; formError.hidden = false;
+  } finally {
+    btn.disabled = false; btn.textContent = "Enviar para revisão";
+    if (window.turnstile) try { window.turnstile.reset(); turnstileToken = ""; } catch {}
+  }
 });
 
 /* Newsletter (demonstração local — ligar serviço real no README) */

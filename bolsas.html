@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261210e" />
+  <link rel="stylesheet" href="styles.css?v=20261216" />
 </head>
 <body data-view="bolsas">
   <header class="topbar">
@@ -21,7 +21,7 @@
         <img class="brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
       </a>
       <div class="top-actions">
-        <button class="btn-dark" id="openSubmit" type="button">Submeter evento</button>
+        <button class="btn-dark" id="openSubmit" type="button">Adicionar momento</button>
         <button class="burger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPanel">
           <span></span><span></span><span></span>
         </button>
@@ -80,7 +80,7 @@
         </div>
       </div>
       <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
-      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou secção do menu — ou <button class="linklike" id="emptySubmit" type="button">submete o evento</button>.</p>
+      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou secção do menu — ou <button class="linklike" id="emptySubmit" type="button">adiciona um momento</button>.</p>
     </section>
 
 
@@ -115,7 +115,7 @@
         <a href="bolsas.html">Bolsas</a>
         <a href="carreiras.html">Carreiras em Portugal</a>
         <a href="fontes.html">Fontes</a>
-        <button class="linklike footer-link" id="footerSubmit" type="button">Submeter evento</button>
+        <button class="linklike footer-link" id="footerSubmit" type="button">Adicionar momento</button>
       </div>
       <div>
         <h3>Referências</h3>
@@ -140,36 +140,32 @@
 
   <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
     <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
-    <h2 id="submitTitle">Submeter evento</h2>
-    <p class="modal-sub">Preenche os dados essenciais. O cartão aparece de imediato na agenda (guardado neste navegador); para publicação permanente, abre também uma issue no GitHub.</p>
-    <form id="submitForm" class="submit-form">
-      <label>Título <input name="title" required placeholder="Ex.: Workshop de Nextflow e Pipelines Genómicos" /></label>
-      <div class="form-row">
-        <label>Categoria
-          <select name="category" required>
-            <option value="eventos">Evento</option>
-            <option value="formacoes">Formação</option>
-            <option value="novidades">Novidade</option>
-            <option value="bolsas">Bolsa</option>
-            <option value="carreiras">Carreira / oportunidade</option>
-          </select>
-        </label>
-        <label>Data <input name="date" type="date" required /></label>
-      </div>
-      <div class="form-row">
-        <label>Local <input name="location" required placeholder="Porto · Presencial / Online" /></label>
-        <label>Fonte / instituição <input name="source" required placeholder="Ex.: FCUP, BioData.pt…" /></label>
-      </div>
-      <label>Resumo (2 linhas) <textarea name="summary" rows="3" required placeholder="O que é, para quem é, e o que se aprende."></textarea></label>
-      <label>Link oficial <input name="url" type="url" placeholder="https://…" /></label>
+    <h2 id="submitTitle">Adicionar momento</h2>
+    <div id="stepType">
+      <p class="modal-sub">O que queres partilhar com a comunidade? Cada proposta é revista antes de aparecer no site.</p>
+      <div class="type-grid" id="typeGrid"></div>
+    </div>
+    <form id="submitForm" class="submit-form" hidden novalidate>
+      <button class="linklike back-link" type="button" id="backToType">← Mudar tipo</button>
+      <p class="type-chip" id="typeChip"></p>
+      <div id="dynFields"></div>
+      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="check"><input type="checkbox" name="consent" /> <span>Confirmo que a informação é verdadeira e que posso partilhá-la. Percebo que será revista antes de ser publicada.</span></label>
+      <div id="turnstileBox"></div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
       <div class="form-actions">
         <button class="btn-ghost" type="button" id="submitCancel">Cancelar</button>
-        <button class="btn-dark" type="submit">Adicionar à agenda</button>
+        <button class="btn-dark" type="submit" id="submitBtn">Enviar para revisão</button>
       </div>
-      <p class="form-note" id="submitNote" hidden>Adicionado! <a id="issueLink" href="#" target="_blank" rel="noopener">Abrir issue no GitHub para revisão editorial →</a></p>
     </form>
+    <div id="stepDone" hidden>
+      <p class="done-title">Recebido. Obrigado!</p>
+      <p class="modal-sub" id="doneMsg">A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.</p>
+      <div class="form-actions"><button class="btn-dark" type="button" id="doneClose">Fechar</button></div>
+    </div>
   </dialog>
 
-  <script src="app.js?v=20261210e"></script>
+  <script src="config.js?v=20261216"></script>
+  <script src="app.js?v=20261216"></script>
 </body>
 </html>

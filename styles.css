@@ -166,3 +166,21 @@ a{color:inherit}
 
 /* Páginas de secção: o título já está no masthead */
 body:not([data-view="inicio"]) #sectionTitle{display:none}
+
+/* Adicionar momento */
+.type-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.type-card{display:flex;flex-direction:column;gap:4px;text-align:left;padding:14px 16px;border:1px solid var(--line-dark);border-radius:4px;background:#fff;cursor:pointer;font:inherit;color:var(--ink)}
+.type-card strong{font-family:var(--serif);font-weight:500;font-size:1.2rem}
+.type-card span{color:var(--muted);font-size:.85rem}
+.type-card:hover,.type-card:focus-visible{border-color:var(--ink);outline:none;box-shadow:0 0 0 1px var(--ink)}
+.type-chip{margin:0;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.back-link{align-self:flex-start;font-size:.85rem}
+#dynFields{display:flex;flex-direction:column;gap:14px}
+.submit-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.submit-form label.check{flex-direction:row;align-items:flex-start;gap:10px;font-weight:400;font-size:.85rem;color:var(--muted)}
+.submit-form label.check input{margin-top:3px}
+.err{color:#b3261e;font-weight:400;min-height:0}
+.err:empty{display:none}
+.form-error{color:#b3261e;margin:0;font-weight:500}
+.done-title{font-family:var(--serif);font-size:1.6rem;margin:0 0 8px}
+@media (max-width:640px){.type-grid{grid-template-columns:1fr}}
