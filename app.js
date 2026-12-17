@@ -10,9 +10,18 @@ function dateLabelOf(it) {
   const d = new Date(it.date + "T12:00:00");
   return isNaN(d) ? it.date : d.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
 }
+/* Fim de validade: «endDate» se existir; senão a própria data, para eventos, formações e bolsas.
+   Passada essa data (dia inclusive), a entrada deixa de aparecer. Notícias e carreiras ficam até serem apagadas. */
+const AUTO_EXPIRE = ["eventos", "formacoes", "bolsas"];
+function isExpired(it) {
+  const end = it.endDate || (AUTO_EXPIRE.includes(it.category) ? it.date : "");
+  if (!end) return false;
+  const today = new Date().toLocaleDateString("sv-SE");
+  return String(end).slice(0, 10) < today;
+}
 function normalize(list) {
   return (Array.isArray(list) ? list : [])
-    .filter((it) => it && it.published !== false)
+    .filter((it) => it && it.published !== false && !isExpired(it))
     .map((it) => ({ ...it, dateLabel: dateLabelOf(it), details: it.details || it.summary || "" }));
 }
 

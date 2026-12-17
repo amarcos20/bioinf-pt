@@ -1,0 +1,25 @@
+name: Limpar entradas terminadas
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  limpar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/limpar_expirados.py
+      - name: Commit se houve alterações
+        run: |
+          if [ -n "$(git status --porcelain data/items.json)" ]; then
+            git config user.name "bioinf-pt-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/items.json
+            git commit -m "Remove entradas terminadas"
+            git push
+          fi

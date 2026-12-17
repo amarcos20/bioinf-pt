@@ -40,6 +40,12 @@ content:
         required: true
         options:
           format: yyyy-MM-dd
+      - name: endDate
+        label: Data de fim (opcional)
+        type: date
+        options:
+          format: yyyy-MM-dd
+        description: "Último dia do evento/prazo. Depois desta data a entrada desaparece do site e é apagada automaticamente. Se ficar vazio, eventos, formações e bolsas usam a data acima."
       - name: dateLabel
         label: Texto da data (opcional)
         type: string

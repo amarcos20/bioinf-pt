@@ -86,7 +86,7 @@ a{color:inherit}
 .entry p{margin:0 0 10px;color:#4A4A4A;font-size:.98rem;max-width:560px}
 .entry .entry-kicker{margin-bottom:8px}
 .entry-thumb{border:1px solid var(--line);background:var(--bg-soft);aspect-ratio:4/3;overflow:hidden}
-.entry-thumb svg,.entry-thumb img,.featured-cover img,.article-cover img{width:100%;height:100%;display:block;object-fit:cover}
+.entry-thumb svg,.entry-thumb img,.featured-cover img,.article-cover img{width:100%;height:100%;display:block;object-fit:contain;padding:14px;box-sizing:border-box;background:#fff}
 .badge-urgent{color:var(--red);font-weight:600}
 .empty{color:var(--muted);padding:28px 0}
 /* About */
