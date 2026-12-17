@@ -54,6 +54,10 @@ function tagClass(item) {
 
 /* Capa editorial gerada: padrão geométrico determinístico a partir do id
    (motivo de blocos do logótipo, em verde/vermelho/cinzento sobre papel). */
+function coverImg(item) {
+  return `<img src="${esc(item.image)}" alt="" loading="lazy" onerror="this.remove()" />`;
+}
+function cover(item) { return item.image ? coverImg(item) : coverSVG(item); }
 function coverSVG(item) {
   let h = 2166136261;
   const s = String(item.id || item.title || "");
@@ -123,7 +127,7 @@ function render() {
           <span class="entry-meta"><strong>${esc(f.dateLabel)}</strong> · ${esc(f.location)} · ${esc(f.source)}</span>
           <span class="readmore">Ler detalhes →</span>
         </span>
-        <span class="featured-cover">${coverSVG(f)}</span>
+        <span class="featured-cover">${cover(f)}</span>
       </button>`;
     featuredEl.querySelector(".featured").addEventListener("click", () => openDetail(f.id));
   } else if (featuredSection) {
@@ -140,7 +144,7 @@ function render() {
         <p>${esc(it.summary)}</p>
         <span class="entry-meta">${esc(it.source)}${it.userSubmitted ? " · Submetido por ti" : ""}</span>
       </span>
-      <span class="entry-thumb">${coverSVG(it)}</span>
+      <span class="entry-thumb">${cover(it)}</span>
     </button>`).join("");
   grid.querySelectorAll(".entry").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
 }
@@ -171,7 +175,7 @@ function openDetail(id) {
   detailBody.innerHTML = `
     ${kickerHTML(it)}
     <h2 id="detailTitle">${esc(it.title)}</h2>
-    <div class="article-cover">${coverSVG(it)}</div>
+    <div class="article-cover">${cover(it)}</div>
     <div class="article-meta"><span><strong>${esc(it.dateLabel)}</strong></span><span>${esc(it.location)}</span><span>Fonte: ${esc(it.source)}</span></div>
     <p class="article-body">${esc(it.details || it.summary)}</p>
     <div class="article-actions">

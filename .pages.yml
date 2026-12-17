@@ -65,6 +65,11 @@ content:
         label: Link oficial
         type: string
         description: "Página oficial de inscrição ou da fonte (https://…)."
+      - name: image
+        label: Imagem
+        type: image
+        required: true
+        description: "Obrigatória. Se o evento não tiver imagem própria, usa a imagem (logótipo) da instituição organizadora."
       - name: badge
         label: Destaque (opcional)
         type: string
