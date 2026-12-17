@@ -265,7 +265,7 @@ function buildFields(type) {
   html += field("url", "Link oficial (https)", input("url", 'type="url" maxlength="300" placeholder="https://…"'));
   html += field("summary", "Resumo (até 280 caracteres)", '<textarea name="summary" rows="3" maxlength="280" placeholder="O que é, para quem é, o que se ganha."></textarea>');
   html += field("details", "Detalhes (opcional)", '<textarea name="details" rows="4" maxlength="1500" placeholder="Programa, requisitos, como candidatar."></textarea>');
-  html += field("contact", "O teu email (opcional, só eu vejo; não é publicado)", input("contact", 'type="email" maxlength="120" placeholder="para te responder se for preciso"'));
+  html += field("contact", "Email", input("contact", 'type="email" maxlength="120" autocomplete="email"'));
   return html;
 }
 
