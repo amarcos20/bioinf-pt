@@ -17,7 +17,8 @@ PAGES = {
     "noticias.html": ("novidades", "Notícias", "Novidades de ciência e tecnologia relevantes para a área."),
     "bolsas.html": ("bolsas", "Bolsas", "Bolsas de investigação e respetivos prazos de candidatura."),
     "carreiras.html": ("carreiras", "Carreiras em Portugal", "Vagas e oportunidades de investigação em bioinformática e biologia computacional."),
-    "fontes.html": ("fontes", "Fontes", "As instituições e referências que o Bioinf.pt segue."),
+    "blog.html": ("blog", "Blog", "Artigos da comunidade sobre temas atuais em bioinformática."),
+    "artigo.html": ("blog", "Artigo", ""),
 }
 
 MASTHEAD = """    <section class="masthead wrap">
@@ -42,6 +43,20 @@ CURSOS = """    <section class="wrap cursos" id="cursos" aria-labelledby="cursos
 
 """
 
+BLOG = """    <section class="wrap blog" id="blog" aria-label="Artigos">
+      <div class="blog-tools" id="blogTags" role="group" aria-label="Filtrar por tema"></div>
+      <div id="blogList"><p class="empty">A carregar os artigos…</p></div>
+      <p class="blog-cta">Queres escrever? Envia o teu artigo para <a href="mailto:ola@bioinf.pt?subject=Artigo%20para%20o%20blog">ola@bioinf.pt</a>.</p>
+    </section>
+
+"""
+
+ARTIGO = """    <article class="wrap artigo" id="artigo" aria-live="polite">
+      <p class="empty">A carregar o artigo…</p>
+    </article>
+
+"""
+
 def strip_section(html, start_marker, end_marker):
     i = html.index(start_marker)
     j = html.index(end_marker, i) + len(end_marker)
@@ -54,25 +69,29 @@ for filename, (view, title, intro) in PAGES.items():
         "<title>Bioinf.pt | Conectar a bioinformática em Portugal</title>",
         f"<title>{title} | Bioinf.pt</title>")
     # menu e barra de navegação: marcar a secção atual
+    alvo = "blog.html" if filename == "artigo.html" else filename
     for cls in ("menu-item", "nav-link"):
         html = html.replace(f'class="{cls} is-active" href="index.html"', f'class="{cls}" href="index.html"')
-        html = html.replace(f'class="{cls}" href="{filename}"', f'class="{cls} is-active" href="{filename}"')
+        html = html.replace(f'class="{cls}" href="{alvo}"', f'class="{cls} is-active" href="{alvo}"')
     # masthead próprio da secção
     html = re.sub(r'    <section class="masthead wrap">.*?</section>\n',
                   MASTHEAD.format(title=title, intro=intro), html, count=1, flags=re.S)
     # sem destaque fora da página inicial
     html = strip_section(html, '    <section class="wrap" id="featuredSection"',
                          '    </section>\n')
-    if view == "fontes":
+    html = strip_section(html, '    <section class="reveal wrap about">', '    </section>\n')
+    if view == "blog":
         html = strip_section(html, '    <section class="wrap agenda" id="agenda">', '    </section>\n')
-        html = strip_section(html, '    <section class="reveal wrap about">', '    </section>\n')
+        if filename == "artigo.html":
+            html = re.sub(r'    <section class="masthead wrap">.*?</section>\n', "", html, count=1, flags=re.S)
+            html = html.replace("<title>Artigo | Bioinf.pt</title>", "<title>Blog | Bioinf.pt</title>")
+            html = html.replace("    <section class=\"reveal wrap newsletter\">", ARTIGO + "    <section class=\"reveal wrap newsletter\">", 1)
+        else:
+            html = html.replace("    <section class=\"reveal wrap newsletter\">", BLOG + "    <section class=\"reveal wrap newsletter\">", 1)
     else:
-        html = html.replace('<h2 id="sectionTitle">Novidades recentes</h2>',
-                            f'<h2 id="sectionTitle">{title}</h2>')
+        html = html.replace('<h2 id="sectionTitle">Novidades recentes</h2>', f'<h2 id="sectionTitle">{title}</h2>')
         html = html.replace('<p class="section-intro" id="sectionIntro">As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras.</p>',
                             f'<p class="section-intro" id="sectionIntro">{intro}</p>')
-        html = strip_section(html, '    <section class="reveal wrap about">', '    </section>\n')
-        html = strip_section(html, '    <section class="reveal wrap sources" id="fontes">', '    </section>\n')
     if view == "formacoes":
         # cursos de bioinformática (renderizados por app.js a partir de data/cursos.json)
         html = html.replace('    <section class="wrap agenda" id="agenda">', CURSOS + '    <section class="wrap agenda" id="agenda">', 1)

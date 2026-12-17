@@ -91,6 +91,20 @@
       "qa": []
     },
     {
+      "id": "mest-ua",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Bioinformática Clínica",
+      "instituicao": "Universidade de Aveiro",
+      "sigla": "UA",
+      "unidade": "",
+      "cidade": "Aveiro",
+      "duracao": "120 ECTS · 2.º ciclo",
+      "descricao": "Duas áreas de especialização: Bioinformática do Genoma e Apoio à Decisão Clínica.",
+      "imagem": "",
+      "url": "https://www.ua.pt/pt/curso/461",
+      "qa": []
+    },
+    {
       "id": "mest-fcul",
       "nivel": "mestrado",
       "nome": "Mestrado em Bioinformática e Biologia Computacional",

@@ -10,7 +10,6 @@ Portal web leve e minimalista, em Português de Portugal, que agrega **eventos, 
 - Pesquisa em tempo real por cidade, tema ou instituição + filtros por categoria (Eventos, Formações, Novidades, Bolsas)
 - Cartões com fonte e link oficial; modal de detalhes com botão «Copiar resumo»
 - Botão «Adicionar momento»: evento, formação, bolsa, vaga ou notícia. A proposta entra como rascunho e só é publicada depois de aprovada por email (ver `worker/README.md`)
-- Secção de fontes (BioData.pt/ELIXIR Portugal, ELIXIR TeSS, BIOPOLIS/CIBIO)
 - Banner de newsletter quinzenal (demonstração local — ver «Newsletter real»)
 - Identidade visual: verde esmeralda `#059669`, vermelho `#DC2626`, fundo branco/`#F8FAF9`, Plus Jakarta Sans
 

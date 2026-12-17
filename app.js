@@ -446,5 +446,86 @@ document.getElementById("cursosFiltros")?.addEventListener("click", (e) => {
 });
 cursosGrid?.addEventListener("click", (e) => { const b = e.target.closest("[data-qa]"); if (b) openQA(b.dataset.qa); });
 
+/* Blog */
+const blogList = document.getElementById("blogList");
+const artigoEl = document.getElementById("artigo");
+let blogPosts = [];
+let blogTag = "";
+const fmtDate = (d) => { const x = new Date(d + "T12:00:00"); return isNaN(x) ? d : x.toLocaleDateString("pt-PT", { day: "numeric", month: "long", year: "numeric" }); };
+function inlineMd(t) {
+  return esc(t)
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|mailto:[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+function mdToHtml(src) {
+  const out = [];
+  let list = null;
+  const flush = () => { if (list) { out.push(`<ul>${list.map((l) => `<li>${inlineMd(l)}</li>`).join("")}</ul>`); list = null; } };
+  for (const block of String(src || "").replace(/\r/g, "").split(/\n{2,}/)) {
+    const lines = block.split("\n");
+    if (lines.every((l) => /^[-*] /.test(l))) { flush(); out.push(`<ul>${lines.map((l) => `<li>${inlineMd(l.slice(2))}</li>`).join("")}</ul>`); continue; }
+    flush();
+    const t = block.trim();
+    if (!t) continue;
+    if (t.startsWith("### ")) out.push(`<h3>${inlineMd(t.slice(4))}</h3>`);
+    else if (t.startsWith("## ")) out.push(`<h2>${inlineMd(t.slice(3))}</h2>`);
+    else if (t.startsWith("> ")) out.push(`<blockquote>${inlineMd(t.replace(/^> ?/gm, ""))}</blockquote>`);
+    else out.push(`<p>${inlineMd(t).replace(/\n/g, "<br>")}</p>`);
+  }
+  flush();
+  return out.join("\n");
+}
+function renderBlog() {
+  if (!blogList) return;
+  const tags = [...new Set(blogPosts.flatMap((p) => p.tags || []))];
+  const tagsEl = document.getElementById("blogTags");
+  tagsEl.hidden = tags.length < 2;
+  tagsEl.innerHTML = tags.length < 2 ? "" : ["", ...tags].map((t) => `<button type="button" class="pill${t === blogTag ? " is-active" : ""}" data-tag="${esc(t)}" aria-pressed="${t === blogTag}">${t ? esc(t) : "Todos"}</button>`).join("");
+  const list = blogPosts.filter((p) => !blogTag || (p.tags || []).includes(blogTag));
+  blogList.innerHTML = list.length ? list.map((p, n) => `
+    <a class="post" style="--i:${n}" href="artigo.html?p=${encodeURIComponent(p.id)}">
+      <span class="post-date">${esc(fmtDate(p.date))}</span>
+      <span>
+        <span class="entry-kicker"><span class="cat">${esc((p.tags || [])[0] || "Artigo")}</span></span>
+        <h3>${esc(p.title)}</h3>
+        <p>${esc(p.summary)}</p>
+        <span class="entry-meta">Por ${esc(p.author)}</span>
+      </span>
+    </a>`).join("") : '<p class="empty">Ainda não há artigos neste tema.</p>';
+}
+function renderArtigo() {
+  const id = new URLSearchParams(location.search).get("p");
+  const p = blogPosts.find((x) => x.id === id);
+  if (!p) { artigoEl.innerHTML = '<p class="empty">Artigo não encontrado.</p><p><a class="back-blog" href="blog.html">← Voltar ao blog</a></p>'; return; }
+  document.title = `${p.title} | Bioinf.pt`;
+  artigoEl.innerHTML = `
+    <a class="back-blog" href="blog.html">← Blog</a>
+    <span class="entry-kicker"><span class="cat">${esc((p.tags || []).join(" · ") || "Artigo")}</span></span>
+    <h1>${esc(p.title)}</h1>
+    <p class="artigo-meta">Por <strong>${esc(p.author)}</strong> · ${esc(fmtDate(p.date))}</p>
+    <div class="artigo-body">${mdToHtml(p.body)}</div>
+    <div class="article-actions"><button class="btn-ghost" type="button" id="copyLink">Copiar ligação</button></div>`;
+  document.getElementById("copyLink").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Copiado!"; } catch { e.target.textContent = "Não foi possível copiar"; }
+  });
+}
+async function loadBlog() {
+  if (!blogList && !artigoEl) return;
+  try {
+    const res = await fetch("data/blog.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    blogPosts = (await res.json()).filter((p) => p && p.published !== false).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+    blogList ? renderBlog() : renderArtigo();
+  } catch {
+    (blogList || artigoEl).innerHTML = '<p class="empty">Não foi possível carregar os artigos. Recarrega a página.</p>';
+  }
+}
+document.getElementById("blogTags")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-tag]");
+  if (b) { blogTag = b.dataset.tag; renderBlog(); }
+});
+
 loadItems();
 loadCursos();
+loadBlog();

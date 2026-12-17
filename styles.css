@@ -282,3 +282,44 @@ main{animation:page-in .7s var(--ease-out) both}
   *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}
   .js .reveal{opacity:1;transform:none}
 }
+
+/* Blog */
+.blog{padding:36px 24px 8px}
+.blog-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.blog-tools[hidden]{display:none}
+.post{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:background-color .35s var(--ease)}
+.post:hover{background:var(--bg-soft)}
+.post-date{font-size:.9rem;font-weight:600;color:var(--ink);padding-top:4px}
+.post h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;color:var(--ink);margin:0 0 8px}
+.post:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.post p{margin:0 0 10px;color:#4A4A4A;max-width:620px}
+.blog #blogList .post{animation:rise .7s var(--ease-out) both;animation-delay:calc(min(var(--i,0),8)*55ms)}
+.blog-cta{margin:28px 0 0;color:var(--muted)}
+.artigo{padding:56px 24px 24px;max-width:760px}
+.back-blog{display:inline-block;margin-bottom:28px;font-size:.9rem;color:var(--muted);text-decoration:none;transition:color .2s,transform .25s var(--ease)}
+.back-blog:hover{color:var(--ink);transform:translateX(-3px)}
+.artigo h1{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3.1rem);line-height:1.1;letter-spacing:-.015em;color:var(--ink);margin:0 0 16px;overflow-wrap:anywhere}
+.artigo-meta{color:var(--muted);margin:0 0 32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.artigo-body{font-size:1.1rem;line-height:1.75;color:#2B2B2B;overflow-wrap:anywhere}
+.artigo-body h2{font-family:var(--serif);font-weight:500;font-size:1.65rem;color:var(--ink);margin:2em 0 .5em}
+.artigo-body h3{font-size:1.15rem;color:var(--ink);margin:1.6em 0 .4em}
+.artigo-body p,.artigo-body ul{margin:0 0 1.1em}
+.artigo-body li{margin:.3em 0}
+.artigo-body a{color:var(--green)}
+.artigo-body blockquote{margin:1.4em 0;padding:2px 0 2px 18px;border-left:2px solid var(--green);color:#454545;font-family:var(--serif);font-size:1.2rem}
+@media (max-width:640px){.post{grid-template-columns:1fr;gap:8px}.artigo{padding-top:36px}}
+
+/* Telemóvel: barra superior sem sobreposições e sem largura a mais */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+@media (max-width:640px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .topbar-inner{padding:10px 18px;gap:10px}
+  .brand{flex:1 1 auto;min-width:0}
+  .brand-logo{height:26px;max-width:100%}
+  .top-actions{gap:8px}
+  .top-actions .btn-dark{white-space:nowrap}
+  .newsletter-form{flex-wrap:wrap}
+  .newsletter-form .btn-dark{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:480px){.lbl-long{display:none}}

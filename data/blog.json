@@ -1,0 +1,12 @@
+[
+  {
+    "id": "escrever-no-bioinf-pt",
+    "title": "Escrever no Bioinf.pt",
+    "author": "Equipa Bioinf.pt",
+    "date": "2026-12-18",
+    "tags": ["Comunidade"],
+    "summary": "O blog é aberto a quem trabalha ou estuda bioinformática em Portugal. Como propor um artigo.",
+    "body": "O blog do Bioinf.pt serve para discutir temas atuais da área, escritos por quem os vive: investigadores, estudantes, profissionais da indústria e docentes.\n\n## O que procuramos\n\n- Análises e opiniões sobre temas atuais: ferramentas, métodos, dados abertos, IA em biologia.\n- Experiências pessoais: um mestrado, um estágio, a mudança para a indústria.\n- Guias curtos e práticos.\n\n## Como participar\n\nEscreve um rascunho de 500 a 1500 palavras e envia-o para [ola@bioinf.pt](mailto:ola@bioinf.pt). Lemos, sugerimos ajustes se for preciso e publicamos com o teu nome e, se quiseres, a tua afiliação.\n\n## Formato\n\nOs artigos aceitam títulos, listas, **negrito**, *itálico* e ligações. Cita sempre as fontes.",
+    "published": true
+  }
+]
