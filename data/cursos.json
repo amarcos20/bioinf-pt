@@ -86,7 +86,7 @@
       "cidade": "Porto",
       "duracao": "2.º ciclo",
       "descricao": "Imunologia com dados: laboratório, ómicas, ciência de dados e biologia de sistemas.",
-      "imagem": "assets/universidades/icbas.png",
+      "imagem": "assets/universidades/misi.jpg",
       "url": "https://misi.icbas.up.pt/",
       "qa": []
     },
@@ -100,7 +100,7 @@
       "cidade": "Lisboa",
       "duracao": "2.º ciclo",
       "descricao": "Formação em análise de dados biológicos, algoritmos e modelação.",
-      "imagem": "assets/universidades/ulisboa.png",
+      "imagem": "assets/universidades/ulisboa.svg",
       "url": "https://fenix.ciencias.ulisboa.pt/degrees/bioinformatica-e-biologia-computacional-564500436615187",
       "qa": []
     },
@@ -114,7 +114,7 @@
       "cidade": "Coimbra",
       "duracao": "2.º ciclo",
       "descricao": "Organizado por quatro departamentos da FCTUC.",
-      "imagem": "assets/universidades/uc.png",
+      "imagem": "assets/universidades/uc.svg",
       "url": "https://www.uc.pt/fctuc/dcv/mestrados/mestrado-em-bioinformatica-e-biologia-computacional/",
       "qa": []
     },
@@ -142,7 +142,7 @@
       "cidade": "Braga",
       "duracao": "120 ECTS · 2.º ciclo",
       "descricao": "Mestrado do Departamento de Informática e da Escola de Engenharia.",
-      "imagem": "assets/universidades/uminho.png",
+      "imagem": "assets/universidades/uminho.svg",
       "url": "https://dges.gov.pt/simges/public/www/cursos/446",
       "qa": []
     }
