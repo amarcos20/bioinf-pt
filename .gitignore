@@ -1,3 +1,8 @@
 .DS_Store
 *.log
 .muse-github-snapshot-sync.json
+.env
+.env.*
+.dev.vars
+*.pem
+*.key

@@ -4,7 +4,7 @@ import worker from "../src/index.js";
 import { validate, signToken, verifyToken, findDuplicate } from "../src/lib.js";
 
 const NOW = Date.parse("2026-12-16T12:00:00Z");
-const env = { GITHUB_REPO: "o/r", GITHUB_BRANCH: "main", GITHUB_TOKEN: "t", RESEND_API_KEY: "k", OWNER_EMAIL: "dono@example.com", SIGNING_SECRET: "s3cret", ALLOWED_ORIGINS: "https://amarcos20.github.io" };
+const env = { GITHUB_REPO: "o/r", GITHUB_BRANCH: "main", GITHUB_TOKEN: "t", RESEND_API_KEY: "k", OWNER_EMAIL: "dono@example.com", SIGNING_SECRET: "s3cret-s3cret-s3cret", ALLOWED_ORIGINS: "https://amarcos20.github.io" };
 const good = { type: "formacao", kind: "Workshop", title: "Workshop de Nextflow", organizer: "Grupo X", url: "https://exemplo.pt/ws", summary: "Introdução prática ao Nextflow para análise de dados.", date: "2027-02-12", endDate: "2027-02-14", mode: "presencial", city: "Porto", consent: true, t: NOW - 20000 };
 
 function fake(initial = []) {
@@ -112,9 +112,17 @@ test("rejeitar apaga o rascunho", async () => {
 });
 
 test("token adulterado ou expirado é inválido", async () => {
-  const tk = await signToken("s3cret", { id: "x", a: "approve", exp: NOW + 1000 });
-  assert.ok(await verifyToken("s3cret", tk, NOW));
+  const tk = await signToken("s3cret-s3cret-s3cret", { id: "x", a: "approve", exp: NOW + 1000 });
+  assert.ok(await verifyToken("s3cret-s3cret-s3cret", tk, NOW));
   assert.equal(await verifyToken("outro", tk, NOW), null);
-  assert.equal(await verifyToken("s3cret", tk, NOW + 5000), null);
-  assert.equal(await verifyToken("s3cret", tk.slice(0, -2) + "xx", NOW), null);
+  assert.equal(await verifyToken("s3cret-s3cret-s3cret", tk, NOW + 5000), null);
+  assert.equal(await verifyToken("s3cret-s3cret-s3cret", tk.slice(0, -2) + "xx", NOW), null);
+});
+
+test("segurança: segredo curto, origem em falta e pedido grande são recusados", async () => {
+  const s = fake([]);
+  assert.equal(await verifyToken("curto", await signToken("s3cret-s3cret-s3cret", { id: "x", a: "approve", exp: NOW + 1000 }), NOW), null);
+  await assert.rejects(() => signToken("curto", { id: "x", a: "approve", exp: NOW + 1000 }));
+  assert.equal((await call("/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(good) }, s)).status, 403);
+  assert.equal((await post({ ...good, details: "x".repeat(30000) }, s)).status, 413);
 });

@@ -100,3 +100,18 @@ content:
           format: "yyyy-MM-dd'T'HH:mm:ss"
         default: now
         description: "Controla a ordem nas «Novidades recentes» da página inicial. Deixa a data/hora atual para entradas novas."
+
+  - name: blog
+    label: Blog (artigos)
+    type: file
+    path: data/blog.json
+    list: true
+    fields:
+      - { name: id, label: Identificador (slug), type: string, required: true, pattern: "^[a-z0-9]+(-[a-z0-9]+)*$", description: "Vai no endereço do artigo. Sem espaços nem acentos. Não repetir." }
+      - { name: title, label: Título, type: string, required: true }
+      - { name: author, label: Autor(a), type: string, required: true, description: "Nome e, se quiseres, afiliação. Ex.: Ana Silva, FCUP." }
+      - { name: date, label: Data, type: date, required: true, options: { format: yyyy-MM-dd } }
+      - { name: tags, label: Temas, type: string, list: true, description: "Ex.: IA, Genómica, Carreira. O primeiro aparece como etiqueta." }
+      - { name: summary, label: Resumo (2 linhas), type: text, required: true }
+      - { name: body, label: Texto, type: text, required: true, description: "Parágrafos separados por linha em branco. ## Título, ### Subtítulo, - listas, **negrito**, *itálico*, [texto](https://link), > citação." }
+      - { name: published, label: Publicado, type: boolean, default: true, description: "Desativa para guardar como rascunho." }

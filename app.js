@@ -61,10 +61,18 @@ function tagClass(item) {
   return "cat";
 }
 
+/* Imagens que não carregam: sem handlers inline (compatível com a CSP) */
+document.addEventListener("error", (e) => {
+  const el = e.target;
+  if (!(el instanceof HTMLImageElement)) return;
+  if (el.dataset.fallback === "mono") el.outerHTML = el.dataset.fb || "";
+  else if (el.dataset.fallback === "remove") el.remove();
+}, true);
+
 /* Capa editorial gerada: padrão geométrico determinístico a partir do id
    (motivo de blocos do logótipo, em verde/vermelho/cinzento sobre papel). */
 function coverImg(item) {
-  return `<img src="${esc(item.image)}" alt="" loading="lazy" onerror="this.remove()" />`;
+  return `<img src="${esc(item.image)}" alt="" loading="lazy" data-fallback="remove" />`;
 }
 function cover(item) { return item.image ? coverImg(item) : coverSVG(item); }
 function coverSVG(item) {
@@ -380,7 +388,7 @@ function monogram(c) {
   return `<span class="mono${tone}" aria-hidden="true">${esc(c.sigla)}</span>`;
 }
 function cursoImg(c) {
-  return `<img src="${esc(c.imagem)}" alt="${esc(c.instituicao)}" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(monogram(c))}" />`;
+  return `<img src="${esc(c.imagem)}" alt="${esc(c.instituicao)}" loading="lazy" data-fallback="mono" data-fb="${esc(monogram(c))}" />`;
 }
 function renderCursos() {
   if (!cursosGrid) return;

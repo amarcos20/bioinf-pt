@@ -7,6 +7,7 @@ import { TYPES, validate, buildItem, findDuplicate, mutateItems, signToken, veri
 import { page, esc, emailContent, decisionPage } from "./pages.js";
 
 const MAX_PENDING = 30;
+const MAX_BODY = 20000; // bytes: o formulário legítimo fica muito abaixo
 const TOKEN_TTL = 30 * 86400000;
 const hits = new Map(); // limite por IP, por instância (ajuda, não substitui o Turnstile)
 
@@ -17,7 +18,7 @@ function cors(env, req) {
   if (o && origins(env).includes(o)) Object.assign(h, { "Access-Control-Allow-Origin": o, "Access-Control-Allow-Methods": "POST, OPTIONS", "Access-Control-Allow-Headers": "Content-Type", "Access-Control-Max-Age": "86400" });
   return h;
 }
-const json = (env, req, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", ...cors(env, req) } });
+const json = (env, req, data, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-content-type-options": "nosniff", ...cors(env, req) } });
 
 function rateLimited(ip, now) {
   const recent = (hits.get(ip) || []).filter((t) => now - t < 3600000);
@@ -52,8 +53,12 @@ function warningsFor(it, v) {
 }
 
 async function submit(req, env, fetchFn, now) {
+  if (typeof env.SIGNING_SECRET !== "string" || env.SIGNING_SECRET.length < 16) { console.error("SIGNING_SECRET em falta ou curto"); return json(env, req, { ok: false, error: "Serviço indisponível." }, 503); }
+  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return json(env, req, { ok: false, error: "Pedido demasiado grande." }, 413);
   let body;
-  try { body = await req.json(); } catch { return json(env, req, { ok: false, error: "Pedido inválido." }, 400); }
+  const raw = await req.text();
+  if (raw.length > MAX_BODY) return json(env, req, { ok: false, error: "Pedido demasiado grande." }, 413);
+  try { body = JSON.parse(raw); } catch { return json(env, req, { ok: false, error: "Pedido inválido." }, 400); }
   if (body && body.website) return json(env, req, { ok: true }); // honeypot: finge sucesso
   if (Number(body?.t) && now - Number(body.t) < 3000) return json(env, req, { ok: false, error: "Demasiado rápido. Tenta outra vez." }, 429);
   const ip = req.headers.get("CF-Connecting-IP") || "anon";
@@ -127,7 +132,7 @@ export default {
       if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
       const o = req.headers.get("Origin");
       if (pathname === "/submit" && req.method === "POST") {
-        if (o && !origins(env).includes(o)) return json(env, req, { ok: false, error: "Origem não permitida." }, 403);
+        if (!o || !origins(env).includes(o)) return json(env, req, { ok: false, error: "Origem não permitida." }, 403);
         return await submit(req, env, fetchFn, now);
       }
       if (pathname === "/decide" && (req.method === "GET" || req.method === "POST")) return await decide(req, env, fetchFn, now);

@@ -75,3 +75,11 @@ Projeto comunitário independente. Sem afiliação oficial às instituições re
 ## Cursos e perguntas de estudantes
 
 A página Formações lê `data/cursos.json`: cursos (licenciaturas e mestrados), com imagem, ligação para a página oficial e respostas de estudantes. Os logótipos estão em `assets/universidades/`; se uma imagem faltar, o cartão mostra a sigla da universidade. O texto para enviar aos estudantes e o formato das respostas estão em `docs/questionario-estudantes.md`.
+
+## Blog
+
+Os artigos estão em `data/blog.json` e abrem em `artigo.html?p=<id>`. Qualquer pessoa com acesso ao Pages CMS pode escrever em **Blog (artigos)**; quem não tiver acesso envia o texto para ola@bioinf.pt. O texto aceita um Markdown simples (ver o campo no CMS).
+
+## Segurança
+
+Ver `SECURITY.md`. Ao publicar o Worker, define `SIGNING_SECRET` com pelo menos 16 caracteres aleatórios (`openssl rand -hex 24`) e ativa o Turnstile (`TURNSTILE_SECRET` no Worker e `BIOINF_TURNSTILE_SITEKEY` em `config.js`) para travar bots.

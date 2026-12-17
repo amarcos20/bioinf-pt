@@ -32,7 +32,7 @@ export function dateLabel(type, date, endDate) {
 export function validUrl(u) {
   let x;
   try { x = new URL(u); } catch { return false; }
-  if (x.protocol !== "https:") return false;
+  if (x.protocol !== "https:" || x.username || x.password) return false;
   const h = x.hostname;
   if (!h.includes(".") || /^\d+(\.\d+){3}$/.test(h) || h.includes(":") || h === "localhost" || h.endsWith(".local")) return false;
   return u.length <= 300;
@@ -131,12 +131,16 @@ const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(
 const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 const hmacKey = (secret, usage) => crypto.subtle.importKey("raw", enc.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, [usage]);
 
+const needSecret = (secret) => { if (typeof secret !== "string" || secret.length < 16) throw new Error("SIGNING_SECRET em falta ou demasiado curto (mínimo 16 caracteres)"); };
+
 export async function signToken(secret, data) {
+  needSecret(secret);
   const body = b64u(enc.encode(JSON.stringify(data)));
   const sig = await crypto.subtle.sign("HMAC", await hmacKey(secret, "sign"), enc.encode(body));
   return `${body}.${b64u(sig)}`;
 }
 export async function verifyToken(secret, token, now = Date.now()) {
+  if (typeof secret !== "string" || secret.length < 16) return null;
   const [body, sig] = String(token || "").split(".");
   if (!body || !sig) return null;
   try {
