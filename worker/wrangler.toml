@@ -6,7 +6,7 @@ compatibility_date = "2026-01-01"
 GITHUB_REPO = "amarcos20/bioinf-pt"
 GITHUB_BRANCH = "main"
 # Origens que podem enviar o formulário (sem barra final nem caminho).
-ALLOWED_ORIGINS = "https://amarcos20.github.io"
+ALLOWED_ORIGINS = "https://www.bioinf.pt,https://bioinf.pt,https://amarcos20.github.io"
 # Remetente. Sem domínio verificado no Resend, usa onboarding@resend.dev (só envia para o email da tua conta Resend).
 EMAIL_FROM = "Bioinf.pt <onboarding@resend.dev>"
 
