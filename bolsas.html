@@ -3,23 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bolsas — Bioinf.pt</title>
+  <title>Bolsas | Bioinf.pt</title>
   <meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de Bioinformática e Biologia Computacional em Portugal." />
-  <meta property="og:title" content="Bioinf.pt" />
+  <meta property="og:title" content="Bioinf.pt | Conectar a bioinformática em Portugal" />
   <meta property="og:description" content="Eventos, formações e ciência computacional num só lugar." />
   <meta property="og:type" content="website" />
   <link rel="icon" href="assets/favicon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261216" />
+  <link rel="stylesheet" href="styles.css?v=20261217" />
+  <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-view="bolsas">
   <header class="topbar">
     <div class="wrap topbar-inner">
-      <a class="brand" href="index.html" aria-label="Bioinf.pt — início">
+      <a class="brand" href="index.html" aria-label="Bioinf.pt, início">
         <img class="brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
       </a>
+      <nav class="topnav" aria-label="Secções">
+        <a class="nav-link" href="index.html" data-view="inicio">Início</a>
+        <a class="nav-link" href="eventos.html" data-view="eventos">Eventos</a>
+        <a class="nav-link" href="formacoes.html" data-view="formacoes">Formações</a>
+        <a class="nav-link" href="noticias.html" data-view="novidades">Notícias</a>
+        <a class="nav-link is-active" href="bolsas.html" data-view="bolsas">Bolsas</a>
+        <a class="nav-link" href="carreiras.html" data-view="carreiras">Carreiras</a>
+        <a class="nav-link" href="fontes.html" data-view="fontes">Fontes</a>
+      </nav>
       <div class="top-actions">
         <button class="btn-dark" id="openSubmit" type="button">Adicionar momento</button>
         <button class="burger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPanel">
@@ -29,20 +39,19 @@
     </div>
   </header>
 
-  <div class="menu-backdrop" id="menuBackdrop" hidden></div>
-  <aside class="menu-panel" id="menuPanel" aria-label="Menu de secções" hidden>
+  <aside class="menu-panel" id="menuPanel" aria-label="Menu de secções" aria-hidden="true">
     <div class="menu-head">
       <img class="menu-brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
       <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
     </div>
     <nav class="menu-nav">
-      <a class="menu-item" href="index.html" data-view="inicio"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></a>
-      <a class="menu-item" href="eventos.html" data-view="eventos"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
-      <a class="menu-item" href="formacoes.html" data-view="formacoes"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Workshops, cursos e escolas</span></a>
-      <a class="menu-item" href="noticias.html" data-view="novidades"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
-      <a class="menu-item is-active" href="bolsas.html" data-view="bolsas"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></a>
-      <a class="menu-item" href="carreiras.html" data-view="carreiras"><span class="menu-item-title">Carreiras em Portugal</span><span class="menu-item-desc">Vagas e oportunidades de investigação</span></a>
-      <a class="menu-item" href="fontes.html" data-view="fontes"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></a>
+      <a class="menu-item" href="index.html" data-view="inicio" style="--i:0"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></a>
+      <a class="menu-item" href="eventos.html" data-view="eventos" style="--i:1"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
+      <a class="menu-item" href="formacoes.html" data-view="formacoes" style="--i:2"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Cursos, mestrados e workshops</span></a>
+      <a class="menu-item" href="noticias.html" data-view="novidades" style="--i:3"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
+      <a class="menu-item is-active" href="bolsas.html" data-view="bolsas" style="--i:4"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></a>
+      <a class="menu-item" href="carreiras.html" data-view="carreiras" style="--i:5"><span class="menu-item-title">Carreiras</span><span class="menu-item-desc">Vagas e oportunidades em Portugal</span></a>
+      <a class="menu-item" href="fontes.html" data-view="fontes" style="--i:6"><span class="menu-item-title">Fontes</span><span class="menu-item-desc">As instituições que seguimos</span></a>
     </nav>
     <p class="menu-foot">Projeto comunitário independente · Portugal</p>
   </aside>
@@ -80,23 +89,23 @@
         </div>
       </div>
       <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
-      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade, tema ou secção do menu — ou <button class="linklike" id="emptySubmit" type="button">adiciona um momento</button>.</p>
+      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade ou tema, ou <button class="linklike" id="emptySubmit" type="button">adiciona um momento</button>.</p>
     </section>
 
 
 
-    <section class="wrap newsletter">
+    <section class="reveal wrap newsletter">
       <div class="newsletter-inner">
         <div>
           <h2>A agenda, quinzenalmente.</h2>
-          <p>Os próximos eventos, formações com inscrições abertas e prazos a terminar — em dois minutos de leitura, sem spam.</p>
+          <p>Próximos eventos, inscrições abertas e prazos a terminar, em dois minutos de leitura.</p>
         </div>
         <form class="newsletter-form" id="newsletterForm">
           <input type="email" id="newsletterEmail" placeholder="o.teu@email.pt" required aria-label="Endereço de e-mail" />
           <button class="btn-dark" type="submit">Subscrever</button>
         </form>
       </div>
-      <p class="newsletter-ok" id="newsletterOk" hidden>Obrigado! A subscrição ficou registada neste navegador (demonstração). Liga um serviço de e-mail para envios reais — vê o README.</p>
+      <p class="newsletter-ok" id="newsletterOk" hidden>Obrigado! A subscrição ficou registada neste navegador (demonstração).</p>
     </section>
   </main>
 
@@ -104,7 +113,7 @@
     <div class="wrap footer-grid">
       <div class="footer-brand">
         <img class="footer-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
-        <p>Projeto comunitário independente, feito em Portugal, para quem trabalha e estuda Bioinformática e Biologia Computacional.</p>
+        <p>Projeto comunitário independente, feito em Portugal.</p>
       </div>
       <div>
         <h3>Portal</h3>
@@ -159,7 +168,7 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=20261216"></script>
-  <script src="app.js?v=20261216"></script>
+  <script src="config.js?v=20261217"></script>
+  <script src="app.js?v=20261217"></script>
 </body>
 </html>

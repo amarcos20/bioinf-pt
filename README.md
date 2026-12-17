@@ -72,3 +72,7 @@ O formulário guarda o e-mail apenas no navegador (demonstração). Para envios 
 ## Licença e afiliações
 
 Projeto comunitário independente. Sem afiliação oficial às instituições referenciadas; todos os eventos devem ser confirmados nas fontes oficiais.
+
+## Cursos e perguntas de estudantes
+
+A página Formações lê `data/cursos.json`: cursos (licenciaturas e mestrados), com imagem, ligação para a página oficial e respostas de estudantes. Os logótipos vão em `assets/universidades/` (`uporto.png`, `ips.png`, `icbas.png`, `ulisboa.png`, `uc.png`, `nova.png`, `uminho.png`); enquanto faltarem, o cartão mostra a sigla da universidade. O texto para enviar aos estudantes e o formato das respostas estão em `docs/questionario-estudantes.md`.

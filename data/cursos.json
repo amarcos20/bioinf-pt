@@ -1,0 +1,150 @@
+{
+  "perguntas": [
+    {
+      "id": "porque",
+      "texto": "Porque escolheste este curso e o que esperavas encontrar?"
+    },
+    {
+      "id": "base",
+      "texto": "Qual era a tua formação de base e sentiste dificuldades, em biologia ou em programação?"
+    },
+    {
+      "id": "dia",
+      "texto": "Como é um semestre típico? Que carga de trabalho e que tipo de aulas e projetos?"
+    },
+    {
+      "id": "ferramentas",
+      "texto": "Que linguagens e ferramentas usas no dia a dia do curso?"
+    },
+    {
+      "id": "favorita",
+      "texto": "Qual foi a unidade curricular de que mais gostaste e porquê?"
+    },
+    {
+      "id": "estagio",
+      "texto": "Há estágio ou dissertação? Onde a fizeste ou onde pensas fazê-la?"
+    },
+    {
+      "id": "saidas",
+      "texto": "Que caminhos seguem os colegas: doutoramento, investigação, indústria?"
+    },
+    {
+      "id": "conselho",
+      "texto": "Que conselho darias a quem está a pensar candidatar-se?"
+    }
+  ],
+  "cursos": [
+    {
+      "id": "lic-fcup",
+      "nivel": "licenciatura",
+      "nome": "Licenciatura em Bioinformática",
+      "instituicao": "Universidade do Porto",
+      "sigla": "U.Porto",
+      "unidade": "FCUP, ICBAS e FFUP",
+      "cidade": "Porto",
+      "duracao": "3 anos · 180 ECTS",
+      "descricao": "Primeira licenciatura em bioinformática da U.Porto, em parceria entre ciências, medicina biomédica e farmácia.",
+      "imagem": "assets/universidades/uporto.png",
+      "url": "https://www.dcc.fc.up.pt/pt/ensino/cursos/licenciatura-em-bioinformatica",
+      "qa": []
+    },
+    {
+      "id": "lic-ips",
+      "nivel": "licenciatura",
+      "nome": "Licenciatura em Bioinformática",
+      "instituicao": "Instituto Politécnico de Setúbal",
+      "sigla": "IPS",
+      "unidade": "Escola Superior de Tecnologia do Barreiro",
+      "cidade": "Barreiro",
+      "duracao": "3 anos",
+      "descricao": "Forma profissionais para gerir e analisar a crescente produção de dados biológicos.",
+      "imagem": "assets/universidades/ips.png",
+      "url": "https://unips.pt/course-details/?lang=en&anoletivo=2026&cursoid=375",
+      "qa": []
+    },
+    {
+      "id": "mest-fcup",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Bioinformática e Biologia Computacional",
+      "instituicao": "Universidade do Porto",
+      "sigla": "U.Porto",
+      "unidade": "FCUP",
+      "cidade": "Porto",
+      "duracao": "2 anos · 2.º ciclo",
+      "descricao": "Cruza biologia, ciência de computadores, química e matemática.",
+      "imagem": "assets/universidades/uporto.png",
+      "url": "https://www.dcc.fc.up.pt/pt/ensino/cursos/mestrado-em-bioinformatica-e-biologia-computacional",
+      "qa": []
+    },
+    {
+      "id": "misi",
+      "nivel": "mestrado",
+      "nome": "MISI, Mestrado em Imunologia Integrativa e de Sistemas",
+      "instituicao": "Universidade do Porto",
+      "sigla": "U.Porto",
+      "unidade": "ICBAS",
+      "cidade": "Porto",
+      "duracao": "2.º ciclo",
+      "descricao": "Imunologia com dados: laboratório, ómicas, ciência de dados e biologia de sistemas.",
+      "imagem": "assets/universidades/icbas.png",
+      "url": "https://misi.icbas.up.pt/",
+      "qa": []
+    },
+    {
+      "id": "mest-fcul",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Bioinformática e Biologia Computacional",
+      "instituicao": "Universidade de Lisboa",
+      "sigla": "ULisboa",
+      "unidade": "Faculdade de Ciências",
+      "cidade": "Lisboa",
+      "duracao": "2.º ciclo",
+      "descricao": "Formação em análise de dados biológicos, algoritmos e modelação.",
+      "imagem": "assets/universidades/ulisboa.png",
+      "url": "https://fenix.ciencias.ulisboa.pt/degrees/bioinformatica-e-biologia-computacional-564500436615187",
+      "qa": []
+    },
+    {
+      "id": "mest-fctuc",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Bioinformática e Biologia Computacional",
+      "instituicao": "Universidade de Coimbra",
+      "sigla": "UC",
+      "unidade": "Faculdade de Ciências e Tecnologia",
+      "cidade": "Coimbra",
+      "duracao": "2.º ciclo",
+      "descricao": "Organizado por quatro departamentos da FCTUC.",
+      "imagem": "assets/universidades/uc.png",
+      "url": "https://www.uc.pt/fctuc/dcv/mestrados/mestrado-em-bioinformatica-e-biologia-computacional/",
+      "qa": []
+    },
+    {
+      "id": "mest-nova",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Biologia Computacional e Bioinformática",
+      "instituicao": "Universidade NOVA de Lisboa",
+      "sigla": "NOVA",
+      "unidade": "FCT NOVA",
+      "cidade": "Caparica",
+      "duracao": "2.º ciclo",
+      "descricao": "Formação multidisciplinar, em inglês, partilhada por cinco escolas da NOVA.",
+      "imagem": "assets/universidades/nova.png",
+      "url": "https://www.fct.unl.pt/ensino/curso/mestrado-em-biologia-computacional-e-bioinformatica",
+      "qa": []
+    },
+    {
+      "id": "mest-uminho",
+      "nivel": "mestrado",
+      "nome": "Mestrado em Bioinformática",
+      "instituicao": "Universidade do Minho",
+      "sigla": "UMinho",
+      "unidade": "Escola de Engenharia",
+      "cidade": "Braga",
+      "duracao": "120 ECTS · 2.º ciclo",
+      "descricao": "Mestrado do Departamento de Informática e da Escola de Engenharia.",
+      "imagem": "assets/universidades/uminho.png",
+      "url": "https://dges.gov.pt/simges/public/www/cursos/446",
+      "qa": []
+    }
+  ]
+}

@@ -32,7 +32,7 @@ async function loadItems() {
     seedItems = normalize(await res.json());
   } catch {
     seedItems = [];
-    grid.innerHTML = '<p class="empty">Não foi possível carregar a agenda. Recarrega a página ou vê o repositório no GitHub.</p>';
+    grid.innerHTML = '<p class="empty">Não foi possível carregar a agenda. Recarrega a página.</p>';
   }
   items = [...seedItems];
   render();
@@ -113,8 +113,11 @@ function filteredItems() {
 const featuredEl = document.getElementById("featured");
 const featuredSection = document.getElementById("featuredSection");
 
+let firstRender = true;
 function render() {
   if (!grid) return;
+  document.body.classList.toggle("stagger", firstRender);
+  firstRender = false;
   const list = filteredItems();
   resultCount.textContent = list.length === 1 ? "1 entrada" : `${list.length} entradas`;
   emptyState.hidden = list.length > 0;
@@ -128,7 +131,7 @@ function render() {
     rest = list.filter((it) => it.id !== f.id);
     featuredSection.hidden = false;
     featuredEl.innerHTML = `
-      <button class="featured" type="button" data-id="${esc(f.id)}" aria-label="Em destaque: ${esc(f.title)}">
+      <button class="featured" style="--i:0" type="button" data-id="${esc(f.id)}" aria-label="Em destaque: ${esc(f.title)}">
         <span>
           ${kickerHTML(f)}
           <h2>${esc(f.title)}</h2>
@@ -144,8 +147,8 @@ function render() {
     featuredEl.innerHTML = "";
   }
 
-  grid.innerHTML = rest.map((it) => `
-    <button class="entry" type="button" data-id="${esc(it.id)}" aria-label="Ver detalhes: ${esc(it.title)}">
+  grid.innerHTML = rest.map((it, n) => `
+    <button class="entry" style="--i:${n + 1}" type="button" data-id="${esc(it.id)}" aria-label="Ver detalhes: ${esc(it.title)}">
       <span class="entry-date"><span class="d">${esc(it.dateLabel)}</span>${esc(it.location)}</span>
       <span>
         ${kickerHTML(it)}
@@ -160,17 +163,39 @@ function render() {
 
 if (sortSelect) sortSelect.value = activeView === "inicio" ? "recentes" : "date";
 
-/* Menu hambúrguer */
+/* Menu: barra fixa no ecrã grande; no telemóvel um painel de ecrã inteiro */
 const menuPanel = document.getElementById("menuPanel");
-const menuBackdrop = document.getElementById("menuBackdrop");
 const menuOpenBtn = document.getElementById("menuOpen");
-function openMenu() { menuPanel.hidden = false; menuBackdrop.hidden = false; menuOpenBtn.setAttribute("aria-expanded", "true"); }
-function closeMenu() { menuPanel.hidden = true; menuBackdrop.hidden = true; menuOpenBtn.setAttribute("aria-expanded", "false"); }
-menuOpenBtn.addEventListener("click", openMenu);
+function setMenu(open) {
+  menuPanel.classList.toggle("is-open", open);
+  menuPanel.setAttribute("aria-hidden", String(!open));
+  menuOpenBtn.setAttribute("aria-expanded", String(open));
+  document.body.classList.toggle("menu-lock", open);
+  if (open) document.getElementById("menuClose").focus({ preventScroll: true });
+}
+const closeMenu = () => setMenu(false);
+menuOpenBtn.addEventListener("click", () => setMenu(true));
 document.getElementById("menuClose").addEventListener("click", closeMenu);
-menuBackdrop.addEventListener("click", closeMenu);
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menuPanel.hidden) closeMenu(); });
-/* Os itens do menu são ligações para as páginas de cada secção. */
+menuPanel.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuPanel.classList.contains("is-open")) closeMenu(); });
+matchMedia("(min-width:1021px)").addEventListener("change", (e) => { if (e.matches) closeMenu(); });
+
+/* Revelação suave ao fazer scroll */
+const revealIO = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
+  entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("in"); revealIO.unobserve(en.target); } });
+}, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }) : null;
+function observeReveals(root = document) {
+  root.querySelectorAll(".reveal:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+}
+observeReveals();
+
+/* Fechar diálogos com uma saída suave */
+function closeDialog(d) {
+  if (!d.open) return;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return d.close();
+  d.classList.add("is-closing");
+  d.addEventListener("animationend", () => { d.classList.remove("is-closing"); d.close(); }, { once: true });
+}
 searchInput?.addEventListener("input", render);
 searchInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" }); });
 sortSelect?.addEventListener("change", render);
@@ -192,13 +217,14 @@ function openDetail(id) {
       <button class="btn-ghost" type="button" id="detailShare">Copiar resumo</button>
     </div>`;
   document.getElementById("detailShare").addEventListener("click", async (e) => {
-    const text = `${it.title} — ${it.dateLabel}, ${it.location}. ${it.summary}${it.url ? " " + it.url : ""} (via Bioinf.pt)`;
+    const text = `${it.title}, ${it.dateLabel}, ${it.location}. ${it.summary}${it.url ? " " + it.url : ""} (via Bioinf.pt)`;
     try { await navigator.clipboard.writeText(text); e.target.textContent = "Copiado!"; } catch { e.target.textContent = "Não foi possível copiar"; }
   });
   detailModal.showModal();
 }
-document.getElementById("detailClose").addEventListener("click", () => detailModal.close());
-detailModal.addEventListener("click", (e) => { if (e.target === detailModal) detailModal.close(); });
+document.getElementById("detailClose").addEventListener("click", () => closeDialog(detailModal));
+detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeDialog(detailModal); });
+detailModal.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(detailModal); });
 
 /* Adicionar momento: envia para o serviço de revisão (worker/); nada é publicado sem aprovação */
 const submitModal = document.getElementById("submitModal");
@@ -282,8 +308,9 @@ function openSubmit() {
   submitModal.showModal();
 }
 ["openSubmit", "emptySubmit", "footerSubmit"].forEach((id) => document.getElementById(id)?.addEventListener("click", openSubmit));
-["submitClose", "submitCancel", "doneClose"].forEach((id) => document.getElementById(id).addEventListener("click", () => submitModal.close()));
-submitModal.addEventListener("click", (e) => { if (e.target === submitModal) submitModal.close(); });
+["submitClose", "submitCancel", "doneClose"].forEach((id) => document.getElementById(id).addEventListener("click", () => closeDialog(submitModal)));
+submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeDialog(submitModal); });
+submitModal.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(submitModal); });
 
 function showErrors(errors) {
   submitForm.querySelectorAll("[data-err]").forEach((n) => { n.textContent = ""; });
@@ -332,7 +359,7 @@ submitForm.addEventListener("submit", async (e) => {
   }
 });
 
-/* Newsletter (demonstração local — ligar serviço real no README) */
+/* Newsletter (demonstração local; ligar um serviço real, ver README) */
 document.getElementById("newsletterForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const email = document.getElementById("newsletterEmail").value.trim();
@@ -341,4 +368,83 @@ document.getElementById("newsletterForm").addEventListener("submit", (e) => {
   e.target.reset();
 });
 
+/* Cursos de bioinformática (página Formações) */
+const cursosGrid = document.getElementById("cursosGrid");
+let cursosData = { perguntas: [], cursos: [] };
+let cursoNivel = "todos";
+const NIVEIS = [["todos", "Todos"], ["licenciatura", "Licenciaturas"], ["mestrado", "Mestrados"]];
+const NIVEL_LABEL = { licenciatura: "Licenciatura", mestrado: "Mestrado" };
+
+function monogram(c) {
+  const tone = c.nivel === "licenciatura" ? "" : c.id === "misi" ? " red" : " alt";
+  return `<span class="mono${tone}" aria-hidden="true">${esc(c.sigla)}</span>`;
+}
+function cursoImg(c) {
+  return `<img src="${esc(c.imagem)}" alt="${esc(c.instituicao)}" loading="lazy" onerror="this.outerHTML=this.dataset.fb" data-fb="${esc(monogram(c))}" />`;
+}
+function renderCursos() {
+  if (!cursosGrid) return;
+  const filtros = document.getElementById("cursosFiltros");
+  filtros.innerHTML = NIVEIS.map(([k, l]) => `<button type="button" class="pill${k === cursoNivel ? " is-active" : ""}" data-nivel="${k}" aria-pressed="${k === cursoNivel}">${l}</button>`).join("");
+  const list = cursosData.cursos.filter((c) => cursoNivel === "todos" || c.nivel === cursoNivel);
+  cursosGrid.innerHTML = list.map((c, n) => {
+    const respostas = (c.qa || []).length;
+    return `
+    <article class="curso" style="--i:${n}">
+      <div class="curso-img">${c.imagem ? cursoImg(c) : monogram(c)}</div>
+      <div class="curso-body">
+        <span class="curso-kicker">${esc(NIVEL_LABEL[c.nivel] || c.nivel)}</span>
+        <h3>${esc(c.nome)}</h3>
+        <p class="curso-inst">${esc(c.instituicao)}${c.unidade ? ", " + esc(c.unidade) : ""}</p>
+        <p class="curso-meta">${esc(c.cidade)}${c.duracao ? " · " + esc(c.duracao) : ""}</p>
+        <p class="curso-desc">${esc(c.descricao)}</p>
+        <div class="curso-actions">
+          <a class="btn-dark" href="${esc(c.url)}" target="_blank" rel="noopener">Página do curso ↗</a>
+          <button class="btn-ghost" type="button" data-qa="${esc(c.id)}">Perguntas de estudantes${respostas ? ` <span class="qa-count">(${respostas})</span>` : ""}</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+function openQA(id) {
+  const c = cursosData.cursos.find((x) => x.id === id);
+  if (!c) return;
+  const qa = c.qa || [];
+  const blocks = cursosData.perguntas.map((q) => {
+    const answers = qa.map((s) => ({ quem: s.aluno, texto: (s.respostas || {})[q.id] })).filter((r) => r.texto && r.texto.trim());
+    const body = answers.length
+      ? answers.map((r) => `<blockquote class="qa-a">${esc(r.texto)}<small>${esc(r.quem)}</small></blockquote>`).join("")
+      : `<div class="qa-empty">Resposta de estudante por preencher.</div>`;
+    return `<section><h3 class="qa-q">${esc(q.texto)}</h3>${body}</section>`;
+  }).join("");
+  detailBody.innerHTML = `
+    <span class="entry-kicker"><span class="cat">${esc(NIVEL_LABEL[c.nivel] || c.nivel)}</span></span>
+    <h2 id="detailTitle">${esc(c.nome)}</h2>
+    <p class="qa-intro">${esc(c.instituicao)}${c.unidade ? ", " + esc(c.unidade) : ""} · ${esc(c.cidade)}. Perguntas e respostas de quem frequenta ou frequentou o curso.</p>
+    <div class="qa-list">${blocks}</div>
+    <p class="qa-cta">És estudante deste curso? Escreve para <a href="mailto:ola@bioinf.pt?subject=${encodeURIComponent("Respostas sobre " + c.nome)}">ola@bioinf.pt</a> e enviamos-te as perguntas.</p>`;
+  detailModal.showModal();
+}
+async function loadCursos() {
+  if (!cursosGrid) return;
+  try {
+    const res = await fetch("data/cursos.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    cursosData = await res.json();
+    cursosGrid.classList.add("enter");
+    renderCursos();
+  } catch {
+    cursosGrid.innerHTML = '<p class="empty">Não foi possível carregar os cursos. Recarrega a página.</p>';
+  }
+}
+document.getElementById("cursosFiltros")?.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-nivel]");
+  if (!b) return;
+  cursoNivel = b.dataset.nivel;
+  cursosGrid.classList.remove("enter");
+  renderCursos();
+});
+cursosGrid?.addEventListener("click", (e) => { const b = e.target.closest("[data-qa]"); if (b) openQA(b.dataset.qa); });
+
 loadItems();
+loadCursos();
