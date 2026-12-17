@@ -75,8 +75,9 @@
     "details": "a\n\nTipo: Conferência. Modalidade: Presencial.",
     "source": "ja",
     "url": "https://www.bioinf.pt",
-    "published": false,
+    "published": true,
     "submitted": true,
-    "addedAt": "2026-12-17T17:15:21"
+    "addedAt": "2026-12-17T17:15:49",
+    "badge": "Novo"
   }
 ]
