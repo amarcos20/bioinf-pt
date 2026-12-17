@@ -62,5 +62,21 @@
     "summary": "A maioria dos concursos de bolsas e contratos de investigação em bioinformática em Portugal é publicada no EURAXESS e nos portais das instituições — este guia aponta para as fontes certas.",
     "title": "Onde encontrar vagas de investigação em Portugal: EURAXESS e concursos FCT",
     "url": "https://euraxess.ec.europa.eu/jobs/478502"
+  },
+  {
+    "id": "teste-lzv4",
+    "category": "eventos",
+    "kind": "Conferência",
+    "title": "Teste",
+    "date": "2027-02-21",
+    "dateLabel": "21 fev 2027",
+    "location": "porto · Presencial",
+    "summary": "aasasaaaaaaaaaaaaaaaaaaa",
+    "details": "a\n\nTipo: Conferência. Modalidade: Presencial.",
+    "source": "ja",
+    "url": "https://www.bioinf.pt",
+    "published": false,
+    "submitted": true,
+    "addedAt": "2026-12-17T17:15:21"
   }
 ]
