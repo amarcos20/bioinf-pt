@@ -19,6 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Testes do Worker
+        run: cd worker && node --test test/*.test.js
+      - name: As páginas geradas estão em dia com index.html
+        run: |
+          python3 scripts/gerar_paginas.py > /dev/null
+          git diff --exit-code -- '*.html' || { echo "Corre python3 scripts/gerar_paginas.py e faz commit."; exit 1; }
+      - name: data/*.json são JSON válido
+        run: for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

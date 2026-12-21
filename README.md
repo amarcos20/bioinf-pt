@@ -55,6 +55,14 @@ A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
 }
 ```
 
+### Ordem, avisos e expiração (automáticos)
+
+- A agenda ordena por **datas mais próximas primeiro** (prazo ou início ainda por vir; o que está em curso conta como hoje); notícias e guias já passados vêm a seguir, do mais recente para o mais antigo. Na lista também se pode ordenar por «adicionados há pouco» ou A–Z.
+- Nos **7 dias antes** de um prazo ou de um início aparece um aviso («Faltam 3 dias», «Último dia», «Hoje») e a entrada sobe para «A terminar em breve» na página inicial. O prazo é o campo `deadline`; em bolsas e carreiras a própria `date` conta como prazo.
+- Expiram sozinhas: eventos, formações, bolsas e carreiras no fim da data (ou `endDate`); notícias 60 dias depois da data. `evergreen: true` nunca expira. A regra está em `app.js` e em `scripts/limpar_expirados.py` (bot diário); mantém as duas iguais.
+- Entradas sem imagem recebem uma capa gerada com a sigla da fonte.
+- Antes do lançamento ver [docs/auditoria-lancamento.md](docs/auditoria-lancamento.md).
+
 ### Eventos e restante conteúdo
 
 Não há eventos (nem outro conteúdo de agenda) escritos no HTML ou no JavaScript. Tudo o que aparece no site vem de `data/items.json`, que se edita no CMS (Agenda → **New entry**, categoria «Evento»). Sem entradas publicadas, as páginas mostram o estado vazio.
