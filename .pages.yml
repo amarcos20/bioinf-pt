@@ -79,7 +79,17 @@ content:
       - name: badge
         label: Destaque (opcional)
         type: string
-        description: "Ex.: Últimos dias, A decorrer, Novo."
+        description: "Ex.: Novo, A decorrer. O aviso «Faltam N dias» / «Último dia» é automático (ver prazo de inscrição)."
+      - name: deadline
+        label: Prazo de inscrição / candidatura (opcional)
+        type: date
+        options:
+          format: yyyy-MM-dd
+        description: "Nos 7 dias antes desta data a entrada recebe um aviso automático e sobe para «A terminar em breve». Em bolsas e carreiras, a data principal já conta como prazo."
+      - name: evergreen
+        label: Sempre atual (nunca expira)
+        type: boolean
+        description: "Para guias e páginas de referência. Sem isto, notícias saem do site 60 dias depois da data e as restantes categorias no fim."
       - name: published
         label: Publicado no site
         type: boolean

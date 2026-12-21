@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=20261218" />
+  <link rel="stylesheet" href="styles.css?v=20261221" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-view="novidades">
@@ -47,7 +47,7 @@
       <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
     </div>
     <nav class="menu-nav">
-      <a class="menu-item" href="index.html" data-view="inicio" style="--i:0"><span class="menu-item-title">Início</span><span class="menu-item-desc">As entradas mais recentes de todas as secções</span></a>
+      <a class="menu-item" href="index.html" data-view="inicio" style="--i:0"><span class="menu-item-title">Início</span><span class="menu-item-desc">O que está a acabar ou a começar primeiro</span></a>
       <a class="menu-item" href="eventos.html" data-view="eventos" style="--i:1"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
       <a class="menu-item" href="formacoes.html" data-view="formacoes" style="--i:2"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Cursos, mestrados e workshops</span></a>
       <a class="menu-item is-active" href="noticias.html" data-view="novidades" style="--i:3"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
@@ -70,6 +70,7 @@
     </section>
 
 
+
     <section class="wrap agenda" id="agenda">
       <div class="agenda-head">
         <div>
@@ -83,9 +84,9 @@
           </label>
           <label class="sort">Ordenar
             <select id="sortSelect" aria-label="Ordenar resultados">
-              <option value="recentes">Mais recentes</option>
-              <option value="date">Data / prazo</option>
-              <option value="title">Título</option>
+              <option value="date">Datas mais próximas</option>
+              <option value="recentes">Adicionados há pouco</option>
+              <option value="title">Título (A–Z)</option>
             </select>
           </label>
         </div>
@@ -165,11 +166,12 @@
     <div id="stepDone" hidden>
       <p class="done-title">Recebido. Obrigado!</p>
       <p class="modal-sub" id="doneMsg">A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.</p>
+      <p class="modal-sub">Falta explicar alguma coisa? <a id="doneMail" href="mailto:ola@bioinf.pt">Escreve-nos por email</a> e juntamos à tua proposta.</p>
       <div class="form-actions"><button class="btn-dark" type="button" id="doneClose">Fechar</button></div>
     </div>
   </dialog>
 
-  <script src="config.js?v=20261218"></script>
-  <script src="app.js?v=20261218"></script>
+  <script src="config.js?v=20261221"></script>
+  <script src="app.js?v=20261221"></script>
 </body>
 </html>

@@ -79,6 +79,7 @@ for filename, (view, title, intro) in PAGES.items():
     # sem destaque fora da página inicial
     html = strip_section(html, '    <section class="wrap" id="featuredSection"',
                          '    </section>\n')
+    html = strip_section(html, '    <section class="wrap soon"', '    </section>\n')
     html = strip_section(html, '    <section class="reveal wrap about">', '    </section>\n')
     if view == "blog":
         html = strip_section(html, '    <section class="wrap agenda" id="agenda">', '    </section>\n')
@@ -89,8 +90,8 @@ for filename, (view, title, intro) in PAGES.items():
         else:
             html = html.replace("    <section class=\"reveal wrap newsletter\">", BLOG + "    <section class=\"reveal wrap newsletter\">", 1)
     else:
-        html = html.replace('<h2 id="sectionTitle">Novidades recentes</h2>', f'<h2 id="sectionTitle">{title}</h2>')
-        html = html.replace('<p class="section-intro" id="sectionIntro">As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras.</p>',
+        html = html.replace('<h2 id="sectionTitle">Agenda</h2>', f'<h2 id="sectionTitle">{title}</h2>')
+        html = html.replace('<p class="section-intro" id="sectionIntro">O que está a acabar ou a começar primeiro, de eventos, formações, notícias, bolsas e carreiras.</p>',
                             f'<p class="section-intro" id="sectionIntro">{intro}</p>')
     if view == "formacoes":
         # cursos de bioinformática (renderizados por app.js a partir de data/cursos.json)

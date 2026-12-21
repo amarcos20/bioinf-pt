@@ -323,3 +323,15 @@ img,svg{max-width:100%}
   .newsletter-form .btn-dark{flex:1 1 100%;justify-content:center}
 }
 @media (max-width:480px){.lbl-long{display:none}}
+
+/* A terminar em breve */
+.badge-urgent.is-soon{background:var(--red);color:#fff;padding:2px 8px;border-radius:999px;letter-spacing:.04em;font-size:.72rem}
+.soon{padding-top:8px;padding-bottom:8px}
+.soon h2{font-family:var(--serif);font-weight:500;font-size:1.25rem;margin:0 0 12px}
+.soon-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.soon-item{width:100%;height:100%;text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-left:3px solid var(--red);padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.soon-item:hover .soon-title{text-decoration:underline;text-underline-offset:3px}
+.soon-when{color:var(--red);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.soon-title{font-weight:600;line-height:1.3}
+.soon-meta{color:var(--muted);font-size:.85rem}
+.form-aside{font-size:.85rem;color:var(--muted);margin:0}

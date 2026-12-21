@@ -10,14 +10,49 @@ function dateLabelOf(it) {
   const d = new Date(it.date + "T12:00:00");
   return isNaN(d) ? it.date : d.toLocaleDateString("pt-PT", { day: "numeric", month: "short", year: "numeric" });
 }
-/* Fim de validade: «endDate» se existir; senão a própria data, para eventos, formações e bolsas.
-   Passada essa data (dia inclusive), a entrada deixa de aparecer. Notícias e carreiras ficam até serem apagadas. */
-const AUTO_EXPIRE = ["eventos", "formacoes", "bolsas"];
+/* Fim de validade. Eventos, formações, bolsas e carreiras acabam na data (ou em «endDate»);
+   notícias duram NEWS_DAYS dias a contar da data, salvo «endDate». «evergreen: true» nunca expira.
+   Mesma regra em scripts/limpar_expirados.py. */
+const DATED = ["eventos", "formacoes", "bolsas", "carreiras"];
+const NEWS_DAYS = 60;
+const DAY_MS = 86400000;
+const todayStr = () => new Date().toLocaleDateString("sv-SE");
+const dayNum = (s) => Math.floor(Date.parse(String(s).slice(0, 10) + "T12:00:00Z") / DAY_MS);
+const daysFromToday = (s) => dayNum(s) - dayNum(todayStr());
 function isExpired(it) {
-  const end = it.endDate || (AUTO_EXPIRE.includes(it.category) ? it.date : "");
-  if (!end) return false;
-  const today = new Date().toLocaleDateString("sv-SE");
-  return String(end).slice(0, 10) < today;
+  if (it.evergreen) return false;
+  let end = it.endDate || (DATED.includes(it.category) ? it.date : "");
+  if (!end && it.category === "novidades" && it.date) return daysFromToday(it.date) < -NEWS_DAYS;
+  return !!end && String(end).slice(0, 10) < todayStr();
+}
+
+/* Destaque automático do que está a acabar (ou a começar) nos próximos 7 dias */
+const URGENT_DAYS = 7;
+function urgency(it) {
+  if (it.category === "novidades") return null;
+  const t = daysFromToday(todayStr());
+  const left = (d) => (d ? daysFromToday(d) : null);
+  const deadlineKind = it.category === "bolsas" || it.category === "carreiras";
+  const dl = left(it.deadline || (deadlineKind ? it.date : ""));
+  if (dl !== null && dl >= 0 && dl <= URGENT_DAYS) {
+    return { days: dl, label: dl === 0 ? "Último dia" : dl === 1 ? "Termina amanhã" : `Faltam ${dl} dias` };
+  }
+  if (!deadlineKind) {
+    const st = left(it.date);
+    if (st !== null && st >= 0 && st <= URGENT_DAYS) return { days: st, label: st === 0 ? "Hoje" : st === 1 ? "Começa amanhã" : `Começa em ${st} dias` };
+    const en = left(it.endDate);
+    if (st !== null && st < 0 && en !== null && en >= 0 && en <= URGENT_DAYS) return { days: en, label: en === 0 ? "Último dia" : `Termina em ${en} dias` };
+  }
+  return null;
+}
+/* Data que manda na ordenação: a mais próxima ainda por vir; em curso conta como hoje */
+function sortKey(it) {
+  const today = todayStr();
+  if (it.category === "novidades") return null;
+  const cand = [it.deadline, it.date].filter((d) => d && String(d) >= today).sort();
+  if (cand.length) return cand[0];
+  if (it.endDate && String(it.endDate) >= today) return today;
+  return null; // já passou (ex.: guias sempre atuais): fica com as notícias, do mais recente para o mais antigo
 }
 function normalize(list) {
   return (Array.isArray(list) ? list : [])
@@ -45,7 +80,7 @@ const searchInput = document.getElementById("searchInput");
 const sortSelect = document.getElementById("sortSelect");
 let activeView = document.body.dataset.view || "inicio";
 const VIEWS = {
-  inicio: { title: "Novidades recentes", intro: "As entradas mais recentes de eventos, formações, notícias, bolsas e carreiras." },
+  inicio: { title: "Agenda", intro: "O que está a acabar ou a começar primeiro, de eventos, formações, notícias, bolsas e carreiras." },
   eventos: { title: "Eventos", intro: "Conferências, encontros e competições da comunidade em Portugal." },
   formacoes: { title: "Formações", intro: "Workshops, cursos e escolas sobre métodos e ferramentas da área." },
   novidades: { title: "Notícias", intro: "Novidades de ciência e tecnologia relevantes para a área." },
@@ -75,6 +110,16 @@ function coverImg(item) {
   return `<img src="${esc(item.image)}" alt="" loading="lazy" data-fallback="remove" />`;
 }
 function cover(item) { return item.image ? coverImg(item) : coverSVG(item); }
+/* Sigla da fonte para a capa gerada (ex.: «European Bioinformatics League / BioData.pt» → EBL) */
+function monogram(source) {
+  const first = String(source || "").split(/[\/·|]/)[0].trim();
+  const words = first.split(/\s+/).filter((w) => /^\p{L}/u.test(w) && !/^(de|da|do|of|for|and|the|e)$/i.test(w));
+  if (!words.length) return "";
+  const head = words[0].split(/[-–]/)[0];
+  if (/^[\p{Lu}&]{2,6}$/u.test(head)) return head;
+  if (words.length === 1) return head.slice(0, 3).toUpperCase();
+  return words.slice(0, 4).map((w) => w[0]).join("").toUpperCase();
+}
 function coverSVG(item) {
   let h = 2166136261;
   const s = String(item.id || item.title || "");
@@ -92,12 +137,16 @@ function coverSVG(item) {
     else if (r > 0.78) fill = "#D8D8D2";
     if (fill) cells += `<rect x="${(x * cw).toFixed(1)}" y="${(y * ch).toFixed(1)}" width="${(cw - 3).toFixed(1)}" height="${(ch - 3).toFixed(1)}" fill="${fill}"/>`;
   }
-  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração geométrica de ${esc(item.title)}"><rect width="400" height="300" fill="#FAFAF8"/>${cells}</svg>`;
+  const mono = monogram(item.source);
+  const label = mono ? `<rect x="24" y="214" width="${(mono.length * 36 + 28).toFixed(0)}" height="62" fill="#FAFAF8"/><text x="38" y="260" font-family="Newsreader, Georgia, serif" font-size="46" font-weight="600" fill="#141414">${esc(mono)}</text>` : "";
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração geométrica de ${esc(item.title)}"><rect width="400" height="300" fill="#FAFAF8"/>${cells}${label}</svg>`;
 }
 
 function kickerHTML(it) {
   const label = CATEGORY_LABELS[it.category] || it.category;
-  const badge = it.badge && norm(it.badge) !== norm(label) ? `<span class="badge-urgent">${esc(it.badge)}</span>` : "";
+  const u = urgency(it);
+  const badge = u ? `<span class="badge-urgent is-soon">${esc(u.label)}</span>`
+    : it.badge && norm(it.badge) !== norm(label) ? `<span class="badge-urgent">${esc(it.badge)}</span>` : "";
   return `<span class="entry-kicker"><span class="${tagClass(it)}">${esc(label)}</span>${badge}</span>`;
 }
 
@@ -110,7 +159,14 @@ function filteredItems() {
     const hay = norm([it.title, it.location, it.summary, it.source, it.dateLabel, CATEGORY_LABELS[it.category]].join(" "));
     return q.split(/\s+/).every((w) => hay.includes(w));
   });
-  const byDate = (a, b) => String(a.date).localeCompare(String(b.date));
+  /* Datas por vir primeiro (a mais próxima no topo), depois as notícias, das mais recentes para as mais antigas */
+  const byDate = (a, b) => {
+    const ka = sortKey(a), kb = sortKey(b);
+    if (ka === null && kb === null) return String(b.date).localeCompare(String(a.date));
+    if (ka === null) return 1;
+    if (kb === null) return -1;
+    return ka.localeCompare(kb) || a.title.localeCompare(b.title, "pt");
+  };
   const byRecent = (a, b) => String(b.addedAt || b.date).localeCompare(String(a.addedAt || a.date)) || byDate(a, b);
   list = [...list].sort((a, b) => sortSelect.value === "title"
     ? a.title.localeCompare(b.title, "pt")
@@ -133,9 +189,10 @@ function render() {
   const showFeatured = activeView === "inicio" && featuredSection && !searchInput.value.trim() && list.length > 0;
   let rest = list;
   if (showFeatured) {
-    const today = new Date().toISOString().slice(0, 10);
-    const upcoming = [...items].filter((it) => it.date >= today).sort((a, b) => String(a.date).localeCompare(String(b.date)));
-    const f = upcoming[0] || list[0];
+    const urgent = list.filter((it) => urgency(it)).sort((a, b) => urgency(a).days - urgency(b).days);
+    const today = todayStr();
+    const upcoming = list.filter((it) => sortKey(it) !== null && sortKey(it) >= today).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+    const f = urgent[0] || upcoming[0] || list[0];
     rest = list.filter((it) => it.id !== f.id);
     featuredSection.hidden = false;
     featuredEl.innerHTML = `
@@ -155,6 +212,20 @@ function render() {
     featuredEl.innerHTML = "";
   }
 
+  const soonSection = document.getElementById("soonSection");
+  if (soonSection) {
+    const featId = showFeatured ? featuredEl.querySelector(".featured")?.dataset.id : "";
+    const soon = showFeatured ? list.filter((it) => urgency(it) && it.id !== featId).sort((a, b) => urgency(a).days - urgency(b).days).slice(0, 4) : [];
+    soonSection.hidden = !soon.length;
+    document.getElementById("soonList").innerHTML = soon.map((it) => `
+      <li><button type="button" class="soon-item" data-id="${esc(it.id)}">
+        <span class="soon-when">${esc(urgency(it).label)}</span>
+        <span class="soon-title">${esc(it.title)}</span>
+        <span class="soon-meta">${esc(CATEGORY_LABELS[it.category])} · ${esc(it.source)}</span>
+      </button></li>`).join("");
+    document.querySelectorAll("#soonList .soon-item").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
+  }
+
   grid.innerHTML = rest.map((it, n) => `
     <button class="entry" style="--i:${n + 1}" type="button" data-id="${esc(it.id)}" aria-label="Ver detalhes: ${esc(it.title)}">
       <span class="entry-date"><span class="d">${esc(it.dateLabel)}</span>${esc(it.location)}</span>
@@ -169,7 +240,7 @@ function render() {
   grid.querySelectorAll(".entry").forEach((el) => el.addEventListener("click", () => openDetail(el.dataset.id)));
 }
 
-if (sortSelect) sortSelect.value = activeView === "inicio" ? "recentes" : "date";
+if (sortSelect) sortSelect.value = "date";
 
 /* Menu: barra fixa no ecrã grande; no telemóvel um painel de ecrã inteiro */
 const menuPanel = document.getElementById("menuPanel");
@@ -273,10 +344,15 @@ function buildFields(type) {
   html += field("url", "Link oficial (https)", input("url", 'type="url" maxlength="300" placeholder="https://…"'));
   html += field("summary", "Resumo (até 280 caracteres)", '<textarea name="summary" rows="3" maxlength="280" placeholder="O que é, para quem é, o que se ganha."></textarea>');
   html += field("details", "Detalhes (opcional)", '<textarea name="details" rows="4" maxlength="1500" placeholder="Programa, requisitos, como candidatar."></textarea>');
-  html += field("contact", "Email", input("contact", 'type="email" maxlength="120" autocomplete="email"'));
+  html += field("contact", "O teu email (opcional, para te podermos responder)", input("contact", 'type="email" maxlength="120" autocomplete="email"'));
+  html += field("notes", "Mensagem para a equipa (opcional, não é publicada)", '<textarea name="notes" rows="3" maxlength="1000" placeholder="Algo que ajude a rever: contexto, quem és, onde confirmar, o que mudou."></textarea>');
+  html += `<p class="form-aside">Preferes explicar por email? Escreve para <a id="mailTeam" href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>.</p>`;
   return html;
 }
 
+function teamMailto(subject, body = "") {
+  return `mailto:ola@bioinf.pt?subject=${encodeURIComponent(subject)}${body ? "&body=" + encodeURIComponent(body) : ""}`;
+}
 function showStep(step) {
   stepType.hidden = step !== "type";
   submitForm.hidden = step !== "form";
@@ -290,7 +366,12 @@ function pickType(type) {
   const city = submitForm.elements.city, mode = submitForm.elements.mode;
   if (mode && city) mode.addEventListener("change", () => { city.disabled = mode.value === "online"; if (city.disabled) city.value = ""; });
   showStep("form");
-  submitForm.elements.title.focus();
+  const titleEl = submitForm.elements.title;
+  const mail = document.getElementById("mailTeam");
+  const refresh = () => { if (mail) mail.href = teamMailto(`Momento para o Bioinf.pt: ${MOMENTS[type].label}${titleEl.value ? " · " + titleEl.value : ""}`); };
+  titleEl.addEventListener("input", refresh);
+  refresh();
+  titleEl.focus();
 }
 document.getElementById("typeGrid").innerHTML = Object.entries(MOMENTS).map(([k, m]) => `<button type="button" class="type-card" data-type="${k}"><strong>${m.label}</strong><span>${m.hint}</span></button>`).join("");
 document.getElementById("typeGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (b) pickType(b.dataset.type); });
@@ -342,7 +423,7 @@ submitForm.addEventListener("submit", async (e) => {
     if (!payload.consent) miss.consent = "É preciso aceitar para submeter.";
     if (Object.keys(miss).length) { showErrors(miss); if (miss.consent) { formError.textContent = miss.consent; formError.hidden = false; } return; }
     // Sem serviço configurado: abre uma issue já preenchida para revisão manual.
-    const lines = Object.entries(fd).filter(([k, v]) => v && !["website", "consent", "contact"].includes(k)).map(([k, v]) => `**${k}:** ${v}`).join("\n");
+    const lines = Object.entries(fd).filter(([k, v]) => v && !["website", "consent", "contact", "notes"].includes(k)).map(([k, v]) => `**${k}:** ${v}`).join("\n");
     const url = `https://github.com/amarcos20/bioinf-pt/issues/new?title=${encodeURIComponent("[" + MOMENTS[currentType].label + "] " + (fd.title || ""))}&body=${encodeURIComponent(lines)}`;
     window.open(url, "_blank", "noopener");
     document.getElementById("doneMsg").textContent = "Abrimos uma issue no GitHub já preenchida. Basta submetê-la para a proposta ficar em revisão.";
@@ -356,6 +437,8 @@ submitForm.addEventListener("submit", async (e) => {
     const data = await res.json().catch(() => ({}));
     if (res.ok && data.ok) {
       document.getElementById("doneMsg").textContent = "A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.";
+      const more = document.getElementById("doneMail");
+      if (more) more.href = teamMailto(`Mais informação sobre: ${fd.title || "a minha proposta"}`, "Olá, queria acrescentar o seguinte à proposta que enviei pelo site:\n\n");
       showStep("done");
     } else if (data.errors) showErrors(data.errors);
     else { formError.textContent = data.error || "Não foi possível enviar. Tenta mais tarde."; formError.hidden = false; }
