@@ -28,7 +28,7 @@ jobs:
       - name: data/*.json são JSON válido
         run: for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: .
 
