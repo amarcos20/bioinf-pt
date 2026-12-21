@@ -1,17 +1,31 @@
 # Bioinf.pt
 
-Portal web leve e minimalista, em Português de Portugal, que agrega **eventos, formações, bolsas, carreiras e novidades** de Bioinformática e Biologia Computacional em Portugal. O desenho segue um registo editorial (masthead, história em destaque e agenda em lista), com capas geométricas geradas a partir do motivo do logótipo.
+Portal em português de Portugal que junta **eventos, formações, bolsas, carreiras, notícias e um blog** de bioinformática e biologia computacional em Portugal. É um site estático (HTML, CSS e JavaScript, sem framework nem passo de build), publicado no Cloudflare Pages, com um pequeno serviço (Cloudflare Worker) que recebe propostas da comunidade.
 
 ![Bioinf.pt](assets/logo-wordmark.png)
 
 ## O que inclui
 
-- Página única responsiva (HTML/CSS/JS, sem framework nem build)
-- Pesquisa em tempo real por cidade, tema ou instituição + filtros por categoria (Eventos, Formações, Novidades, Bolsas)
-- Cartões com fonte e link oficial; modal de detalhes com botão «Copiar resumo»
-- Botão «Adicionar momento»: evento, formação, bolsa, vaga ou notícia. A proposta entra como rascunho e só é publicada depois de aprovada por email (ver `worker/README.md`)
-- Bloco de contacto por email (ola@bioinf.pt) e página de privacidade; sem cookies, sem analítica, fontes auto-alojadas
-- Identidade visual: verde esmeralda `#059669`, vermelho `#DC2626`, fundo branco/`#F8FAF9`, Plus Jakarta Sans
+- Agenda com pesquisa por cidade, tema ou instituição, páginas por secção e modal de detalhes com «Copiar resumo».
+- Ordenação por datas mais próximas, avisos automáticos do que está a acabar e expiração automática (ver abaixo).
+- Botão **Adicionar momento** (evento, formação, bolsa, vaga ou notícia): a proposta entra como rascunho e só é publicada depois de aprovada por email (ver [`worker/README.md`](worker/README.md)). Há um campo opcional de mensagem para a equipa e um atalho para escrever por email.
+- Cursos de bioinformática com respostas de estudantes, e um blog.
+- Bloco de contacto por email e página de privacidade. Sem cookies, sem analítica, fontes auto-alojadas.
+- Identidade visual: verde `#059669` e vermelho `#DC2626` sobre fundo claro; Inter e Newsreader.
+
+## Estrutura
+
+| Caminho | Para quê |
+|---|---|
+| `index.html` | Página mestre. As outras páginas são **geradas** a partir dela |
+| `eventos.html`, `formacoes.html`, `noticias.html`, `bolsas.html`, `carreiras.html`, `blog.html`, `artigo.html`, `privacidade.html` | Geradas por `scripts/gerar_paginas.py`; não editar à mão |
+| `app.js`, `styles.css`, `config.js` | Lógica, estilos e configuração pública (endereço do Worker, chave do Turnstile) |
+| `data/items.json` | Agenda (fonte única). `data/blog.json`, `data/cursos.json` para blog e cursos |
+| `worker/` | Serviço de submissões (Cloudflare Worker) e respetivos testes |
+| `scripts/` | `gerar_paginas.py`, `limpar_expirados.py`, `verificar.py` |
+| `_headers`, `404.html`, `robots.txt`, `sitemap.xml` | Configuração do alojamento e SEO |
+| `.github/workflows/` | CI e bot de limpeza (ver [CI/CD](#cicd)) |
+| `docs/` | Auditoria de lançamento e texto do questionário a estudantes |
 
 ## Correr localmente
 
@@ -20,71 +34,77 @@ python3 -m http.server 8000
 # abrir http://localhost:8000
 ```
 
-A agenda é carregada de `data/items.json`, por isso usa um servidor local (abrir o ficheiro diretamente pode bloquear o carregamento).
+A agenda é carregada de `data/items.json`, por isso usa um servidor local (abrir o ficheiro diretamente pode bloquear o carregamento). Não há dependências para o site; o Worker precisa de Node 20 ou superior.
+
+Depois de mudar `index.html` ou `scripts/gerar_paginas.py`:
+
+```bash
+python3 scripts/gerar_paginas.py   # regenera as páginas
+python3 scripts/verificar.py       # JSON, CSP e sitemap
+(cd worker && node --test test/*.test.js)
+```
+
+Ao mudar `app.js` ou `styles.css`, aumenta também o `?v=` em `index.html` (cache-busting) e volta a gerar as páginas.
 
 ## Publicar (Cloudflare Pages)
 
-O site é estático e publica-se no Cloudflare Pages a partir do ramo `main` (sem comando de build, diretório de saída: a raiz). Os cabeçalhos de segurança estão em [`_headers`](_headers); `404.html` é usado automaticamente. O workflow `.github/workflows/ci.yml` só verifica (testes do Worker, páginas geradas, JSON, CSP, sitemap); não publica.
+O Cloudflare Pages está ligado ao repositório: cada push para `main` publica o site (sem comando de build; diretório de saída: a raiz). Os cabeçalhos de segurança estão em [`_headers`](_headers) e o `404.html` é usado automaticamente.
 
-Ao mudar `app.js` ou `styles.css`, aumenta o `?v=` em `index.html` e corre `python3 scripts/gerar_paginas.py`. Se mudares o domínio, atualiza `BASE_URL` em `scripts/gerar_paginas.py`, o `sitemap.xml`, o `index.html` (canonical) e `ALLOWED_ORIGINS` em `worker/wrangler.toml`.
+Se mudares o domínio (hoje assume-se `https://www.bioinf.pt`), atualiza `BASE_URL` em `scripts/gerar_paginas.py`, o `sitemap.xml`, o canonical em `index.html` e `ALLOWED_ORIGINS` em `worker/wrangler.toml`; depois `wrangler deploy` no Worker. A CSP existe em dois sítios (meta de `index.html` e `_headers`); o `verificar.py` falha se divergirem.
 
-## Editar a agenda sem código (Pages CMS)
+## CI/CD
 
-1. Entra em [app.pagescms.org](https://app.pagescms.org) e faz **Sign in with GitHub** (conta `amarcos20`).
-2. Instala a app do Pages CMS **só neste repositório** (`bioinf-pt`).
-3. Abre **Agenda** e usa **New entry**: preenche título, categoria, data, local, resumo, fonte e link — sem tocar em código.
-4. **Save** = um commit automático; o Cloudflare Pages atualiza o site em 1–2 minutos.
-5. Para guardar sem publicar, desativa **Publicado no site** (fica rascunho).
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): em cada push e pull request corre os testes do Worker, confirma que as páginas geradas estão em dia, valida os JSON e compara a CSP e o sitemap. Não publica nada.
+- **CD**: o Cloudflare Pages publica o `main` sozinho. O Worker publica-se à mão com `cd worker && npx wrangler deploy`.
+- **Bot diário** ([`limpar-expirados.yml`](.github/workflows/limpar-expirados.yml)): todos os dias às 03:00 UTC apaga de `data/items.json` as entradas terminadas e faz commit.
+- **Dependabot** vigila as dependências do Worker e as Actions.
 
-A configuração do editor está em [`.pages.yml`](.pages.yml). Colaboradores podem ser convidados por e-mail, sem conta GitHub.
+## Editar a agenda
 
-Alternativas sem CMS: usar o botão **Adicionar momento** no site ou pedir ao Muse para adicionar o conteúdo.
+### Sem código (Pages CMS)
 
-### Editar a agenda em código
+1. Entra em [app.pagescms.org](https://app.pagescms.org) com a conta GitHub `amarcos20` e instala a app só neste repositório.
+2. Abre **Agenda** e usa **New entry**: título, categoria, data, local, resumo, fonte e link.
+3. **Save** = um commit; o site atualiza em 1–2 minutos. Para guardar sem publicar, desativa **Publicado no site**.
 
-A fonte única de dados é [`data/items.json`](data/items.json). Cada item:
+A configuração do editor está em [`.pages.yml`](.pages.yml). Colaboradores podem ser convidados por email.
+
+### Em código
+
+`data/items.json` é um array de itens:
 
 ```js
 {
   id: "slug-unico",
   category: "eventos" | "formacoes" | "novidades" | "bolsas" | "carreiras",
   title: "…", date: "2027-02-12", dateLabel: "12 fev 2027",
+  endDate: "2027-02-14",         // opcional: último dia
+  deadline: "2027-02-01",        // opcional: prazo de inscrição ou candidatura
   location: "Porto · Presencial", summary: "Resumo de 2 linhas.",
   details: "Texto completo do modal.",
   source: "Instituição / fonte", url: "https://…",
-  badge: "Últimos dias" // opcional
+  image: "assets/…",             // opcional; sem imagem usa-se uma capa gerada
+  evergreen: true,               // opcional: nunca expira
+  published: true
 }
 ```
 
-### Ordem, avisos e expiração (automáticos)
+### Ordem, avisos e expiração
 
-- A agenda ordena por **datas mais próximas primeiro** (prazo ou início ainda por vir; o que está em curso conta como hoje); notícias e guias já passados vêm a seguir, do mais recente para o mais antigo. Na lista também se pode ordenar por «adicionados há pouco» ou A–Z.
-- Nos **7 dias antes** de um prazo ou de um início aparece um aviso («Faltam 3 dias», «Último dia», «Hoje») e a entrada sobe para «A terminar em breve» na página inicial. O prazo é o campo `deadline`; em bolsas e carreiras a própria `date` conta como prazo.
-- Expiram sozinhas: eventos, formações, bolsas e carreiras no fim da data (ou `endDate`); notícias 60 dias depois da data. `evergreen: true` nunca expira. A regra está em `app.js` e em `scripts/limpar_expirados.py` (bot diário); mantém as duas iguais.
-- Entradas sem imagem recebem uma capa gerada com a sigla da fonte.
-- Antes do lançamento ver [docs/auditoria-lancamento.md](docs/auditoria-lancamento.md).
+- Ordena por **datas mais próximas primeiro** (prazo ou início ainda por vir; o que está em curso conta como hoje). Notícias e guias já passados vêm a seguir, do mais recente para o mais antigo. Também se pode ordenar por «adicionados há pouco» ou A–Z.
+- Nos **7 dias antes** de um prazo ou início aparece um aviso («Faltam 3 dias», «Último dia», «Hoje») e a entrada sobe para «A terminar em breve» na página inicial. Em bolsas e carreiras, `date` conta como prazo.
+- Expiram sozinhas: eventos, formações, bolsas e carreiras no fim da data (ou `endDate`); notícias 60 dias depois da data. A regra está em `app.js` e em `scripts/limpar_expirados.py`; mantém as duas iguais.
+- Entradas sem imagem recebem uma capa gerada com a sigla da fonte. Logótipos oficiais só com autorização ou licença.
 
-### Eventos e restante conteúdo
+## Cursos e blog
 
-Não há eventos (nem outro conteúdo de agenda) escritos no HTML ou no JavaScript. Tudo o que aparece no site vem de `data/items.json`, que se edita no CMS (Agenda → **New entry**, categoria «Evento»). Sem entradas publicadas, as páginas mostram o estado vazio.
+- **Cursos**: a página Formações lê `data/cursos.json` (licenciaturas e mestrados, com ligação oficial e respostas de estudantes). Logótipos em `assets/universidades/`. O texto para enviar aos estudantes está em [`docs/questionario-estudantes.md`](docs/questionario-estudantes.md).
+- **Blog**: artigos em `data/blog.json`, abertos em `artigo.html?p=<id>`, com Markdown simples (títulos, listas, negrito, itálico e ligações `https`). Quem não tem acesso ao CMS envia o texto para ola@bioinf.pt.
 
-## Adicionar um momento
+## Segurança e lançamento
 
-- No site: botão **Adicionar momento**.
-- No GitHub: abre uma issue com o template «Submeter evento».
+Ver [`SECURITY.md`](SECURITY.md) e [`docs/auditoria-lancamento.md`](docs/auditoria-lancamento.md). No Worker, `SIGNING_SECRET` deve ter pelo menos 16 caracteres aleatórios (`openssl rand -hex 24`), e convém ativar o Turnstile (`TURNSTILE_SECRET` no Worker e `BIOINF_TURNSTILE_SITEKEY` em `config.js`).
 
 ## Licença e afiliações
 
-Projeto comunitário independente. Sem afiliação oficial às instituições referenciadas; todos os eventos devem ser confirmados nas fontes oficiais.
-
-## Cursos e perguntas de estudantes
-
-A página Formações lê `data/cursos.json`: cursos (licenciaturas e mestrados), com imagem, ligação para a página oficial e respostas de estudantes. Os logótipos estão em `assets/universidades/`; se uma imagem faltar, o cartão mostra a sigla da universidade. O texto para enviar aos estudantes e o formato das respostas estão em `docs/questionario-estudantes.md`.
-
-## Blog
-
-Os artigos estão em `data/blog.json` e abrem em `artigo.html?p=<id>`. Qualquer pessoa com acesso ao Pages CMS pode escrever em **Blog (artigos)**; quem não tiver acesso envia o texto para ola@bioinf.pt. O texto aceita um Markdown simples (ver o campo no CMS).
-
-## Segurança
-
-Ver `SECURITY.md`. Ao publicar o Worker, define `SIGNING_SECRET` com pelo menos 16 caracteres aleatórios (`openssl rand -hex 24`) e ativa o Turnstile (`TURNSTILE_SECRET` no Worker e `BIOINF_TURNSTILE_SITEKEY` em `config.js`) para travar bots.
+Projeto comunitário independente, sem afiliação oficial às instituições referenciadas; confirma sempre os eventos nas fontes oficiais.
