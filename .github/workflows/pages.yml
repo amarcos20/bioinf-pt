@@ -27,7 +27,7 @@ jobs:
           git diff --exit-code -- '*.html' || { echo "Corre python3 scripts/gerar_paginas.py e faz commit."; exit 1; }
       - name: data/*.json são JSON válido
         run: for f in data/*.json; do python3 -m json.tool "$f" > /dev/null; done
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
