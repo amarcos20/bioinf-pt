@@ -5,7 +5,7 @@ Fluxo do botão «Adicionar momento»:
 1. A pessoa escolhe o tipo (evento, formação, bolsa, vaga, notícia) e preenche o formulário.
 2. O Worker valida o pedido e grava um **rascunho** (`published: false`) em `data/items.json`. Aparece no Pages CMS e **não** aparece no site.
 3. Recebes um email com o resumo e dois botões, **Aprovar** e **Rejeitar**. O link abre uma página de confirmação; só o clique no botão dessa página executa a ação (os leitores de email não aprovam sozinhos).
-4. Aprovar põe `published: true` e uma nova data de entrada (o GitHub Pages atualiza em 1 a 2 minutos). Rejeitar apaga o rascunho. Os links expiram aos 30 dias.
+4. Aprovar põe `published: true` e uma nova data de entrada (o Cloudflare Pages atualiza em 1 a 2 minutos). Rejeitar apaga o rascunho. Os links expiram aos 30 dias.
 
 O email de quem submete (opcional) vai só no email para ti e nunca é gravado no repositório.
 
