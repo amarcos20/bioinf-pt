@@ -126,3 +126,12 @@ test("segurança: segredo curto, origem em falta e pedido grande são recusados"
   assert.equal((await call("/submit", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(good) }, s)).status, 403);
   assert.equal((await post({ ...good, details: "x".repeat(30000) }, s)).status, 413);
 });
+
+test("mensagem para a equipa vai só no email; o prazo de inscrição é gravado", async () => {
+  const s = fake([]);
+  await post({ ...good, notes: "Sou a organizadora <b>do evento</b>", deadline: "2027-02-01" }, s);
+  assert.ok(!JSON.stringify(s.list).includes("organizadora"));
+  assert.equal(s.list[0].deadline, "2027-02-01");
+  assert.match(s.emails[0].text, /Sou a organizadora/);
+  assert.ok(!s.emails[0].html.includes("<b>do evento"), "html do email tem de escapar a mensagem");
+});

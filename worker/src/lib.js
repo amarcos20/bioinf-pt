@@ -81,6 +81,7 @@ export function validate(body, now = Date.now()) {
   }
   v.price = T.price ? clean(p.price, 60) : "";
   v.contract = T.contract ? clean(p.contract, 60) : "";
+  v.notes = clean(String(p.notes ?? "").replace(/\r/g, ""), 1000); // só vai no email ao dono; nunca para o items.json público
   v.contact = clean(p.contact, 120);
   if (v.contact && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.contact)) e.contact = "Esse email não parece válido.";
   if (p.consent !== true) e.consent = "É preciso aceitar para submeter.";
@@ -114,6 +115,7 @@ export function buildItem(v, now = Date.now(), rand = Math.random) {
     details,
     source: v.organizer,
     url: v.url,
+    ...(v.deadline ? { deadline: v.deadline } : {}),
     published: false,
     submitted: true,
     addedAt: stamp(now),

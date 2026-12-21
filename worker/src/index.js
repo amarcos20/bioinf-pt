@@ -88,7 +88,7 @@ async function submit(req, env, fetchFn, now) {
   const base = `${new URL(req.url).origin}/decide?t=`;
   const links = { approve: base + (await signToken(env.SIGNING_SECRET, { id: item.id, a: "approve", exp })), reject: base + (await signToken(env.SIGNING_SECRET, { id: item.id, a: "reject", exp })) };
   try {
-    await sendEmail(env, emailContent(item, links, { contact: value.contact, warnings: warningsFor(item, value) }), value.contact || undefined, fetchFn);
+    await sendEmail(env, emailContent(item, links, { contact: value.contact, notes: value.notes, warnings: warningsFor(item, value) }), value.contact || undefined, fetchFn);
   } catch (err) {
     console.error("email", err.message); // o rascunho já está no CMS: o dono vê-o lá
   }
