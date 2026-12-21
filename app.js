@@ -1,5 +1,4 @@
 const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades: "Novidade", bolsas: "Bolsa", carreiras: "Carreira" };
-const NEWSLETTER_KEY = "bioinf-pt-newsletter";
 
 let seedItems = [];
 let items = [];
@@ -448,15 +447,6 @@ submitForm.addEventListener("submit", async (e) => {
     btn.disabled = false; btn.textContent = "Enviar para revisão";
     if (window.turnstile) try { window.turnstile.reset(); turnstileToken = ""; } catch {}
   }
-});
-
-/* Newsletter (demonstração local; ligar um serviço real, ver README) */
-document.getElementById("newsletterForm").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const email = document.getElementById("newsletterEmail").value.trim();
-  try { localStorage.setItem(NEWSLETTER_KEY, email); } catch {}
-  document.getElementById("newsletterOk").hidden = false;
-  e.target.reset();
 });
 
 /* Cursos de bioinformática (página Formações) */
