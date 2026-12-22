@@ -1,21 +1,5 @@
 [
   {
-    "addedAt": "2026-12-10T17:40:00",
-    "badge": "",
-    "category": "novidades",
-    "date": "2026-12-10",
-    "dateLabel": "Referência contínua",
-    "details": "O Bioinf.pt referencia o Observador como fonte de imprensa para novidades relevantes para a comunidade de bioinformática e biologia computacional em Portugal. Os artigos são lidos e citados na fonte original; este cartão é um ponto de entrada editorial, não uma republicação.",
-    "id": "observador-ciencia",
-    "image": "assets/instituicoes/observador.png",
-    "location": "Online",
-    "published": true,
-    "source": "Observador",
-    "summary": "Acompanha a cobertura de ciência, saúde e tecnologia em Portugal e cruza-a com os eventos e formações da agenda.",
-    "title": "Novidades de ciência e tecnologia para seguir no Observador",
-    "url": "https://observador.pt/"
-  },
-  {
     "addedAt": "2026-12-10T18:33:00",
     "badge": "",
     "category": "carreiras",
