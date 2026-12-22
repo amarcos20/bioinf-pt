@@ -22,14 +22,15 @@
   <link rel="icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="data/blog.json" as="fetch" crossorigin />
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261231" />
-  <link rel="stylesheet" href="styles.css?v=20261231" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261240" />
+  <link rel="stylesheet" href="comum.css?v=20261240" />
+  <link rel="stylesheet" href="styles.css?v=20261240" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-view="blog">
   <header class="top" id="top">
-    <a class="logo" href="index.html" aria-label="Bioinf.pt, início"><img src="assets/logo-wordmark.png" alt="Bioinf.pt" /></a>
-    <nav class="nav" id="nav" aria-label="Secções"><span id="blob" aria-hidden="true"></span><a class="nav-link" href="index.html" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a class="nav-link" href="eventos.html" data-view="eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg><span>Eventos</span></a><a class="nav-link" href="formacoes.html" data-view="formacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500"/></svg><span>Formações</span></a><a class="nav-link" href="noticias.html" data-view="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.500A1.500 1.500 0 0 1 5 17.500zM16 9h3v8.500a1.500 1.500 0 0 1-3 0M8 9h5M8 12.500h5M8 15.500h3"/></svg><span>Notícias</span></a><a class="nav-link" href="bolsas.html" data-view="bolsas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.500-1 6.500 4-2 4 2-1-6.500"/></svg><span>Bolsas</span></a><a class="nav-link" href="carreiras.html" data-view="carreiras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="8" width="17" height="11.500" rx="3"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M3.500 13h17"/></svg><span>Carreiras</span></a><a class="nav-link is-active" href="blog.html" data-view="blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.500-4.700-2-8-2v13c3.300 0 6 .5 8 2 2-1.500 4.700-2 8-2V5c-3.300 0-6 .5-8 2zM12 7v13"/></svg><span>Blog</span></a><button class="add" id="openSubmit" type="button" aria-label="Adicionar momento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button></nav>
+    <a class="logo" href="/" aria-label="Bioinf.pt, início"><img src="assets/logo-wordmark.png" alt="Bioinf.pt" /></a>
+    <nav class="nav" id="nav" aria-label="Secções"><span id="blob" aria-hidden="true"></span><a class="nav-link" href="/" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a class="nav-link" href="eventos" data-view="eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg><span>Eventos</span></a><a class="nav-link" href="formacoes" data-view="formacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500"/></svg><span>Formações</span></a><a class="nav-link" href="noticias" data-view="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.500A1.500 1.500 0 0 1 5 17.500zM16 9h3v8.500a1.500 1.500 0 0 1-3 0M8 9h5M8 12.500h5M8 15.500h3"/></svg><span>Notícias</span></a><a class="nav-link" href="bolsas" data-view="bolsas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.500-1 6.500 4-2 4 2-1-6.500"/></svg><span>Bolsas</span></a><a class="nav-link" href="carreiras" data-view="carreiras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="8" width="17" height="11.500" rx="3"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M3.500 13h17"/></svg><span>Carreiras</span></a><a class="nav-link is-active" href="blog" data-view="blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.500-4.700-2-8-2v13c3.300 0 6 .5 8 2 2-1.500 4.700-2 8-2V5c-3.300 0-6 .5-8 2zM12 7v13"/></svg><span>Blog</span></a><button class="add" data-adicionar type="button" aria-label="Adicionar momento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button></nav>
   </header>
 
   <main>
@@ -59,15 +60,15 @@
   <footer class="footer">
     <span>Projeto comunitário independente, feito em Portugal.</span>
     <div>
-      <a href="index.html">Início</a>
-      <a href="eventos.html">Eventos</a>
-      <a href="formacoes.html">Formações</a>
-      <a href="noticias.html">Notícias</a>
-      <a href="bolsas.html">Bolsas</a>
-      <a href="carreiras.html">Carreiras</a>
-      <a href="blog.html">Blog</a>
-      <button class="linklike" id="footerSubmit" type="button">Adicionar momento</button>
-      <a href="privacidade.html">Privacidade</a>
+      <a href="/">Início</a>
+      <a href="eventos">Eventos</a>
+      <a href="formacoes">Formações</a>
+      <a href="noticias">Notícias</a>
+      <a href="bolsas">Bolsas</a>
+      <a href="carreiras">Carreiras</a>
+      <a href="blog">Blog</a>
+      <button class="linklike" data-adicionar type="button">Adicionar momento</button>
+      <a href="privacidade">Privacidade</a>
       <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
     </div>
   </footer>
@@ -77,37 +78,10 @@
     <div id="detailBody"></div>
   </dialog>
 
-  <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
-    <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
-    <h2 id="submitTitle">Adicionar momento</h2>
-    <div id="stepType">
-      <p class="modal-sub">O que queres partilhar com a comunidade? Cada proposta é revista antes de aparecer no site.</p>
-      <div class="type-grid" id="typeGrid"></div>
-    </div>
-    <form id="submitForm" class="submit-form" hidden novalidate>
-      <button class="linklike back-link" type="button" id="backToType">← Mudar tipo</button>
-      <p class="type-chip" id="typeChip"></p>
-      <div id="dynFields"></div>
-      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
-      <label class="check"><input type="checkbox" name="consent" /> <span>Confirmo que a informação é verdadeira e que posso partilhá-la. Percebo que será revista antes de ser publicada.</span></label>
-      <div id="turnstileBox"></div>
-      <p class="form-error" id="formError" role="alert" hidden></p>
-      <div class="form-actions">
-        <button class="btn-ghost" type="button" id="submitCancel">Cancelar</button>
-        <button class="btn-dark" type="submit" id="submitBtn">Enviar para revisão</button>
-      </div>
-    </form>
-    <div id="stepDone" hidden>
-      <p class="done-title">Recebido. Obrigado!</p>
-      <p class="modal-sub" id="doneMsg">A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.</p>
-      <p class="modal-sub">Falta explicar alguma coisa? <a id="doneMail" href="mailto:ola@bioinf.pt">Escreve-nos por email</a> e juntamos à tua proposta.</p>
-      <div class="form-actions"><button class="btn-dark" type="button" id="doneClose">Fechar</button></div>
-    </div>
-  </dialog>
-
-  <script src="config.js?v=20261231"></script>
-  <script src="app.js?v=20261231"></script>
-  <script src="nav.js?v=20261231"></script>
-  <script src="helix.js?v=20261231"></script>
+  <script src="config.js?v=20261240"></script>
+  <script src="comum.js?v=20261240"></script>
+  <script src="app.js?v=20261240"></script>
+  <script src="nav.js?v=20261240"></script>
+  <script src="helix.js?v=20261240"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
   Strict-Transport-Security: max-age=31536000
   Cross-Origin-Opener-Policy: same-origin
 
-# Cache: ficheiros estáticos 1 semana (o ?v= das páginas força a atualização de CSS e JS); dados sempre revalidados
+# Cache: ficheiros estáticos 1 semana (o ?v= das páginas força a atualização de CSS e JS); páginas e dados 5 minutos
 /assets/*
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
@@ -25,6 +25,12 @@
 /helix.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/comum.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/comum.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /home.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
@@ -35,4 +41,32 @@
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /data/*
-  Cache-Control: no-cache
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+# Páginas: 5 minutos, para que o pré-carregamento do comum.js sirva ao mudar de página
+/
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/eventos
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/formacoes
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/noticias
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/bolsas
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/carreiras
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/blog
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/privacidade
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600
+
+/blog/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=3600

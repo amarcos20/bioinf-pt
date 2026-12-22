@@ -239,13 +239,6 @@ function observeReveals(root = document) {
 }
 observeReveals();
 
-/* Fechar diálogos com uma saída suave */
-function closeDialog(d) {
-  if (!d.open) return;
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) return d.close();
-  d.classList.add("is-closing");
-  d.addEventListener("animationend", () => { d.classList.remove("is-closing"); d.close(); }, { once: true });
-}
 searchInput?.addEventListener("input", render);
 searchInput?.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("agenda")?.scrollIntoView({ behavior: "smooth" }); });
 sortSelect?.addEventListener("change", render);
@@ -253,6 +246,7 @@ sortSelect?.addEventListener("change", render);
 /* Detail modal */
 const detailModal = document.getElementById("detailModal");
 const detailBody = document.getElementById("detailBody");
+const CALENDARIO = ["eventos", "formacoes"]; // com data marcada; bolsas e carreiras são prazos
 function openDetail(id) {
   const it = items.find((x) => x.id === id);
   if (!it) return;
@@ -264,163 +258,19 @@ function openDetail(id) {
     <p class="article-body">${esc(it.details || it.summary)}</p>
     <div class="article-actions">
       ${/^https?:\/\//i.test(it.url || "") ? `<a class="btn-dark" href="${esc(it.url)}" target="_blank" rel="noopener">Abrir fonte / inscrição →</a>` : `<span class="entry-meta">Link oficial por anunciar</span>`}
+      ${CALENDARIO.includes(it.category) && it.date ? '<button class="btn-ghost" type="button" id="detailCal">Guardar no calendário</button>' : ""}
       <button class="btn-ghost" type="button" id="detailShare">Copiar resumo</button>
     </div>`;
+  document.getElementById("detailCal")?.addEventListener("click", () => Bioinf.guardarCalendario(it));
   document.getElementById("detailShare").addEventListener("click", async (e) => {
     const text = `${it.title}, ${it.dateLabel}, ${it.location}. ${it.summary}${it.url ? " " + it.url : ""} (via Bioinf.pt)`;
     try { await navigator.clipboard.writeText(text); e.target.textContent = "Copiado!"; } catch { e.target.textContent = "Não foi possível copiar"; }
   });
-  detailModal.showModal();
+  Bioinf.abrir(detailModal);
 }
-document.getElementById("detailClose").addEventListener("click", () => closeDialog(detailModal));
-detailModal.addEventListener("click", (e) => { if (e.target === detailModal) closeDialog(detailModal); });
-detailModal.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(detailModal); });
-
-/* Adicionar momento: envia para o serviço de revisão (worker/); nada é publicado sem aprovação */
-const submitModal = document.getElementById("submitModal");
-const submitForm = document.getElementById("submitForm");
-const stepType = document.getElementById("stepType");
-const stepDone = document.getElementById("stepDone");
-const dynFields = document.getElementById("dynFields");
-const formError = document.getElementById("formError");
-const API = (window.BIOINF_API || "").replace(/\/+$/, "");
-
-const MODES = [["presencial", "Presencial"], ["online", "Online"], ["hibrido", "Híbrido"]];
-const MOMENTS = {
-  evento: { label: "Evento", hint: "Conferência, encontro, hackathon", kinds: ["Conferência", "Encontro / meetup", "Seminário / webinar", "Hackathon / competição"], dates: "range", place: true },
-  formacao: { label: "Formação", hint: "Workshop, curso, escola de verão", kinds: ["Workshop", "Curso", "Escola de verão", "Tutorial online"], dates: "range", place: true, price: true },
-  bolsa: { label: "Bolsa", hint: "Bolsa de investigação, mestrado, doutoramento", kinds: ["Bolsa de iniciação (BI/BIC)", "Mestrado", "Doutoramento", "Pós-doutoramento", "Outra"], dates: "deadline", place: true },
-  vaga: { label: "Vaga", hint: "Emprego, estágio, posição de investigação", kinds: ["Emprego", "Estágio", "Posição de investigação", "Concurso"], dates: "deadline", place: true, contract: true },
-  noticia: { label: "Notícia", hint: "Novidade, preprint, ferramenta, comunidade", kinds: ["Notícia", "Publicação / preprint", "Ferramenta ou recurso", "Comunidade"], dates: "single", place: false },
-};
-const field = (name, label, control, extra = "") => `<label class="${extra}">${label}${control}<small class="err" data-err="${name}"></small></label>`;
-const input = (name, attrs = "") => `<input name="${name}" ${attrs} />`;
-const options = (list) => list.map((o) => (Array.isArray(o) ? `<option value="${o[0]}">${o[1]}</option>` : `<option>${o}</option>`)).join("");
-
-let currentType = "";
-let openedAt = 0;
-let turnstileToken = "";
-
-function buildFields(type) {
-  const m = MOMENTS[type];
-  const dateLabel = m.dates === "deadline" ? "Prazo de candidatura" : m.dates === "single" ? "Data de publicação" : "Data de início";
-  let html = field("kind", "Tipo", `<select name="kind">${options(m.kinds)}</select>`);
-  html += field("title", "Título", input("title", 'maxlength="140" placeholder="Ex.: Workshop de Nextflow e pipelines genómicos"'));
-  html += field("organizer", m.dates === "deadline" ? "Instituição / empresa" : "Organização / fonte", input("organizer", 'maxlength="120" placeholder="Ex.: FCUP, BioData.pt"'));
-  html += `<div class="form-row">${field("date", dateLabel, input("date", 'type="date"'))}${m.dates === "range" ? field("endDate", "Data de fim (opcional)", input("endDate", 'type="date"')) : ""}</div>`;
-  if (m.dates === "range") html += field("deadline", "Inscrições até (opcional)", input("deadline", 'type="date"'));
-  if (m.place) html += `<div class="form-row">${field("mode", "Modalidade", `<select name="mode">${options(MODES)}</select>`)}${field("city", "Cidade", input("city", 'maxlength="60" placeholder="Ex.: Porto"'))}</div>`;
-  if (m.price) html += field("price", "Preço (opcional)", input("price", 'maxlength="60" placeholder="Ex.: Gratuito, 120 €"'));
-  if (m.contract) html += field("contract", "Contrato (opcional)", input("contract", 'maxlength="60" placeholder="Ex.: Termo certo, 12 meses"'));
-  html += field("url", "Link oficial (https)", input("url", 'type="url" maxlength="300" placeholder="https://…"'));
-  html += field("summary", "Resumo (até 280 caracteres)", '<textarea name="summary" rows="3" maxlength="280" placeholder="O que é, para quem é, o que se ganha."></textarea>');
-  html += field("details", "Detalhes (opcional)", '<textarea name="details" rows="4" maxlength="1500" placeholder="Programa, requisitos, como candidatar."></textarea>');
-  html += field("contact", "O teu email (opcional, para te podermos responder)", input("contact", 'type="email" maxlength="120" autocomplete="email"'));
-  html += field("notes", "Mensagem para a equipa (opcional, não é publicada)", '<textarea name="notes" rows="3" maxlength="1000" placeholder="Algo que ajude a rever: contexto, quem és, onde confirmar, o que mudou."></textarea>');
-  html += `<p class="form-aside">Preferes explicar por email? Escreve para <a id="mailTeam" href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>.</p>`;
-  return html;
-}
-
-function teamMailto(subject, body = "") {
-  return `mailto:ola@bioinf.pt?subject=${encodeURIComponent(subject)}${body ? "&body=" + encodeURIComponent(body) : ""}`;
-}
-function showStep(step) {
-  stepType.hidden = step !== "type";
-  submitForm.hidden = step !== "form";
-  stepDone.hidden = step !== "done";
-}
-function pickType(type) {
-  currentType = type;
-  dynFields.innerHTML = buildFields(type);
-  document.getElementById("typeChip").textContent = MOMENTS[type].label;
-  formError.hidden = true;
-  const city = submitForm.elements.city, mode = submitForm.elements.mode;
-  if (mode && city) mode.addEventListener("change", () => { city.disabled = mode.value === "online"; if (city.disabled) city.value = ""; });
-  showStep("form");
-  const titleEl = submitForm.elements.title;
-  const mail = document.getElementById("mailTeam");
-  const refresh = () => { if (mail) mail.href = teamMailto(`Momento para o Bioinf.pt: ${MOMENTS[type].label}${titleEl.value ? " · " + titleEl.value : ""}`); };
-  titleEl.addEventListener("input", refresh);
-  refresh();
-  titleEl.focus();
-}
-document.getElementById("typeGrid").innerHTML = Object.entries(MOMENTS).map(([k, m]) => `<button type="button" class="type-card" data-type="${k}"><strong>${m.label}</strong><span>${m.hint}</span></button>`).join("");
-document.getElementById("typeGrid").addEventListener("click", (e) => { const b = e.target.closest("[data-type]"); if (b) pickType(b.dataset.type); });
-document.getElementById("backToType").addEventListener("click", () => showStep("type"));
-
-function renderTurnstile() {
-  const key = window.BIOINF_TURNSTILE_SITEKEY;
-  const box = document.getElementById("turnstileBox");
-  if (!key || box.dataset.ready) return;
-  box.dataset.ready = "1";
-  const s = document.createElement("script");
-  s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-  s.onload = () => window.turnstile.render(box, { sitekey: key, callback: (t) => { turnstileToken = t; } });
-  document.head.appendChild(s);
-}
-
-function openSubmit() {
-  showStep("type");
-  submitForm.reset();
-  openedAt = Date.now();
-  turnstileToken = "";
-  renderTurnstile();
-  submitModal.showModal();
-}
-["openSubmit", "emptySubmit", "footerSubmit"].forEach((id) => document.getElementById(id)?.addEventListener("click", openSubmit));
-if (location.hash === "#adicionar") { history.replaceState(null, "", location.pathname + location.search); openSubmit(); }
-["submitClose", "submitCancel", "doneClose"].forEach((id) => document.getElementById(id).addEventListener("click", () => closeDialog(submitModal)));
-submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeDialog(submitModal); });
-submitModal.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(submitModal); });
-
-function showErrors(errors) {
-  submitForm.querySelectorAll("[data-err]").forEach((n) => { n.textContent = ""; });
-  let first = true;
-  for (const [k, msg] of Object.entries(errors || {})) {
-    const n = submitForm.querySelector(`[data-err="${k}"]`);
-    if (n) { n.textContent = msg; if (first) { n.closest("label")?.querySelector("input,select,textarea")?.focus(); first = false; } }
-    else { formError.textContent = msg; formError.hidden = false; }
-  }
-}
-
-submitForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const fd = Object.fromEntries(new FormData(submitForm));
-  const payload = { ...fd, type: currentType, consent: submitForm.elements.consent.checked, t: openedAt, turnstile: turnstileToken };
-  formError.hidden = true;
-  showErrors({});
-  if (!API) {
-    const miss = {};
-    for (const k of ["title", "organizer", "url", "summary", "date"]) if (!String(fd[k] || "").trim()) miss[k] = "Campo obrigatório.";
-    if (!payload.consent) miss.consent = "É preciso aceitar para submeter.";
-    if (Object.keys(miss).length) { showErrors(miss); if (miss.consent) { formError.textContent = miss.consent; formError.hidden = false; } return; }
-    // Sem serviço configurado: abre uma issue já preenchida para revisão manual.
-    const lines = Object.entries(fd).filter(([k, v]) => v && !["website", "consent", "contact", "notes"].includes(k)).map(([k, v]) => `**${k}:** ${v}`).join("\n");
-    const url = `https://github.com/amarcos20/bioinf-pt/issues/new?title=${encodeURIComponent("[" + MOMENTS[currentType].label + "] " + (fd.title || ""))}&body=${encodeURIComponent(lines)}`;
-    window.open(url, "_blank", "noopener");
-    document.getElementById("doneMsg").textContent = "Abrimos uma issue no GitHub já preenchida. Basta submetê-la para a proposta ficar em revisão.";
-    showStep("done");
-    return;
-  }
-  const btn = document.getElementById("submitBtn");
-  btn.disabled = true; btn.textContent = "A enviar…";
-  try {
-    const res = await fetch(`${API}/submit`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    const data = await res.json().catch(() => ({}));
-    if (res.ok && data.ok) {
-      document.getElementById("doneMsg").textContent = "A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.";
-      const more = document.getElementById("doneMail");
-      if (more) more.href = teamMailto(`Mais informação sobre: ${fd.title || "a minha proposta"}`, "Olá, queria acrescentar o seguinte à proposta que enviei pelo site:\n\n");
-      showStep("done");
-    } else if (data.errors) showErrors(data.errors);
-    else { formError.textContent = data.error || "Não foi possível enviar. Tenta mais tarde."; formError.hidden = false; }
-  } catch {
-    formError.textContent = "Sem ligação ao serviço. Tenta outra vez dentro de instantes."; formError.hidden = false;
-  } finally {
-    btn.disabled = false; btn.textContent = "Enviar para revisão";
-    if (window.turnstile) try { window.turnstile.reset(); turnstileToken = ""; } catch {}
-  }
-});
+document.getElementById("detailClose").addEventListener("click", () => Bioinf.fechar(detailModal));
+detailModal.addEventListener("click", (e) => { if (e.target === detailModal) Bioinf.fechar(detailModal); });
+detailModal.addEventListener("cancel", (e) => { e.preventDefault(); Bioinf.fechar(detailModal); });
 
 /* Cursos de bioinformática (página Formações) */
 const cursosGrid = document.getElementById("cursosGrid");
@@ -473,7 +323,7 @@ function openQA(id) {
     <p class="qa-intro">${esc(c.instituicao)}${c.unidade ? ", " + esc(c.unidade) : ""} · ${esc(c.cidade)}. Perguntas e respostas de quem frequenta ou frequentou o curso.</p>
     <div class="qa-list">${blocks}</div>
     <p class="qa-cta">És estudante deste curso? Escreve para <a href="mailto:ola@bioinf.pt?subject=${encodeURIComponent("Respostas sobre " + c.nome)}">ola@bioinf.pt</a> e enviamos-te as perguntas.</p>`;
-  detailModal.showModal();
+  Bioinf.abrir(detailModal);
 }
 async function loadCursos() {
   if (!cursosGrid) return;
@@ -534,7 +384,7 @@ function renderBlog() {
   tagsEl.innerHTML = tags.length < 2 ? "" : ["", ...tags].map((t) => `<button type="button" class="pill${t === blogTag ? " is-active" : ""}" data-tag="${esc(t)}" aria-pressed="${t === blogTag}">${t ? esc(t) : "Todos"}</button>`).join("");
   const list = blogPosts.filter((p) => !blogTag || (p.tags || []).includes(blogTag));
   blogList.innerHTML = list.length ? list.map((p, n) => `
-    <a class="post" style="--i:${n}" href="blog/${encodeURIComponent(p.id)}.html">
+    <a class="post" style="--i:${n}" href="blog/${encodeURIComponent(p.id)}">
       <span class="post-date">${esc(fmtDate(p.date))}</span>
       <span>
         <span class="entry-kicker"><span class="cat">${esc((p.tags || [])[0] || "Artigo")}</span></span>
@@ -548,8 +398,8 @@ function renderArtigo() {
   /* endereço antigo (artigo.html?p=id): reencaminha para a página estática do artigo */
   const id = new URLSearchParams(location.search).get("p");
   const p = blogPosts.find((x) => x.id === id);
-  if (!p) { artigoEl.innerHTML = '<p class="empty">Artigo não encontrado.</p><p><a class="back-blog" href="blog.html">← Voltar ao blog</a></p>'; return; }
-  location.replace(`blog/${encodeURIComponent(p.id)}.html`);
+  if (!p) { artigoEl.innerHTML = '<p class="empty">Artigo não encontrado.</p><p><a class="back-blog" href="blog">← Voltar ao blog</a></p>'; return; }
+  location.replace(`blog/${encodeURIComponent(p.id)}`);
 }
 async function loadBlog() {
   if (!blogList && !artigoEl) return;

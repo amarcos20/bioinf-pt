@@ -27,9 +27,9 @@ const cid=new Map;for(const c of CURSOS.cursos)cid.set(c.cidade,[...(cid.get(c.c
 const D={
 items:live.filter(x=>x.category=="eventos"||x.category=="formacoes").map(x=>({...x,pt:x.location!="Online"&&!x.location.split(" · ")[0].replace("Online + ","").includes(",")})),
 posts:post.slice(0,1).map(p=>({id:p.id,title:p.title,summary:p.summary,image:p.image})),
-news:[...post.slice(1,3).map(p=>({title:p.title,source:"Blog, por "+p.author,url:"blog/"+p.id+".html"})),...live.filter(x=>x.category=="novidades").sort((a,b)=>a.date<b.date?1:-1).slice(0,5).map(x=>({title:x.title,source:x.source,url:x.url}))].slice(0,5),
+news:[...post.slice(1,3).map(p=>({title:p.title,source:"Blog, por "+p.author,url:"blog/"+p.id})),...live.filter(x=>x.category=="novidades").sort((a,b)=>a.date<b.date?1:-1).slice(0,5).map(x=>({title:x.title,source:x.source,url:x.url}))].slice(0,5),
 cities:[...cid].sort((a,b)=>(ORDEM.indexOf(a[0])+1||99)-(ORDEM.indexOf(b[0])+1||99))};
-const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const modal=()=>document.documentElement.classList.contains("com-modal"),$=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const M=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 const now=new Date(),today=now.toLocaleDateString("sv-SE"),day=s=>Math.round(Date.parse(s+"T12:00Z")/864e5),left=s=>day(s)-day(today);
 const nm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
@@ -39,15 +39,16 @@ const dl=D.items.filter(e=>e.deadline&&e.deadline>=today).sort((a,b)=>a.deadline
 $("closing").innerHTML=dl.slice(0,2).map(e=>{const n=left(e.deadline);return`<button class="pill${n<=7?" now":""}" data-go="${e.id}">${n==0?"Fecha hoje":n==1?"Fecha amanhã":"Fecha em "+n+" dias"}: ${esc(e.title)}</button>`}).join("");
 /* agenda */
 let ft="",fw="";
-const range=e=>{const a=+e.date.slice(8),b=e.endDate&&+e.endDate.slice(8);return!b||e.endDate==e.date?a:e.date.slice(0,7)==e.endDate.slice(0,7)?a+" a "+b:"até "+b+" "+M[+e.endDate.slice(5,7)-1].slice(0,3).toLowerCase()};
+const mes=s=>M[+s.slice(5,7)-1].slice(0,3).toLowerCase(),dm=s=>+s.slice(8,10)+" "+mes(s);
+/* "8 a 26 fev", "30 jan a 2 fev"; o que já começou e acaba noutro mês mostra só o fim: "até 21 abr" */
+const range=e=>{const a=e.date,b=e.endDate;return!b||b==a?dm(a):a.slice(0,7)==b.slice(0,7)?+a.slice(8,10)+" a "+dm(b):a<=today?"até "+dm(b):dm(a)+" a "+dm(b)};
 function draw(open){const q=nm($("q").value.trim());
 const L=ev.filter(e=>(!ft||e.category==ft)&&(!fw||(fw=="pt"?e.pt:/online|híbrido/i.test(e.location)))&&q.split(/\s+/).every(w=>nm([e.title,e.location,e.source,e.summary].join(" ")).includes(w)));
 const g=new Map;for(const e of L){const k=e.date<=today?"A decorrer":e.date.slice(0,7);g.set(k,[...(g.get(k)||[]),e])}
 $("list").innerHTML=L.length?[...g].map(([k,v])=>`<div class="month"><h3>${k[0]=="A"?k:M[+k.slice(5)-1]+" de "+k.slice(0,4)}</h3>${v.map(e=>{const[pl,md]=e.location.split(" · "),n=e.deadline?left(e.deadline):-1;return`<article class="ev" id="e-${e.id}"><button aria-expanded="false"><span class="d">${range(e)}</span><span class="t">${esc(e.title)}</span><span class="p"><span>${esc(pl)}</span><span>${esc(md||"")}</span>${n>=0?`<span class="${n<=7?"late":""}">${n==0?"Prazo: hoje":"Prazo: "+n+(n==1?" dia":" dias")}</span>`:""}</span></button><div class="more"><div><div class="in"><p>${esc(e.summary)}</p><div class="acts"><a href="${esc(e.url)}" target="_blank" rel="noopener">Site oficial</a><button data-ics="${e.id}">Guardar no calendário</button></div></div></div></div></article>`}).join("")}</div>`).join(""):`<p class="empty">Nada na agenda com estes filtros. Experimenta outro tema ou escolhe Tudo.</p>`;
 if(open)toggle($("e-"+open),true)}
 function toggle(a,on){if(!a)return;on=on??!a.classList.contains("open");a.classList.toggle("open",on);a.firstElementChild.setAttribute("aria-expanded",on)}
-$("list").onclick=e=>{const i=e.target.closest("[data-ics]");if(i){const x=ev.find(v=>v.id==i.dataset.ics),c=s=>s.replace(/-/g,""),end=new Date(Date.parse((x.endDate||x.date)+"T12:00Z")+864e5).toISOString().slice(0,10),t=s=>s.replace(/([,;\\])/g,"\\$1");
-const b=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bioinf.pt//PT","BEGIN:VEVENT","UID:"+x.id+"@bioinf.pt","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+c(x.date),"DTEND;VALUE=DATE:"+c(end),"SUMMARY:"+t(x.title),"LOCATION:"+t(x.location),"URL:"+x.url,"END:VEVENT","END:VCALENDAR",""].join("\r\n")],{type:"text/calendar"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=x.id+".ics";l.click();return}
+$("list").onclick=e=>{const i=e.target.closest("[data-ics]");if(i){Bioinf.guardarCalendario(ev.find(v=>v.id==i.dataset.ics));return}
 const h=e.target.closest(".ev>button");if(h)toggle(h.parentNode)};
 const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;f(b);draw()},press=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
 seg("type",b=>{ft=b.dataset.v;press("type",ft)});seg("where",b=>{fw=fw==b.dataset.v?"":b.dataset.v;press("where",fw||"-")});$("q").oninput=()=>draw();
@@ -55,12 +56,12 @@ const go=e=>{const b=e.target.closest("[data-go]");if(!b)return;ft=fw="";$("q").
 draw();
 /* cursos, ler */
 $("cities").innerHTML=D.cities.map(([c,v])=>`<li><h3>${c}</h3><div class="cs">${v.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}<span>${esc(x.instituicao)}</span></a>`).join("")}</div></li>`).join("");
-const P=D.posts[0],art=p=>"blog/"+p.id+".html";
+const P=D.posts[0],art=p=>"blog/"+p.id;
 $("lead").innerHTML=`<a class="lead" href="${art(P)}">${P.image?`<span class="im"><img src="${esc(P.image)}" width="1200" height="678" loading="lazy" decoding="async" alt=""></span>`:""}<h3>${esc(P.title)}</h3><p>${esc(P.summary)}</p></a>`;
 $("news").innerHTML=D.news.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><h3>${esc(n.title)}</h3><span>${esc(n.source)}</span></a>`).join("");
 /* a última parte da frase muda de cidade, descodificada a partir de A C G T */
 const places=["em Portugal","em Braga","no Porto","em Aveiro","em Coimbra","em Lisboa","na Caparica","no Barreiro"];let pi=0;
-function swap(){if(document.hidden||hh)return;const el=$("sw");pi=(pi+1)%places.length;const to=places[pi];let f=0;el.className=pi?"s":"";const iv=setInterval(()=>{f++;const k=Math.floor(f/1.6);el.textContent=[...to].map((c,i)=>i<k||c==" "?c:"ACGT"[Math.random()*4|0]).join("");if(k>=to.length)clearInterval(iv)},45)}
+function swap(){if(document.hidden||hh||modal())return;const el=$("sw");pi=(pi+1)%places.length;const to=places[pi];let f=0;el.className=pi?"s":"";const iv=setInterval(()=>{f++;const k=Math.floor(f/1.6);el.textContent=[...to].map((c,i)=>i<k||c==" "?c:"ACGT"[Math.random()*4|0]).join("");if(k>=to.length)clearInterval(iv)},45)}
 if(!still)setInterval(swap,2600);
 /* frase letra a letra com o scroll */
 const sp=$("sayp");sp.setAttribute("aria-label",sp.textContent);sp.setAttribute("role","text");sp.innerHTML=sp.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i class="off">${c}</i>`).join("")}</span>`).join(" ");const ls=[...sp.querySelectorAll("i")];
@@ -97,5 +98,5 @@ $("cities").onpointerover=e=>{const l=e.target.closest("li");if(l)lis.forEach(x=
 let mw=0,mh=0,md=1;const mc=$("mol"),mx=mc.getContext("2d"),G="#0E9A6B",V="#E12726",mol=[{y:.12,v:9,x:.1,d:[[0,3,4,G],[4,0,4,G],[10,1,2.5,V]]},{y:.62,v:-6,x:.6,l:1,d:[[0,0,3.4,V],[6,4,4.4,V]]},{y:.3,v:5,x:.85,d:[[0,2,4,G],[4,4,4,G]]}];
 function msize(){mw=mc.offsetWidth;mh=mc.offsetHeight;md=Math.min(2,devicePixelRatio||1);mc.width=mw*md;mc.height=mh*md}new ResizeObserver(msize).observe(mc);msize();
 function molec(t){const w=mw,h=mh;mx.setTransform(md,0,0,md,0,0);mx.clearRect(0,0,w,h);for(const m of mol){const S=w+30,x=((m.x*w+m.v*t)%S+S)%S-15,y=h*m.y+Math.sin(t+m.x*8)*3;if(m.l){const[a,b]=m.d;mx.strokeStyle=V;mx.lineWidth=1.4;mx.beginPath();mx.moveTo(x+a[2]/2,y+a[2]/2);mx.lineTo(x+b[0]+2,y+b[1]+2);mx.stroke()}for(const[a,b,z,c]of m.d){mx.fillStyle=c;mx.fillRect(x+a,y+b,z,z)}}}
-let ml=0;if(still)molec(1);else(function f(t){requestAnimationFrame(f);if(document.hidden||t-ml<40)return;ml=t;molec(t/1e3)})(0);
+let ml=0;if(still)molec(1);else(function f(t){requestAnimationFrame(f);if(document.hidden||modal()||t-ml<40)return;ml=t;molec(t/1e3)})(0);
 links.forEach(a=>a.addEventListener("click",()=>{hov=null}));addEventListener("resize",()=>{lens();aim()});document.fonts.ready.then(()=>{lens();aim()});

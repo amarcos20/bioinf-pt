@@ -148,6 +148,12 @@ def head_seo(html, path, title, desc, blocks, og_type="website", noindex=False, 
     return html.replace('  <link rel="icon"', add + '  <link rel="icon"', 1)
 
 
+def links_limpos(html):
+    """Ligações internas sem .html: o Cloudflare Pages redireciona /x.html para /x, o que custa uma ida ao servidor por clique."""
+    html = html.replace('href="index.html"', 'href="/"')
+    return re.sub(r'href="((?:blog/)?[a-z0-9_-]+)\.html(#[^"]*)?"', lambda m: f'href="{m[1]}{m[2] or ""}"', html)
+
+
 def render(filename, view, title, intro, post=None):
     html = base
     html = html.replace('<body data-view="inicio">', f'<body data-view="{view}">')
@@ -231,7 +237,7 @@ def render(filename, view, title, intro, post=None):
             blocks.append({"@type": "Blog", "name": "Bioinf.pt · Blog", "url": f"{BASE_URL}/blog.html", "inLanguage": "pt-PT", "publisher": {"@id": f"{BASE_URL}/#org"},
                            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": seo.post_url(p), "datePublished": p["date"]} for p in posts]})
         html = head_seo(html, path, f"{title} | Bioinf.pt", desc, blocks)
-    return html
+    return links_limpos(html)
 
 
 PAGINAS = []

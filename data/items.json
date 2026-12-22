@@ -293,6 +293,7 @@
     "kind": "Conferência",
     "title": "4th Edition of Course on Computational Biosciences",
     "date": "2027-02-02",
+    "endDate": "2027-02-04",
     "dateLabel": "2–4 fev 2027",
     "location": "Coimbra · Presencial",
     "summary": "Curso presencial de três dias sobre biociências computacionais com sistemas de computação avançada, com módulos de ómicas, modelação molecular e HPC. Destina-se a investigadores e profissionais das ciências da vida interessados em bioinformática e biologia computacional.",

@@ -111,6 +111,8 @@
     function frame(now) {
       raf = 0;
       if (!on || !visible || document.hidden) { last = 0; return; }
+      // janela aberta por cima: mantém o último fotograma
+      if (document.documentElement.classList.contains("com-modal")) { last = 0; raf = requestAnimationFrame(frame); return; }
       const dt = last ? Math.min(now - last, 60) : 16;
       last = now; t += dt / 1000;
       const t0 = performance.now();
