@@ -49,5 +49,4 @@ O Bioinf.pt agrega e organiza informação pública. Cada entrada aponta para a 
 ## Contacto e dados
 
 - Email: ola@bioinf.pt
-- Código aberto: https://github.com/amarcos20/bioinf-pt
 - Feed RSS do blog: https://www.bioinf.pt/feed.xml

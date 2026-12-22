@@ -12,7 +12,6 @@ SITE_NAME = "Bioinf.pt"
 SITE_DESC = "Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal."
 LOGO = f"{BASE_URL}/assets/logo-wordmark.png"
 OG_IMAGE = f"{BASE_URL}/assets/og.png"
-GITHUB = "https://github.com/amarcos20/bioinf-pt"
 
 esc = html.escape
 
@@ -82,7 +81,7 @@ def read_time(body):
 def organization():
     return {"@type": "Organization", "@id": f"{BASE_URL}/#org", "name": SITE_NAME, "url": BASE_URL + "/",
             "logo": {"@type": "ImageObject", "url": LOGO}, "description": SITE_DESC,
-            "email": "ola@bioinf.pt", "sameAs": [GITHUB], "areaServed": {"@type": "Country", "name": "Portugal"}}
+            "email": "ola@bioinf.pt", "areaServed": {"@type": "Country", "name": "Portugal"}}
 
 
 def website():
@@ -211,7 +210,7 @@ def llms(pages_info, posts, items, cursos):
     L += [f"- {c['nome']} · {c['instituicao']}{', ' + c['unidade'] if c.get('unidade') else ''} · {c['cidade']}: {c['url']}" for c in cursos]
     L += ["", "## Agenda atual", ""]
     L += [f"- {it['title']} ({it.get('dateLabel', it['date'])}, {it.get('location', '')}): {it.get('url', '')}" for it in items]
-    L += ["", "## Contacto e dados", "", "- Email: ola@bioinf.pt", f"- Código aberto: {GITHUB}", f"- Feed RSS do blog: {BASE_URL}/feed.xml", ""]
+    L += ["", "## Contacto e dados", "", "- Email: ola@bioinf.pt", f"- Feed RSS do blog: {BASE_URL}/feed.xml", ""]
     return "\n".join(L)
 
 
