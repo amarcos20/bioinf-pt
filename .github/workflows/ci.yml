@@ -15,9 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Testes do Worker
         run: cd worker && node --test test/*.test.js
-      - name: As páginas geradas estão em dia com index.html
-        run: |
-          python3 scripts/gerar_paginas.py > /dev/null
-          git diff --exit-code -- '*.html' || { echo "Corre python3 scripts/gerar_paginas.py e faz commit."; exit 1; }
+      - name: O gerador corre sem erros
+        run: python3 scripts/gerar_paginas.py > /dev/null
       - name: JSON, CSP e sitemap
         run: python3 scripts/verificar.py

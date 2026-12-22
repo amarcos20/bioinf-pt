@@ -17,13 +17,14 @@ Portal em português de Portugal que junta **eventos, formações, bolsas, carre
 
 | Caminho | Para quê |
 |---|---|
-| `index.html` | Página inicial, autónoma (CSS, fontes e dados embutidos; hero com a hélice de `helix.js`; imagens em `assets/home/`) |
+| `index.html`, `home.css`, `home.js` | Página inicial (CSS e JS em ficheiros próprios por causa da CSP; `home.js` lê `data/*.json` ao abrir; hero com a hélice de `helix.js`; imagens em `assets/home/`) |
 | `scripts/base.html` | Modelo das páginas interiores; `gerar_paginas.py` gera as outras páginas a partir dele |
-| `eventos.html`, `formacoes.html`, `noticias.html`, `bolsas.html`, `carreiras.html`, `blog.html`, `artigo.html`, `privacidade.html` | Geradas por `scripts/gerar_paginas.py`; não editar à mão |
+| `eventos.html`, `formacoes.html`, `noticias.html`, `bolsas.html`, `carreiras.html`, `blog.html`, `privacidade.html`, `blog/*.html`, `sitemap.xml`, `feed.xml`, `llms.txt` | Gerados por `scripts/gerar_paginas.py` (com `scripts/seo.py`); não editar à mão. `artigo.html` é só um redirecionamento dos links antigos |
 | `app.js`, `styles.css`, `nav.js`, `helix.js` (hélice de ADN animada em canvas, usada no hero e nas páginas interiores), `config.js` | Lógica, estilos e configuração pública (endereço do Worker, chave do Turnstile) |
 | `data/items.json` | Agenda (fonte única). `data/blog.json`, `data/cursos.json` para blog e cursos |
 | `worker/` | Serviço de submissões (Cloudflare Worker) e respetivos testes |
-| `scripts/` | `gerar_paginas.py`, `limpar_expirados.py`, `verificar.py` |
+| `scripts/` | `gerar_paginas.py`, `seo.py` (JSON-LD, sitemap, RSS, llms.txt, artigos), `vagas.py` (recolha semanal), `limpar_expirados.py`, `verificar.py` |
+| `data/fontes.json`, `data/vistos.json` | Fontes RSS da recolha de vagas e links já considerados |
 | `_headers`, `404.html`, `robots.txt`, `sitemap.xml` | Configuração do alojamento e SEO |
 | `.github/workflows/` | CI e bot de limpeza (ver [CI/CD](#cicd)) |
 | `docs/` | Auditoria de lançamento e texto do questionário a estudantes |
@@ -55,10 +56,18 @@ Se mudares o domínio (hoje assume-se `https://www.bioinf.pt`), atualiza `BASE_U
 
 ## CI/CD
 
-- **CI** ([`ci.yml`](.github/workflows/ci.yml)): em cada push e pull request corre os testes do Worker, confirma que as páginas geradas estão em dia, valida os JSON e compara a CSP e o sitemap. Não publica nada.
+- **CI** ([`ci.yml`](.github/workflows/ci.yml)): em cada push e pull request corre os testes do Worker, confirma que o gerador corre, valida os JSON e compara a CSP e o sitemap. Não publica nada.
 - **CD**: o Cloudflare Pages publica o `main` sozinho. O Worker publica-se à mão com `cd worker && npx wrangler deploy`.
+- **Atualizar páginas** ([`atualizar-paginas.yml`](.github/workflows/atualizar-paginas.yml)): regenera as páginas estáticas quando `data/` ou o gerador mudam (por exemplo, quando aprovas algo no painel) e todos os dias às 03:30 UTC.
+- **Vagas semanais** ([`vagas-semanal.yml`](.github/workflows/vagas-semanal.yml)): às segundas, `scripts/vagas.py` lê as fontes de `data/fontes.json` e cria **rascunhos** (`published: false`, `origin: "scraper"`). Antes de cada fonte confirma o `robots.txt`; só guarda título, entidade, local, data e ligação. Nada é publicado sem aprovação no painel. Para acrescentar uma fonte, usa um feed RSS oficial e confirma os termos de uso.
 - **Bot diário** ([`limpar-expirados.yml`](.github/workflows/limpar-expirados.yml)): todos os dias às 03:00 UTC apaga de `data/items.json` as entradas terminadas e faz commit.
 - **Dependabot** vigila as dependências do Worker e as Actions.
+
+## Painel de aprovação e estatísticas
+
+- **Painel**: `https://<worker>/admin`, servido pelo Worker e protegido pela Cloudflare Access com login Google (só as duas contas da equipa). Mostra os rascunhos (do formulário e da recolha automática) e aprova ou rejeita. Configuração em [`worker/README.md`](worker/README.md#painel-admin).
+- **Estatísticas**: Cloudflare Web Analytics, sem cookies. Pages → o projeto → Metrics → Web Analytics → Enable (não precisa de alterar o código; a CSP já o permite). Os números veem-se no painel da Cloudflare, com a mesma conta Google.
+- **SEO e GEO**: cada artigo tem página própria em `blog/`, JSON-LD (Organization, WebSite, BlogPosting, Event, BreadcrumbList), sitemap, RSS (`feed.xml`) e `llms.txt`; o `robots.txt` autoriza os rastreadores de IA de pesquisa.
 
 ## Editar a agenda
 

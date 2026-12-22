@@ -1,0 +1,32 @@
+name: Vagas e oportunidades
+
+# Todas as segundas-feiras lê as fontes de data/fontes.json e cria RASCUNHOS em data/items.json.
+# Nada é publicado: aprovas ou rejeitas no painel /admin.
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-paginas
+  cancel-in-progress: false
+
+jobs:
+  recolher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/vagas.py
+      - name: Commit se há rascunhos novos
+        run: |
+          git add data/items.json data/vistos.json
+          if ! git diff --cached --quiet; then
+            git config user.name "bioinf-pt-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Rascunhos de vagas recolhidos automaticamente"
+            git pull --rebase
+            git push
+          fi

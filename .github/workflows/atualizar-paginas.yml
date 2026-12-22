@@ -1,0 +1,37 @@
+name: Atualizar páginas
+
+# Regenera as páginas estáticas (eventos, blog, sitemap, feed, llms.txt) a partir de data/*.json.
+# Corre quando os dados ou o gerador mudam (por exemplo, quando aprovas algo no painel) e todos os dias,
+# para tirar do ar o que já expirou.
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "scripts/gerar_paginas.py", "scripts/seo.py", "scripts/base.html", "index.html"]
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizar-paginas
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/gerar_paginas.py
+      - run: python3 scripts/verificar.py
+      - name: Commit se houve alterações
+        run: |
+          git add -A -- '*.html' sitemap.xml feed.xml llms.txt blog
+          if ! git diff --cached --quiet; then
+            git config user.name "bioinf-pt-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "Atualiza as páginas geradas"
+            git pull --rebase
+            git push
+          fi

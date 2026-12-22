@@ -1,0 +1,15 @@
+[
+  {
+    "id": "net-empregos",
+    "nome": "Net-Empregos",
+    "ativa": true,
+    "tipo": "rss",
+    "url": "https://www.net-empregos.com/rss.asp",
+    "site": "https://www.net-empregos.com/",
+    "codificacao": "iso-8859-1",
+    "categoria": "carreiras",
+    "kind": "Emprego",
+    "validade_dias": 45,
+    "palavras": ["bioinform", "biologia computacional", "computational biology", "genómic", "genomic", "proteómic", "proteomic", "bioestat", "biostat", "sequenciação", "next-generation sequencing"]
+  }
+]
