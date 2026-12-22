@@ -22,7 +22,7 @@ jobs:
       - run: python3 scripts/vagas.py
       - name: Commit se há rascunhos novos
         run: |
-          git add data/items.json data/vistos.json
+          git add -A data
           if ! git diff --cached --quiet; then
             git config user.name "bioinf-pt-bot"
             git config user.email "actions@users.noreply.github.com"
