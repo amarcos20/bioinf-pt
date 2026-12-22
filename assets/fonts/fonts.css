@@ -1,4 +1,11 @@
-/* Fontes auto-alojadas (Inter e Newsreader, licença OFL) */
+/* Fontes auto-alojadas (Inter, Inter Tight e Newsreader, licença OFL) */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(inter-tight-latin.woff2) format('woff2');
+}
 @font-face {
   font-family: 'Inter';
   font-style: normal;

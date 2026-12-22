@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verificações de CI: JSON válido, CSP do _headers igual à do index.html e sitemap com todas as páginas."""
+"""Verificações de CI: JSON válido, CSP do _headers igual à de scripts/base.html e sitemap com todas as páginas."""
 import json, re, sys
 from pathlib import Path
 
@@ -12,10 +12,10 @@ for f in sorted((ROOT / "data").glob("*.json")):
     except ValueError as e:
         erros.append(f"{f.name}: JSON inválido ({e})")
 
-meta = re.search(r'Content-Security-Policy" content="([^"]+)"', (ROOT / "index.html").read_text(encoding="utf-8")).group(1)
+meta = re.search(r'Content-Security-Policy" content="([^"]+)"', (ROOT / "scripts" / "base.html").read_text(encoding="utf-8")).group(1)
 hdr = re.search(r"Content-Security-Policy: (.+)", (ROOT / "_headers").read_text(encoding="utf-8")).group(1).strip()
 if hdr != f"{meta}; frame-ancestors 'none'":
-    erros.append("A CSP do _headers difere da do index.html (corre python3 scripts/gerar_paginas.py e atualiza o _headers).")
+    erros.append("A CSP do _headers difere da de scripts/base.html (corre python3 scripts/gerar_paginas.py e atualiza o _headers).")
 
 sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 for p in ROOT.glob("*.html"):

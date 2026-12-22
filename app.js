@@ -61,7 +61,7 @@ function normalize(list) {
 
 async function loadItems() {
   try {
-    const res = await fetch("data/items.json", { cache: "no-cache" });
+    const res = await fetch("data/items.json");
     if (!res.ok) throw new Error(res.status);
     seedItems = normalize(await res.json());
   } catch {
@@ -99,47 +99,15 @@ function tagClass(item) {
 document.addEventListener("error", (e) => {
   const el = e.target;
   if (!(el instanceof HTMLImageElement)) return;
-  if (el.dataset.fallback === "mono") el.outerHTML = el.dataset.fb || "";
-  else if (el.dataset.fallback === "remove") el.remove();
+  if (el.dataset.fallback === "logo") el.outerHTML = PLACEHOLDER;
 }, true);
 
-/* Capa editorial gerada: padrão geométrico determinístico a partir do id
-   (motivo de blocos do logótipo, em verde/vermelho/cinzento sobre papel). */
+/* Sem imagem (ou imagem que não carrega): o logótipo do Bioinf.pt */
+const PLACEHOLDER = '<img class="ph" src="assets/logo-wordmark.png" alt="Bioinf.pt" width="394" height="108" loading="lazy" decoding="async" />';
 function coverImg(item) {
-  return `<img src="${esc(item.image)}" alt="" loading="lazy" data-fallback="remove" />`;
+  return `<img src="${esc(item.image)}" alt="" loading="lazy" decoding="async" data-fallback="logo" />`;
 }
-function cover(item) { return item.image ? coverImg(item) : coverSVG(item); }
-/* Sigla da fonte para a capa gerada (ex.: «European Bioinformatics League / BioData.pt» → EBL) */
-function monogram(source) {
-  const first = String(source || "").split(/[\/·|]/)[0].trim();
-  const words = first.split(/\s+/).filter((w) => /^\p{L}/u.test(w) && !/^(de|da|do|of|for|and|the|e)$/i.test(w));
-  if (!words.length) return "";
-  const head = words[0].split(/[-–]/)[0];
-  if (/^[\p{Lu}&]{2,6}$/u.test(head)) return head;
-  if (words.length === 1) return head.slice(0, 3).toUpperCase();
-  return words.slice(0, 4).map((w) => w[0]).join("").toUpperCase();
-}
-function coverSVG(item) {
-  let h = 2166136261;
-  const s = String(item.id || item.title || "");
-  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
-  const rnd = () => { h = Math.imul(h ^ (h >>> 15), 2246822519); h ^= h >>> 13; return ((h >>> 0) % 1000) / 1000; };
-  const cols = 14, rows = 10, cw = 400 / cols, ch = 300 / rows;
-  let cells = "";
-  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-    const r = rnd();
-    const helix = Math.abs(x - (cols / 2 + Math.sin(y * 0.9) * 3.2)) < 1.6;
-    let fill = null;
-    if (helix && r > 0.25) fill = r > 0.82 ? "#C22F2F" : "#0B6B4F";
-    else if (r > 0.93) fill = "#C22F2F";
-    else if (r > 0.86) fill = "#0B6B4F";
-    else if (r > 0.78) fill = "#D8D8D2";
-    if (fill) cells += `<rect x="${(x * cw).toFixed(1)}" y="${(y * ch).toFixed(1)}" width="${(cw - 3).toFixed(1)}" height="${(ch - 3).toFixed(1)}" fill="${fill}"/>`;
-  }
-  const mono = monogram(item.source);
-  const label = mono ? `<rect x="24" y="214" width="${(mono.length * 36 + 28).toFixed(0)}" height="62" fill="#FAFAF8"/><text x="38" y="260" font-family="Newsreader, Georgia, serif" font-size="46" font-weight="600" fill="#141414">${esc(mono)}</text>` : "";
-  return `<svg viewBox="0 0 400 300" role="img" aria-label="Ilustração geométrica de ${esc(item.title)}"><rect width="400" height="300" fill="#FAFAF8"/>${cells}${label}</svg>`;
-}
+function cover(item) { return item.image ? coverImg(item) : PLACEHOLDER; }
 
 function kickerHTML(it) {
   const label = CATEGORY_LABELS[it.category] || it.category;
@@ -241,22 +209,6 @@ function render() {
 
 if (sortSelect) sortSelect.value = "date";
 
-/* Menu: barra fixa no ecrã grande; no telemóvel um painel de ecrã inteiro */
-const menuPanel = document.getElementById("menuPanel");
-const menuOpenBtn = document.getElementById("menuOpen");
-function setMenu(open) {
-  menuPanel.classList.toggle("is-open", open);
-  menuPanel.setAttribute("aria-hidden", String(!open));
-  menuOpenBtn.setAttribute("aria-expanded", String(open));
-  document.body.classList.toggle("menu-lock", open);
-  if (open) document.getElementById("menuClose").focus({ preventScroll: true });
-}
-const closeMenu = () => setMenu(false);
-menuOpenBtn.addEventListener("click", () => setMenu(true));
-document.getElementById("menuClose").addEventListener("click", closeMenu);
-menuPanel.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menuPanel.classList.contains("is-open")) closeMenu(); });
-matchMedia("(min-width:1021px)").addEventListener("change", (e) => { if (e.matches) closeMenu(); });
 
 /* Revelação suave ao fazer scroll */
 const revealIO = "IntersectionObserver" in window ? new IntersectionObserver((entries) => {
@@ -396,6 +348,7 @@ function openSubmit() {
   submitModal.showModal();
 }
 ["openSubmit", "emptySubmit", "footerSubmit"].forEach((id) => document.getElementById(id)?.addEventListener("click", openSubmit));
+if (location.hash === "#adicionar") { history.replaceState(null, "", location.pathname + location.search); openSubmit(); }
 ["submitClose", "submitCancel", "doneClose"].forEach((id) => document.getElementById(id).addEventListener("click", () => closeDialog(submitModal)));
 submitModal.addEventListener("click", (e) => { if (e.target === submitModal) closeDialog(submitModal); });
 submitModal.addEventListener("cancel", (e) => { e.preventDefault(); closeDialog(submitModal); });
@@ -456,12 +409,8 @@ let cursoNivel = "todos";
 const NIVEIS = [["todos", "Todos"], ["licenciatura", "Licenciaturas"], ["mestrado", "Mestrados"]];
 const NIVEL_LABEL = { licenciatura: "Licenciatura", mestrado: "Mestrado" };
 
-function monogram(c) {
-  const tone = c.nivel === "licenciatura" ? "" : c.id === "misi" ? " red" : " alt";
-  return `<span class="mono${tone}" aria-hidden="true">${esc(c.sigla)}</span>`;
-}
 function cursoImg(c) {
-  return `<img src="${esc(c.imagem)}" alt="${esc(c.instituicao)}" loading="lazy" data-fallback="mono" data-fb="${esc(monogram(c))}" />`;
+  return `<img src="${esc(c.imagem)}" alt="${esc(c.instituicao)}" loading="lazy" decoding="async" data-fallback="logo" />`;
 }
 function renderCursos() {
   if (!cursosGrid) return;
@@ -472,7 +421,7 @@ function renderCursos() {
     const respostas = (c.qa || []).length;
     return `
     <article class="curso" style="--i:${n}">
-      <div class="curso-img">${c.imagem ? cursoImg(c) : monogram(c)}</div>
+      <div class="curso-img">${c.imagem ? cursoImg(c) : PLACEHOLDER}</div>
       <div class="curso-body">
         <span class="curso-kicker">${esc(NIVEL_LABEL[c.nivel] || c.nivel)}</span>
         <h3>${esc(c.nome)}</h3>
@@ -509,7 +458,7 @@ function openQA(id) {
 async function loadCursos() {
   if (!cursosGrid) return;
   try {
-    const res = await fetch("data/cursos.json", { cache: "no-cache" });
+    const res = await fetch("data/cursos.json");
     if (!res.ok) throw new Error(res.status);
     cursosData = await res.json();
     cursosGrid.classList.add("enter");
@@ -594,7 +543,7 @@ function renderArtigo() {
 async function loadBlog() {
   if (!blogList && !artigoEl) return;
   try {
-    const res = await fetch("data/blog.json", { cache: "no-cache" });
+    const res = await fetch("data/blog.json");
     if (!res.ok) throw new Error(res.status);
     blogPosts = (await res.json()).filter((p) => p && p.published !== false).sort((a, b) => String(b.date).localeCompare(String(a.date)));
     blogList ? renderBlog() : renderArtigo();

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera as páginas de secção do Bioinf.pt a partir de index.html.
+"""Gera as páginas de secção do Bioinf.pt a partir de scripts/base.html.
 
 Uso: python3 scripts/gerar_paginas.py
 Cada página partilha cabeçalho, menu, rodapé e modais; muda o masthead,
@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = "https://www.bioinf.pt"  # domínio público (igual a ALLOWED_ORIGINS em worker/wrangler.toml)
-base = (ROOT / "index.html").read_text(encoding="utf-8")
+base = (ROOT / "scripts" / "base.html").read_text(encoding="utf-8")
 
 PAGES = {
     "eventos.html": ("eventos", "Eventos", "Conferências, encontros e competições da comunidade em Portugal."),
@@ -24,6 +24,7 @@ PAGES = {
 }
 
 MASTHEAD = """    <section class="masthead wrap">
+      <div class="mh-bg" aria-hidden="true"><canvas data-helix="banner"></canvas></div>
       <p class="kicker">Bioinf.pt · {title}</p>
       <h1>{title}</h1>
       <p class="standfirst">{intro}</p>
@@ -93,7 +94,7 @@ for filename, (view, title, intro) in PAGES.items():
         f"<title>{title} | Bioinf.pt</title>")
     # menu e barra de navegação: marcar a secção atual
     alvo = "blog.html" if filename == "artigo.html" else filename
-    for cls in ("menu-item", "nav-link"):
+    for cls in ("nav-link",):
         html = html.replace(f'class="{cls} is-active" href="index.html"', f'class="{cls}" href="index.html"')
         html = html.replace(f'class="{cls}" href="{alvo}"', f'class="{cls} is-active" href="{alvo}"')
     # masthead próprio da secção
@@ -124,6 +125,12 @@ for filename, (view, title, intro) in PAGES.items():
         html = html.replace('    <section class="wrap agenda" id="agenda">', CURSOS + '    <section class="wrap agenda" id="agenda">', 1)
         html = html.replace('<h2 id="sectionTitle">Formações</h2>', '<h2 id="sectionTitle">Workshops e escolas</h2>')
         html = html.replace(f'<p class="section-intro" id="sectionIntro">{intro}</p>', '<p class="section-intro" id="sectionIntro">Formações curtas sobre métodos e ferramentas da área.</p>')
+    # pré-carrega os dados que o app.js vai pedir, em paralelo com o resto da página
+    dados = {"blog": ["blog"], "formacoes": ["items", "cursos"], "privacidade": []}.get(view, ["items"])
+    if filename == "artigo.html":
+        dados = ["blog"]
+    pre = "".join(f'  <link rel="preload" href="data/{d}.json" as="fetch" crossorigin />\n' for d in dados)
+    html = html.replace('  <link rel="stylesheet" href="assets/fonts/fonts.css', pre + '  <link rel="stylesheet" href="assets/fonts/fonts.css', 1)
     html = re.sub(r'  <link rel="canonical"[^\n]*\n  <meta property="og:url"[^\n]*\n', "", html, count=1)
     if filename != "artigo.html":
         path = "" if filename == "index.html" else filename

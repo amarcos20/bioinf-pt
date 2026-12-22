@@ -17,9 +17,10 @@ Portal em português de Portugal que junta **eventos, formações, bolsas, carre
 
 | Caminho | Para quê |
 |---|---|
-| `index.html` | Página mestre. As outras páginas são **geradas** a partir dela |
+| `index.html` | Página inicial, autónoma (CSS, fontes e dados embutidos; hero com a hélice de `helix.js`; imagens em `assets/home/`) |
+| `scripts/base.html` | Modelo das páginas interiores; `gerar_paginas.py` gera as outras páginas a partir dele |
 | `eventos.html`, `formacoes.html`, `noticias.html`, `bolsas.html`, `carreiras.html`, `blog.html`, `artigo.html`, `privacidade.html` | Geradas por `scripts/gerar_paginas.py`; não editar à mão |
-| `app.js`, `styles.css`, `config.js` | Lógica, estilos e configuração pública (endereço do Worker, chave do Turnstile) |
+| `app.js`, `styles.css`, `nav.js`, `helix.js` (hélice de ADN animada em canvas, usada no hero e nas páginas interiores), `config.js` | Lógica, estilos e configuração pública (endereço do Worker, chave do Turnstile) |
 | `data/items.json` | Agenda (fonte única). `data/blog.json`, `data/cursos.json` para blog e cursos |
 | `worker/` | Serviço de submissões (Cloudflare Worker) e respetivos testes |
 | `scripts/` | `gerar_paginas.py`, `limpar_expirados.py`, `verificar.py` |
@@ -36,7 +37,7 @@ python3 -m http.server 8000
 
 A agenda é carregada de `data/items.json`, por isso usa um servidor local (abrir o ficheiro diretamente pode bloquear o carregamento). Não há dependências para o site; o Worker precisa de Node 20 ou superior.
 
-Depois de mudar `index.html` ou `scripts/gerar_paginas.py`:
+Depois de mudar `scripts/base.html` ou `scripts/gerar_paginas.py`:
 
 ```bash
 python3 scripts/gerar_paginas.py   # regenera as páginas
@@ -44,7 +45,7 @@ python3 scripts/verificar.py       # JSON, CSP e sitemap
 (cd worker && node --test test/*.test.js)
 ```
 
-Ao mudar `app.js` ou `styles.css`, aumenta também o `?v=` em `index.html` (cache-busting) e volta a gerar as páginas.
+Ao mudar `app.js` ou `styles.css`, aumenta também o `?v=` em `scripts/base.html` (cache-busting) e volta a gerar as páginas.
 
 ## Publicar (Cloudflare Pages)
 
