@@ -300,8 +300,9 @@
     "source": "Centro Nacional de Computação Avançada (CNCA) / ACNCA",
     "url": "https://indico.acnca.pt/event/46/",
     "deadline": "2027-01-19",
-    "published": false,
+    "published": true,
     "submitted": true,
-    "addedAt": "2026-12-22T21:12:45"
+    "addedAt": "2026-12-22T21:13:23",
+    "badge": "Novo"
   }
 ]
