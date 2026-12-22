@@ -35,6 +35,20 @@ Notas:
 - Ajusta `GITHUB_BRANCH` e `ALLOWED_ORIGINS` em `wrangler.toml` se mudares de domínio.
 - Para ativar o Turnstile: `npx wrangler secret put TURNSTILE_SECRET` e `window.BIOINF_TURNSTILE_SITEKEY` em `config.js`.
 
+## Painel `/admin`
+
+O painel lista os rascunhos de `data/items.json` e aprova ou rejeita (mesma lógica do link de email). Só responde a pedidos com um JWT válido da Cloudflare Access; sem `CF_ACCESS_TEAM_DOMAIN` e `CF_ACCESS_AUD` devolve sempre 403.
+
+Configuração (uma vez, na conta Cloudflare; gratuito até 50 utilizadores):
+
+1. **Zero Trust** → Settings → Authentication → Login methods → *Add new* → **Google**. Precisa de um cliente OAuth criado em Google Cloud Console (APIs e serviços → Credenciais → ID de cliente OAuth, aplicação web), com o URI de redirecionamento `https://<a-tua-equipa>.cloudflareaccess.com/cdn-cgi/access/callback`.
+2. **Access** → Applications → *Add* → **Self-hosted**. Domínio: o do Worker (`<worker>.workers.dev`, ou uma rota própria) com o caminho `admin` (cria uma segunda entrada com `admin/*`). Política **Allow**, regra *Emails* com os dois emails Google. Define a política de sessão (por exemplo, 24 h).
+3. Na aplicação Access copia o **Application Audience (AUD) Tag**. O domínio da equipa é `<a-tua-equipa>.cloudflareaccess.com`.
+4. No Worker define as variáveis (`wrangler.toml` ou painel): `CF_ACCESS_TEAM_DOMAIN` e `CF_ACCESS_AUD`. Volta a fazer `npx wrangler deploy`.
+5. Abre `https://<worker>/admin`. Se `/decide` e `/submit` continuarem a funcionar, a política só cobre `/admin`.
+
+Se quiseres deixar de receber emails, apaga os segredos `RESEND_API_KEY` e `OWNER_EMAIL`: o Worker passa a guardar só o rascunho e a revisão faz-se no painel.
+
 ## Testes
 
 ```bash

@@ -2,9 +2,11 @@
 //   POST /submit    recebe o formulário, grava um RASCUNHO em data/items.json e avisa o dono por email
 //   GET  /decide    página de confirmação (o link do email)
 //   POST /decide    aprova (published: true) ou rejeita (apaga o rascunho)
+//   /admin          painel de revisão (só com login Google via Cloudflare Access)
 // Nada é publicado sem a aprovação do dono.
 import { TYPES, validate, buildItem, findDuplicate, mutateItems, signToken, verifyToken } from "./lib.js";
 import { page, esc, emailContent, decisionPage } from "./pages.js";
+import { handleAdmin } from "./admin.js";
 
 const MAX_PENDING = 30;
 const MAX_BODY = 20000; // bytes: o formulário legítimo fica muito abaixo
@@ -84,6 +86,8 @@ async function submit(req, env, fetchFn, now) {
   if (outcome?.full) return json(env, req, { ok: false, error: "Há muitas submissões à espera de revisão. Tenta daqui a uns dias." }, 429);
   if (outcome?.duplicate) return json(env, req, { ok: false, errors: { url: "Este momento já existe na agenda." } }, 409);
 
+  if (!env.RESEND_API_KEY || !env.OWNER_EMAIL) return json(env, req, { ok: true }); // sem email: a revisão faz-se no painel /admin
+
   const exp = now + TOKEN_TTL;
   const base = `${new URL(req.url).origin}/decide?t=`;
   const links = { approve: base + (await signToken(env.SIGNING_SECRET, { id: item.id, a: "approve", exp })), reject: base + (await signToken(env.SIGNING_SECRET, { id: item.id, a: "reject", exp })) };
@@ -136,6 +140,7 @@ export default {
         return await submit(req, env, fetchFn, now);
       }
       if (pathname === "/decide" && (req.method === "GET" || req.method === "POST")) return await decide(req, env, fetchFn, now);
+      if (pathname === "/admin" || pathname.startsWith("/admin/")) return await handleAdmin(req, env, fetchFn, now);
       if (pathname === "/types") return json(env, req, Object.fromEntries(Object.entries(TYPES).map(([k, t]) => [k, { label: t.label, kinds: t.kinds }])));
       return new Response("Bioinf.pt submissões", { status: pathname === "/" ? 200 : 404 });
     } catch (err) {

@@ -12,3 +12,8 @@ EMAIL_FROM = "Bioinf.pt <onboarding@resend.dev>"
 
 # Segredos (nunca no repositório): wrangler secret put GITHUB_TOKEN | RESEND_API_KEY | OWNER_EMAIL | SIGNING_SECRET
 # Opcional: TURNSTILE_SECRET (e BIOINF_TURNSTILE_SITEKEY em config.js do site).
+
+# Painel /admin: domínio da equipa Zero Trust (ex.: equipa.cloudflareaccess.com) e AUD da aplicação Access.
+# Sem estes dois valores o painel responde sempre 403.
+# CF_ACCESS_TEAM_DOMAIN = "..."   (ou define-o no painel do Worker)
+# CF_ACCESS_AUD = "..."
