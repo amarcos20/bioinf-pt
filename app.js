@@ -1,3 +1,23 @@
+// Clicar num email do Bioinf.pt copia o endereço em vez de abrir o programa de correio.
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+  if (!a) return;
+  const addr = a.getAttribute("href").slice(7).split("?")[0];
+  if (!/^[^\s@]+@bioinf\.pt$/i.test(addr)) return;
+  e.preventDefault();
+  let ok = false;
+  try { await navigator.clipboard.writeText(addr); ok = true; } catch {
+    const t = document.createElement("textarea"); t.value = addr; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0";
+    document.body.append(t); t.select(); try { ok = document.execCommand("copy"); } catch {} t.remove();
+  }
+  if (!ok) { location.href = a.href; return; } // sem acesso à área de transferência: abre o email como antes
+  let n = document.getElementById("toast");
+  if (!n) { n = document.createElement("div"); n.id = "toast"; n.className = "toast"; n.setAttribute("role", "status"); document.body.append(n); }
+  n.textContent = `Email copiado: ${addr}`;
+  n.classList.add("on");
+  clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove("on"), 2600);
+});
+
 const CATEGORY_LABELS = { eventos: "Evento", formacoes: "Formação", novidades: "Novidade", bolsas: "Bolsa", carreiras: "Carreira" };
 
 let seedItems = [];
