@@ -18,13 +18,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = seo.BASE_URL  # domínio público (igual a ALLOWED_ORIGINS em worker/wrangler.toml)
 base = (ROOT / "scripts" / "base.html").read_text(encoding="utf-8")
 
-# rodapé: o da página inicial é o único original, para todas as páginas ficarem iguais
-RODAPE_MARCA = "<!-- rodapé: copiado de index.html por gerar_paginas.py -->"
-_rodape = re.search(r"<footer>.*?</footer>", (ROOT / "index.html").read_text(encoding="utf-8"), re.S)
-if not _rodape or RODAPE_MARCA not in base:
-    sys.exit("ERRO: falta o <footer> em index.html ou a marca do rodapé em scripts/base.html")
-base = base.replace(RODAPE_MARCA, _rodape.group(0).replace("<footer>", '<footer class="footer">', 1), 1)
-
 PAGES = {
     "eventos.html": ("eventos", "Eventos", "Conferências, encontros e competições da comunidade em Portugal."),
     "formacoes.html": ("formacoes", "Formações", "Licenciaturas e mestrados em bioinformática em Portugal, e workshops e escolas para aprender na prática."),
@@ -182,21 +175,21 @@ def render(filename, view, title, intro, post=None):
     html = strip_section(html, '    <section class="reveal wrap about">', '    </section>\n')
     if view == "privacidade":
         html = strip_section(html, '    <section class="wrap agenda" id="agenda">', '    </section>\n')
-        html = html.replace('    <section class="reveal wrap contact"', PRIVACIDADE + '    <section class="reveal wrap contact"', 1)
+        html = html.replace('  </main>', PRIVACIDADE + '  </main>', 1)
     elif view == "blog":
         html = strip_section(html, '    <section class="wrap agenda" id="agenda">', '    </section>\n')
         if filename == "artigo.html":
             # endereço antigo (?p=): o app.js reencaminha para /blog/<id>.html
             html = re.sub(r'    <section class="masthead wrap">.*?</section>\n', "", html, count=1, flags=re.S)
             html = html.replace("<title>Artigo | Bioinf.pt</title>", "<title>Blog | Bioinf.pt</title>")
-            html = html.replace("    <section class=\"reveal wrap contact\"", ARTIGO + "    <section class=\"reveal wrap contact\"", 1)
+            html = html.replace("  </main>", ARTIGO + "  </main>", 1)
         elif post:
             html = re.sub(r'    <section class="masthead wrap">.*?</section>\n', "", html, count=1, flags=re.S)
             outros = [o for o in posts if o["id"] != post["id"]]
-            html = html.replace("    <section class=\"reveal wrap contact\"", seo.article_html(post, outros) + "    <section class=\"reveal wrap contact\"", 1)
+            html = html.replace("  </main>", seo.article_html(post, outros) + "  </main>", 1)
             html = html.replace("<head>\n", '<head>\n  <base href="/" />\n', 1)
         else:
-            html = html.replace("    <section class=\"reveal wrap contact\"", BLOG + "    <section class=\"reveal wrap contact\"", 1)
+            html = html.replace("  </main>", BLOG + "  </main>", 1)
             html = html.replace('<p class="empty">A carregar os artigos…</p>', seo.blog_list_html(posts), 1)
     else:
         html = html.replace('<h2 id="sectionTitle">Agenda</h2>', f'<h2 id="sectionTitle">{title}</h2>')
