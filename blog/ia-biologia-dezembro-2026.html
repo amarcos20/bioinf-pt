@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <base href="/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia | Bioinf.pt</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://bioinf-pt-submissoes.afonso-marcos20.workers.dev https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="description" content="AlphaGenome 2, CellGemma, AlphaFold Kinome, EmbeddingGemma e Claude Conjectures: o que se pode usar já, em que condições e com que confiança." />
+  <meta property="og:title" content="Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia | Bioinf.pt" />
+  <meta property="og:description" content="AlphaGenome 2, CellGemma, AlphaFold Kinome, EmbeddingGemma e Claude Conjectures: o que se pode usar já, em que condições e com que confiança." />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Bioinf.pt" />
+  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:image" content="https://www.bioinf.pt/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html" />
+  <meta property="og:url" content="https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html" />
+  <link rel="alternate" type="application/rss+xml" title="Bioinf.pt · Blog" href="https://www.bioinf.pt/feed.xml" />
+  <meta property="article:published_time" content="2026-12-19" />
+  <meta name="author" content="Equipa Bioinf.pt" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.bioinf.pt/#org","name":"Bioinf.pt","url":"https://www.bioinf.pt/","logo":{"@type":"ImageObject","url":"https://www.bioinf.pt/assets/logo-wordmark.png"},"description":"Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal.","email":"ola@bioinf.pt","sameAs":["https://github.com/amarcos20/bioinf-pt"],"areaServed":{"@type":"Country","name":"Portugal"}},{"@type":"WebSite","@id":"https://www.bioinf.pt/#site","url":"https://www.bioinf.pt/","name":"Bioinf.pt","description":"Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal.","inLanguage":"pt-PT","publisher":{"@id":"https://www.bioinf.pt/#org"}},{"@type":"BlogPosting","@id":"https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html#article","headline":"Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia","description":"AlphaGenome 2, CellGemma, AlphaFold Kinome, EmbeddingGemma e Claude Conjectures: o que se pode usar já, em que condições e com que confiança.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"pt-PT","author":{"@type":"Organization","name":"Equipa Bioinf.pt","url":"https://www.bioinf.pt/"},"publisher":{"@id":"https://www.bioinf.pt/#org"},"mainEntityOfPage":"https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html","image":"https://www.bioinf.pt/assets/og.png","keywords":"IA, Genómica, Opinião","articleSection":"IA","wordCount":1076},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.bioinf.pt/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.bioinf.pt/blog.html"},{"@type":"ListItem","position":3,"name":"Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia","item":"https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html"}]}]}</script>
+  <link rel="icon" href="assets/favicon.png" />
+  <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261230" />
+  <link rel="stylesheet" href="styles.css?v=20261230" />
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body data-view="blog">
+  <header class="top" id="top">
+    <a class="logo" href="index.html" aria-label="Bioinf.pt, início"><img src="assets/logo-wordmark.png" alt="Bioinf.pt" /></a>
+    <nav class="nav" id="nav" aria-label="Secções"><span id="blob" aria-hidden="true"></span><a class="nav-link" href="index.html" data-view="inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.500v-5h-5v5H5a1 1 0 0 1-1-1z"/></svg><span>Início</span></a><a class="nav-link" href="eventos.html" data-view="eventos"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10.500h16M8.500 3v4M15.500 3v4"/></svg><span>Eventos</span></a><a class="nav-link" href="formacoes.html" data-view="formacoes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500"/></svg><span>Formações</span></a><a class="nav-link" href="noticias.html" data-view="novidades"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.500A1.500 1.500 0 0 1 5 17.500zM16 9h3v8.500a1.500 1.500 0 0 1-3 0M8 9h5M8 12.500h5M8 15.500h3"/></svg><span>Notícias</span></a><a class="nav-link" href="bolsas.html" data-view="bolsas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.500-1 6.500 4-2 4 2-1-6.500"/></svg><span>Bolsas</span></a><a class="nav-link" href="carreiras.html" data-view="carreiras"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="8" width="17" height="11.500" rx="3"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M3.500 13h17"/></svg><span>Carreiras</span></a><a class="nav-link is-active" href="blog.html" data-view="blog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.500-4.700-2-8-2v13c3.300 0 6 .5 8 2 2-1.500 4.700-2 8-2V5c-3.300 0-6 .5-8 2zM12 7v13"/></svg><span>Blog</span></a><button class="add" id="openSubmit" type="button" aria-label="Adicionar momento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></button></nav>
+  </header>
+
+  <main>
+
+
+
+
+
+    <article class="wrap artigo" id="artigo-estatico">
+      <a class="back-blog" href="blog.html">← Blog</a>
+      <span class="entry-kicker"><span class="cat">IA · Genómica · Opinião</span></span>
+      <h1>Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia</h1>
+      <p class="artigo-meta">Por <strong>Equipa Bioinf.pt</strong> · <time datetime="2026-12-19">19 de dezembro de 2026</time> · 5 min de leitura</p>
+      <p class="artigo-resumo">AlphaGenome 2, CellGemma, AlphaFold Kinome, EmbeddingGemma e Claude Conjectures: o que se pode usar já, em que condições e com que confiança.</p>
+      <div class="artigo-body"><p>Em pouco mais de um mês, a Google DeepMind lançou quatro modelos para biologia e a Anthropic publicou um catálogo de hipóteses científicas geradas por agentes de IA. Para quem faz bioinformática em Portugal, a pergunta útil não é «qual é o melhor», mas: o que posso usar já, em que condições, e com que grau de confiança?</p>
+<h2>O que a Google lançou</h2>
+<p><strong>AlphaGenome 2 (11 nov).</strong> A primeira versão previa o efeito de variantes de DNA em médias de tecidos. A nova passa a trabalhar por tipo e estado celular e consegue adaptar-se a dados de single-cell novos sem ser retreinada. A Google DeepMind diz que encontra quase o dobro das variantes que mexem na expressão génica. É um avanço real para quem estuda variantes não codificantes, mas há duas ressalvas: os números vêm de um preprint ainda sem revisão por pares (e, segundo a imprensa especializada, um preprint da Charité já tinha apontado falhas nas previsões de expressão da primeira versão), e o acesso é por API, sem pesos públicos por enquanto.</p>
+<p><strong>CellGemma (1 dez).</strong> É talvez o lançamento mais interessante para grupos portugueses: um modelo aberto, com licença Apache 2.0, construído sobre o Gemma 4, que prevê como a expressão génica de uma célula muda depois de um fármaco, de uma edição CRISPR ou de uma citocina. Cada gene humano é um token próprio, e o modelo corre numa única GPU de estação de trabalho. Prever respostas a perturbações melhor do que a simples resposta média tem sido um problema teimoso; a Google afirma que o CellGemma foi o único modelo do seu estudo a conseguir isso em todas as avaliações fora da distribuição. Por ser aberto, qualquer laboratório pode testar essa afirmação nos seus próprios dados — e deve.</p>
+<p><strong>AlphaFold Kinome (10 dez).</strong> Um modelo sobre o AlphaFold 3 que prevê que cinase fosforila cada sítio de uma proteína. O que interessa à comunidade são os mais de 150 milhões de previsões já calculadas e disponíveis na AlphaFold Database do EMBL-EBI, gratuitas para investigação não comercial, para humano, ratinho e quatro organismos-modelo. Quem trabalha em fosfoproteómica pode começar a cruzar estas previsões com os seus dados amanhã. Atenção: o modelo não sabe se a cinase e o alvo estão no mesmo tecido, compartimento ou momento.</p>
+<p><strong>EmbeddingGemma for Biomedicine (dez).</strong> Um modelo de embeddings que coloca imagens médicas, texto clínico e perfis single-cell no mesmo espaço vetorial, pensado para pesquisa local sem enviar dados sensíveis para fora. Os pesos estão disponíveis, mas a licença é a dos Health AI Developer Foundations da Google, não Apache — convém lê-la antes de o pôr num projeto com hospitais.</p>
+<h2>O que a Anthropic lançou</h2>
+<p>A <strong>Claude Conjectures</strong> (17 dez) é um tipo de lançamento diferente: não é um modelo, é um catálogo. Equipas de agentes Claude percorreram dados públicos de genomas e de estruturas de proteínas, outros agentes criticaram e tentaram reproduzir as análises, e a equipa de biologia molecular da Anthropic selecionou várias centenas de hipóteses — a que chamam «conjeturas» — entre dezenas de milhares de candidatas. Exemplos: códigos genéticos lidos em unidades de oito letras, editores de genes naturais que poderão servir para medicina, uma possível nova família de recetores olfativos em tubarões.</p>
+<p>A própria Anthropic diz que nenhuma está confirmada, que algumas vão revelar-se falsas e que outras podem já ser conhecidas. Até agora reporta indícios preliminares a favor de quatro. Para as testar, oferece até 100 milhões de dólares em bolsas: 120 000 dólares em dinheiro mais 100 000 em créditos por projeto, uma bolsa por conjetura, com obrigação de publicar os resultados — negativos incluídos — em seis meses.</p>
+<h2>O que isto muda (e o que não muda)</h2>
+<p><strong>Aberto contra API.</strong> O padrão é claro: os modelos mais pequenos e aplicados (CellGemma, EmbeddingGemma) vêm com pesos; os maiores (AlphaGenome 2) ficam atrás de uma API, e o AlphaFold Kinome chega sobretudo como base de dados de previsões. Para a reprodutibilidade, isto importa: um resultado obtido com uma API pode não ser reproduzível daqui a dois anos se o modelo mudar. Registem sempre a versão e a data.</p>
+<p><strong>«Reportado pela empresa» não é «validado».</strong> Quase todos os números acima vêm de blogs, model cards e preprints das próprias empresas. Isso não os torna falsos, mas torna obrigatório testá-los. Há aqui uma oportunidade concreta para grupos portugueses: avaliações independentes destes modelos em dados nacionais (coortes portuguesas, organismos ibéricos, dados do GenomePT) são publicáveis e úteis.</p>
+<p><strong>A hipótese passa a ser o produto.</strong> A Claude Conjectures inverte o fluxo habitual: em vez de o investigador trazer a pergunta e a IA ajudar a responder, a IA propõe a pergunta e pede ao laboratório que a teste. É uma ideia interessante para quem tem bancada mas pouco tempo de análise. Mas também levanta questões que vale a pena discutir: quem fica com o crédito de uma descoberta proposta por agentes? E quantas destas hipóteses sobrevivem ao contacto com a bancada? A obrigação de publicar resultados negativos ajuda a responder à segunda.</p>
+<p><strong>Acesso desigual.</strong> As bolsas da Anthropic exigem afiliação a uma instituição académica ou sem fins lucrativos que aprove a candidatura e acesso ao plano Team ou Enterprise do Claude — o que nem todas as universidades portuguesas têm. Do lado da Google, correr o CellGemma localmente pede uma GPU decente. Para quem não a tem, o Deucalion e o acesso da Fábrica de IA do BSC (com participação portuguesa) são caminhos a explorar.</p>
+<h2>E agora?</h2>
+<p>Três sugestões práticas para quem quer experimentar:</p>
+<ul><li><strong>Testem o CellGemma num conjunto de perturbações que já conhecem bem</strong> e comparem com a resposta média. Se não bater a linha de base nos vossos dados, isso também é um resultado.</li><li><strong>Cruzem as previsões do AlphaFold Kinome com fosfoproteómica própria</strong> e vejam se as cinases mais bem classificadas fazem sentido biológico.</li><li><strong>Procurem no catálogo da Claude Conjectures temas próximos do vosso grupo</strong> — microbiologia, genómica de plantas, biologia marinha — antes de janeiro, quando começa a avaliação das candidaturas.</li></ul>
+<p>Os Bioinformatics Open Days (21–23 de abril, Braga) e a ISMB/ECCB (18–22 de julho, Copenhaga) serão bons sítios para comparar experiências. Se testarem algum destes modelos, escrevam-nos: queremos publicar no blog os resultados da comunidade, os bons e os maus.</p>
+<h2>Fontes</h2>
+<ul><li><a href="https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/" target="_blank" rel="noopener">AlphaGenome 2 — Google DeepMind</a></li><li><a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener">CellGemma — Google DeepMind</a></li><li><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener">AlphaFold Kinome — Google DeepMind</a></li><li><a href="https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed" target="_blank" rel="noopener">EmbeddingGemma for Biomedicine — Google</a></li><li><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener">Claude Conjectures — Anthropic</a></li><li><a href="https://www.fct.pt/en/portugal-participa-numa-das-primeiras-fabricas-de-inteligencia-artificial-na-europa/" target="_blank" rel="noopener">Fábrica de IA com participação portuguesa — FCT</a></li></ul></div>
+      <div class="article-actions"><button class="btn-ghost" type="button" id="copyLink">Copiar ligação</button></div>
+      <aside class="artigo-mais"><h2>Continua a ler</h2><ul><li><a href="blog/onde-estudar-bioinformatica-em-portugal.html">Onde estudar bioinformática em Portugal: licenciaturas e mestrados</a></li><li><a href="blog/european-bioinformatics-league-ronda-1.html">Começou a primeira ronda da European Bioinformatics League</a></li><li><a href="blog/escrever-no-bioinf-pt.html">Escrever no Bioinf.pt</a></li></ul></aside>
+    </article>
+
+    <section class="reveal wrap contact" id="contacto" aria-labelledby="contactTitle">
+      <div class="contact-inner">
+        <div>
+          <h2 id="contactTitle">Falta alguma coisa? Fala connosco.</h2>
+          <p>Um evento que não está na agenda, uma entrada com a data errada, uma ideia para o blog ou uma parceria. Respondemos por email.</p>
+        </div>
+        <div class="contact-actions">
+          <a class="btn-dark" id="contactMail" href="mailto:ola@bioinf.pt?subject=Bioinf.pt">Enviar email</a>
+          <a class="entry-meta" href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Projeto comunitário independente, feito em Portugal.</span>
+    <div>
+      <a href="index.html">Início</a>
+      <a href="eventos.html">Eventos</a>
+      <a href="formacoes.html">Formações</a>
+      <a href="noticias.html">Notícias</a>
+      <a href="bolsas.html">Bolsas</a>
+      <a href="carreiras.html">Carreiras</a>
+      <a href="blog.html">Blog</a>
+      <button class="linklike" id="footerSubmit" type="button">Adicionar momento</button>
+      <a href="privacidade.html">Privacidade</a>
+      <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
+    </div>
+  </footer>
+
+  <dialog class="modal article-modal" id="detailModal" aria-labelledby="detailTitle">
+    <button class="modal-close" id="detailClose" type="button" aria-label="Fechar">×</button>
+    <div id="detailBody"></div>
+  </dialog>
+
+  <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
+    <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
+    <h2 id="submitTitle">Adicionar momento</h2>
+    <div id="stepType">
+      <p class="modal-sub">O que queres partilhar com a comunidade? Cada proposta é revista antes de aparecer no site.</p>
+      <div class="type-grid" id="typeGrid"></div>
+    </div>
+    <form id="submitForm" class="submit-form" hidden novalidate>
+      <button class="linklike back-link" type="button" id="backToType">← Mudar tipo</button>
+      <p class="type-chip" id="typeChip"></p>
+      <div id="dynFields"></div>
+      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+      <label class="check"><input type="checkbox" name="consent" /> <span>Confirmo que a informação é verdadeira e que posso partilhá-la. Percebo que será revista antes de ser publicada.</span></label>
+      <div id="turnstileBox"></div>
+      <p class="form-error" id="formError" role="alert" hidden></p>
+      <div class="form-actions">
+        <button class="btn-ghost" type="button" id="submitCancel">Cancelar</button>
+        <button class="btn-dark" type="submit" id="submitBtn">Enviar para revisão</button>
+      </div>
+    </form>
+    <div id="stepDone" hidden>
+      <p class="done-title">Recebido. Obrigado!</p>
+      <p class="modal-sub" id="doneMsg">A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.</p>
+      <p class="modal-sub">Falta explicar alguma coisa? <a id="doneMail" href="mailto:ola@bioinf.pt">Escreve-nos por email</a> e juntamos à tua proposta.</p>
+      <div class="form-actions"><button class="btn-dark" type="button" id="doneClose">Fechar</button></div>
+    </div>
+  </dialog>
+
+  <script src="config.js?v=20261230"></script>
+  <script src="app.js?v=20261230"></script>
+  <script src="nav.js?v=20261230"></script>
+  <script src="helix.js?v=20261230"></script>
+</body>
+</html>

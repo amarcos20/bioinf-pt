@@ -25,6 +25,15 @@ for p in ROOT.glob("*.html"):
     if f"/{nome}</loc>" not in sitemap:
         erros.append(f"sitemap.xml não tem {p.name}")
 
+for p in sorted((ROOT / "blog").glob("*.html")):
+    if f"/blog/{p.name}</loc>" not in sitemap:
+        erros.append(f"sitemap.xml não tem blog/{p.name}")
+for nome in ("feed.xml", "llms.txt", "robots.txt"):
+    if not (ROOT / nome).exists():
+        erros.append(f"falta {nome}")
+if "assets/og.png" not in (ROOT / "eventos.html").read_text(encoding="utf-8") or not (ROOT / "assets" / "og.png").exists():
+    erros.append("falta a imagem de partilha assets/og.png")
+
 for e in erros:
     print("ERRO:", e)
 sys.exit(1 if erros else 0)

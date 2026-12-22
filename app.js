@@ -514,7 +514,7 @@ function renderBlog() {
   tagsEl.innerHTML = tags.length < 2 ? "" : ["", ...tags].map((t) => `<button type="button" class="pill${t === blogTag ? " is-active" : ""}" data-tag="${esc(t)}" aria-pressed="${t === blogTag}">${t ? esc(t) : "Todos"}</button>`).join("");
   const list = blogPosts.filter((p) => !blogTag || (p.tags || []).includes(blogTag));
   blogList.innerHTML = list.length ? list.map((p, n) => `
-    <a class="post" style="--i:${n}" href="artigo.html?p=${encodeURIComponent(p.id)}">
+    <a class="post" style="--i:${n}" href="blog/${encodeURIComponent(p.id)}.html">
       <span class="post-date">${esc(fmtDate(p.date))}</span>
       <span>
         <span class="entry-kicker"><span class="cat">${esc((p.tags || [])[0] || "Artigo")}</span></span>
@@ -525,20 +525,11 @@ function renderBlog() {
     </a>`).join("") : '<p class="empty">Ainda não há artigos neste tema.</p>';
 }
 function renderArtigo() {
+  /* endereço antigo (artigo.html?p=id): reencaminha para a página estática do artigo */
   const id = new URLSearchParams(location.search).get("p");
   const p = blogPosts.find((x) => x.id === id);
   if (!p) { artigoEl.innerHTML = '<p class="empty">Artigo não encontrado.</p><p><a class="back-blog" href="blog.html">← Voltar ao blog</a></p>'; return; }
-  document.title = `${p.title} | Bioinf.pt`;
-  artigoEl.innerHTML = `
-    <a class="back-blog" href="blog.html">← Blog</a>
-    <span class="entry-kicker"><span class="cat">${esc((p.tags || []).join(" · ") || "Artigo")}</span></span>
-    <h1>${esc(p.title)}</h1>
-    <p class="artigo-meta">Por <strong>${esc(p.author)}</strong> · ${esc(fmtDate(p.date))}</p>
-    <div class="artigo-body">${mdToHtml(p.body)}</div>
-    <div class="article-actions"><button class="btn-ghost" type="button" id="copyLink">Copiar ligação</button></div>`;
-  document.getElementById("copyLink").addEventListener("click", async (e) => {
-    try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Copiado!"; } catch { e.target.textContent = "Não foi possível copiar"; }
-  });
+  location.replace(`blog/${encodeURIComponent(p.id)}.html`);
 }
 async function loadBlog() {
   if (!blogList && !artigoEl) return;
@@ -554,6 +545,11 @@ async function loadBlog() {
 document.getElementById("blogTags")?.addEventListener("click", (e) => {
   const b = e.target.closest("[data-tag]");
   if (b) { blogTag = b.dataset.tag; renderBlog(); }
+});
+
+/* Páginas estáticas de artigo: botão de copiar a ligação */
+document.getElementById("copyLink")?.addEventListener("click", async (e) => {
+  try { await navigator.clipboard.writeText(location.href); e.target.textContent = "Copiado!"; } catch { e.target.textContent = "Não foi possível copiar"; }
 });
 
 loadItems();

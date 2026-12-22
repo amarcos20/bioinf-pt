@@ -1,0 +1,53 @@
+# Bioinf.pt
+
+> Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal. Projeto comunitário independente, feito em Portugal. Língua: português europeu.
+
+O Bioinf.pt agrega e organiza informação pública. Cada entrada aponta para a fonte oficial, que deve ser consultada para confirmar datas, requisitos e condições.
+
+## Secções
+
+- [Início](https://www.bioinf.pt/): Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal.
+- [Eventos](https://www.bioinf.pt/eventos.html): Conferências, encontros e competições da comunidade em Portugal.
+- [Formações](https://www.bioinf.pt/formacoes.html): Licenciaturas e mestrados em bioinformática em Portugal, e workshops e escolas para aprender na prática.
+- [Notícias](https://www.bioinf.pt/noticias.html): Novidades de ciência e tecnologia relevantes para a área.
+- [Bolsas](https://www.bioinf.pt/bolsas.html): Bolsas de investigação e respetivos prazos de candidatura.
+- [Carreiras em Portugal](https://www.bioinf.pt/carreiras.html): Vagas e oportunidades de investigação em bioinformática e biologia computacional.
+- [Blog](https://www.bioinf.pt/blog.html): Artigos da comunidade sobre temas atuais em bioinformática.
+- [Privacidade](https://www.bioinf.pt/privacidade.html): Que dados o site trata, para quê e como pedir a remoção.
+
+## Artigos
+
+- [Onde estudar bioinformática em Portugal: licenciaturas e mestrados](https://www.bioinf.pt/blog/onde-estudar-bioinformatica-em-portugal.html): Dois cursos de licenciatura e sete de mestrado em bioinformática e biologia computacional, de Braga ao Barreiro, com a instituição, a duração e a ligação oficial de cada um.
+- [Começou a primeira ronda da European Bioinformatics League](https://www.bioinf.pt/blog/european-bioinformatics-league-ronda-1.html): A antiga Liga Portuguesa de Bioinformática passou a europeia. Como funcionam as três rondas, até à final nos Bioinformatics Open Days, em Braga.
+- [Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia](https://www.bioinf.pt/blog/ia-biologia-dezembro-2026.html): AlphaGenome 2, CellGemma, AlphaFold Kinome, EmbeddingGemma e Claude Conjectures: o que se pode usar já, em que condições e com que confiança.
+- [Escrever no Bioinf.pt](https://www.bioinf.pt/blog/escrever-no-bioinf-pt.html): O blog é aberto a quem trabalha ou estuda bioinformática em Portugal. Como propor um artigo.
+
+## Cursos de bioinformática em Portugal
+
+- Licenciatura em Bioinformática · Universidade do Porto, FCUP, ICBAS e FFUP · Porto: https://www.dcc.fc.up.pt/pt/ensino/cursos/licenciatura-em-bioinformatica
+- Licenciatura em Bioinformática · Instituto Politécnico de Setúbal, Escola Superior de Tecnologia do Barreiro · Barreiro: https://unips.pt/course-details/?lang=en&anoletivo=2026&cursoid=375
+- Mestrado em Bioinformática e Biologia Computacional · Universidade do Porto, FCUP · Porto: https://www.dcc.fc.up.pt/pt/ensino/cursos/mestrado-em-bioinformatica-e-biologia-computacional
+- MISI, Mestrado em Imunologia Integrativa e de Sistemas · Universidade do Porto, ICBAS · Porto: https://misi.icbas.up.pt/
+- Mestrado em Bioinformática Clínica · Universidade de Aveiro · Aveiro: https://www.ua.pt/pt/curso/461
+- Mestrado em Bioinformática e Biologia Computacional · Universidade de Lisboa, Faculdade de Ciências · Lisboa: https://fenix.ciencias.ulisboa.pt/degrees/bioinformatica-e-biologia-computacional-564500436615187
+- Mestrado em Bioinformática e Biologia Computacional · Universidade de Coimbra, Faculdade de Ciências e Tecnologia · Coimbra: https://www.uc.pt/fctuc/dcv/mestrados/mestrado-em-bioinformatica-e-biologia-computacional/
+- Mestrado em Biologia Computacional e Bioinformática · Universidade NOVA de Lisboa, FCT NOVA · Caparica: https://www.fct.unl.pt/ensino/curso/mestrado-em-biologia-computacional-e-bioinformatica
+- Mestrado em Bioinformática · Universidade do Minho, Escola de Engenharia · Braga: https://dges.gov.pt/simges/public/www/cursos/446
+
+## Agenda atual
+
+- European Bioinformatics League 2027 (antiga Liga Portuguesa de Bioinformática) (21 dez 2026 – 21 abr 2027, Online + Braga): https://eubl.org/
+- Bioinformatics in Health Sciences (18.ª edição) (8–26 fev 2027, Braga · Presencial): https://www.med.uminho.pt/en/Post-Graduation/courses/bioinf
+- BIOSTEC 2027 (inclui BIOINFORMATICS 2027) (19–21 fev 2027, Valletta, Malta · Presencial): https://biostec.scitevents.org/
+- Introduction to RNA-seq and functional interpretation (EMBL-EBI) (22–26 fev 2027, Online): https://www.ebi.ac.uk/training/events/introduction-rna-seq-and-functional-interpretation-2027/
+- Bioinformatics Open Days 2027 (XVI edição) (21–23 abr 2027, Braga · Presencial): https://bioinformaticsopendays.com/
+- EMBO | EMBL Symposium: AI and biology (11–14 mai 2027, Heidelberg, Alemanha · Híbrido): https://www.embl.org/about/info/course-and-conference-office/events/EES27-12/
+- Data science for life scientists (EMBL-EBI) (14–18 jun 2027, Hinxton, Reino Unido · Presencial): https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027
+- ISMB/ECCB 2027 (18–22 jul 2027, Copenhaga, Dinamarca · Híbrido): https://www.iscb.org/ismbeccb2027
+- BioHackathon Europe 2027 (8–12 nov 2027, Chantilly, França · Presencial e online): https://biohackathon-europe.org/attend/
+
+## Contacto e dados
+
+- Email: ola@bioinf.pt
+- Código aberto: https://github.com/amarcos20/bioinf-pt
+- Feed RSS do blog: https://www.bioinf.pt/feed.xml

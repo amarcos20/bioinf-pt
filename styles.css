@@ -239,6 +239,12 @@ main{overflow:clip;animation:page-in .35s var(--ease-out) both}
 .back-blog:hover{color:var(--ink);transform:translateX(-3px)}
 .artigo h1,.artigo-body>h2:first-child{font-weight:500}
 .artigo h1{font-size:clamp(40px,6vw,84px);line-height:.98;letter-spacing:-.05em;margin:12px 0 20px;overflow-wrap:anywhere}
+.artigo-resumo{font-size:clamp(19px,1.6vw,23px);line-height:1.4;color:var(--ink);margin:0 0 28px;padding-left:18px;border-left:3px solid var(--green)}
+.artigo-mais{margin-top:clamp(36px,4vw,60px);padding-top:24px;border-top:1px solid var(--line)}
+.artigo-mais h2{font-weight:500;font-size:clamp(24px,2.4vw,34px);letter-spacing:-.04em;margin:0 0 12px}
+.artigo-mais ul{list-style:none;margin:0;padding:0}
+.artigo-mais li{border-top:1px solid var(--line);padding:12px 0}
+.artigo-mais a{font-weight:500;font-size:19px}
 .artigo-meta{color:var(--soft);margin:0 0 32px;padding-bottom:20px;border-bottom:1px solid var(--line)}
 .artigo-body{font-family:var(--serif);font-size:clamp(19px,1.5vw,22px);line-height:1.65;overflow-wrap:anywhere}
 .artigo-body h2{font-family:var(--sans);font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.04em;line-height:1.05;margin:2em 0 .5em}

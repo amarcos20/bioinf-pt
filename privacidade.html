@@ -4,22 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacidade | Bioinf.pt</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://bioinf-pt-submissoes.afonso-marcos20.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://bioinf-pt-submissoes.afonso-marcos20.workers.dev https://challenges.cloudflare.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de Bioinformática e Biologia Computacional em Portugal." />
-  <meta property="og:title" content="Bioinf.pt | Conectar a bioinformática em Portugal" />
-  <meta property="og:description" content="Eventos, formações e ciência computacional num só lugar." />
+  <meta name="description" content="Que dados o site trata, para quê e como pedir a remoção. Bioinf.pt: bioinformática e biologia computacional em Portugal." />
+  <meta property="og:title" content="Privacidade | Bioinf.pt" />
+  <meta property="og:description" content="Que dados o site trata, para quê e como pedir a remoção. Bioinf.pt: bioinformática e biologia computacional em Portugal." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Bioinf.pt" />
   <meta property="og:locale" content="pt_PT" />
-  <meta property="og:image" content="https://www.bioinf.pt/assets/logo-wordmark.png" />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://www.bioinf.pt/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="canonical" href="https://www.bioinf.pt/privacidade.html" />
   <meta property="og:url" content="https://www.bioinf.pt/privacidade.html" />
+  <link rel="alternate" type="application/rss+xml" title="Bioinf.pt · Blog" href="https://www.bioinf.pt/feed.xml" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.bioinf.pt/#org","name":"Bioinf.pt","url":"https://www.bioinf.pt/","logo":{"@type":"ImageObject","url":"https://www.bioinf.pt/assets/logo-wordmark.png"},"description":"Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal.","email":"ola@bioinf.pt","sameAs":["https://github.com/amarcos20/bioinf-pt"],"areaServed":{"@type":"Country","name":"Portugal"}},{"@type":"WebSite","@id":"https://www.bioinf.pt/#site","url":"https://www.bioinf.pt/","name":"Bioinf.pt","description":"Eventos, formações, bolsas, vagas e artigos de bioinformática e biologia computacional em Portugal.","inLanguage":"pt-PT","publisher":{"@id":"https://www.bioinf.pt/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://www.bioinf.pt/"},{"@type":"ListItem","position":2,"name":"Privacidade","item":"https://www.bioinf.pt/privacidade.html"}]}]}</script>
   <link rel="icon" href="assets/favicon.png" />
   <link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261229" />
-  <link rel="stylesheet" href="styles.css?v=20261229" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261230" />
+  <link rel="stylesheet" href="styles.css?v=20261230" />
   <script>document.documentElement.classList.add("js")</script>
 </head>
 <body data-view="privacidade">
@@ -50,16 +54,19 @@
         <p>O Bioinf.pt é um projeto comunitário independente. Para qualquer questão sobre dados pessoais, escreve para <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>.</p>
         <h2>O que o site trata</h2>
         <ul>
-          <li><strong>Navegação.</strong> O site não usa cookies, não tem contas nem ferramentas de análise ou publicidade. O alojamento é feito pela Cloudflare, que trata dados técnicos de ligação (como o endereço IP) para entregar as páginas e proteger o serviço. As fontes e as imagens são servidas pelo próprio site.</li>
+          <li><strong>Navegação.</strong> O site não usa cookies, não tem contas de utilizador nem publicidade. O alojamento é feito pela Cloudflare, que trata dados técnicos de ligação (como o endereço IP) para entregar as páginas e proteger o serviço. As fontes e as imagens são servidas pelo próprio site.</li>
+          <li><strong>Estatísticas de visitas.</strong> Usamos o Cloudflare Web Analytics para saber que páginas são lidas, de que países e por que ligações chegam as pessoas. Não usa cookies nem guarda nada no teu aparelho, não cria perfis nem segue pessoas entre sites, e só vemos números agregados. Por isso não pedimos consentimento de cookies.</li>
           <li><strong>Adicionar momento.</strong> Se usares o formulário, tratamos os campos que preencheres (título, organização, datas, local, link, resumo e detalhes) para os rever e, se forem aprovados, publicá-los na agenda, que é pública. O email e a mensagem para a equipa são opcionais, só servem para te responder e <em>nunca</em> são publicados nem gravados no repositório. Um rascunho ainda por aprovar fica guardado, sem email nem mensagem, no repositório público do projeto no GitHub; é apagado se for rejeitado.</li>
           <li><strong>Proteção contra spam.</strong> O formulário pode usar o Cloudflare Turnstile para distinguir pessoas de robôs; nesse caso a Cloudflare recebe os dados técnicos necessários a essa verificação.</li>
+          <li><strong>Revisão dos pedidos.</strong> Os pedidos são revistos num painel privado, a que só as duas pessoas da equipa acedem, com início de sessão Google protegido pela Cloudflare Access. Tratamos aí o email Google dessas pessoas, apenas para autenticação.</li>
+          <li><strong>Vagas e oportunidades recolhidas.</strong> Algumas vagas, bolsas e eventos são encontrados automaticamente em páginas públicas de instituições e portais, com uma verificação semanal. Guardamos apenas dados públicos sobre a oportunidade (título, entidade, local, datas e ligação para o original), nunca dados pessoais de candidatos, e cada entrada é revista antes de ser publicada. Se quiseres que uma entrada seja removida ou corrigida, escreve-nos.</li>
           <li><strong>Email.</strong> Os pedidos do formulário chegam-nos por um serviço de envio de email (Resend). Se escreveres diretamente para ola@bioinf.pt, o teu email e o conteúdo da mensagem ficam na nossa caixa de correio.</li>
         </ul>
         <h2>Por quanto tempo</h2>
         <p>O email e a mensagem do formulário, ou de um email que nos envies, ficam na nossa caixa de correio o tempo necessário para te responder e tratar a proposta, e apagamo-los quando pedires. O que for publicado na agenda mantém-se até expirar ou até pedires a remoção.</p>
         <h2>Os teus direitos</h2>
         <p>Podes pedir acesso, retificação ou apagamento dos teus dados, e a remoção de uma entrada que tenhas submetido, escrevendo para <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>. Também podes apresentar reclamação à Comissão Nacional de Proteção de Dados (<a href="https://www.cnpd.pt" target="_blank" rel="noopener">cnpd.pt</a>).</p>
-        <p class="entry-meta">Última atualização: 21 de dezembro de 2026.</p>
+        <p class="entry-meta">Última atualização: 22 de dezembro de 2026.</p>
       </div>
     </article>
 
@@ -127,9 +134,9 @@
     </div>
   </dialog>
 
-  <script src="config.js?v=20261229"></script>
-  <script src="app.js?v=20261229"></script>
-  <script src="nav.js?v=20261229"></script>
-  <script src="helix.js?v=20261229"></script>
+  <script src="config.js?v=20261230"></script>
+  <script src="app.js?v=20261230"></script>
+  <script src="nav.js?v=20261230"></script>
+  <script src="helix.js?v=20261230"></script>
 </body>
 </html>

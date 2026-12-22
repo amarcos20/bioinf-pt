@@ -1,4 +1,27 @@
+# Bioinf.pt: conteúdo público, aberto a motores de busca e a assistentes de IA.
 User-agent: *
+Allow: /
+
+# Assistentes e motores de IA (citam a fonte e ajudam a ser encontrado)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://www.bioinf.pt/sitemap.xml
