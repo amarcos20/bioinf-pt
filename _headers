@@ -25,6 +25,12 @@
 /helix.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
+/home.js
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
+/home.css
+  Cache-Control: public, max-age=604800, stale-while-revalidate=86400
+
 /config.js
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
