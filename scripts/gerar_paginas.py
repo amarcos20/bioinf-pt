@@ -7,6 +7,7 @@ o título da lista e a vista (data-view) que o app.js usa para filtrar.
 """
 import json
 import re
+from datetime import date
 import sys
 from pathlib import Path
 
@@ -97,8 +98,19 @@ def strip_section(html, start_marker, end_marker):
 CATEGORIAS = {"eventos": ["eventos"], "formacoes": ["formacoes"], "novidades": ["novidades"], "bolsas": ["bolsas"], "carreiras": ["carreiras"]}
 EVENTOS_LD = {"eventos", "formacoes"}
 hoje = seo.today()
-itens = [x for x in json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8"))
-         if x.get("published") is not False and (x.get("endDate") or x["date"]) >= hoje]
+def vigente(x):
+    """Mesma regra de validade do app.js e de limpar_expirados.py."""
+    if x.get("published") is False:
+        return False
+    if x.get("evergreen"):
+        return True
+    fim = x.get("endDate")
+    if not fim and x["category"] == "novidades":
+        return (date.fromisoformat(hoje) - date.fromisoformat(x["date"][:10])).days <= 60
+    return (fim or x["date"])[:10] >= hoje
+
+
+itens = [x for x in json.loads((ROOT / "data" / "items.json").read_text(encoding="utf-8")) if vigente(x)]
 itens.sort(key=lambda x: x["date"])
 cursos = json.loads((ROOT / "data" / "cursos.json").read_text(encoding="utf-8"))["cursos"]
 posts = seo.load_posts(ROOT)
