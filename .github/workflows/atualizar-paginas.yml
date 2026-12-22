@@ -22,7 +22,7 @@ jobs:
   gerar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 scripts/gerar_paginas.py
       - run: python3 scripts/verificar.py
       - name: Commit se houve alterações

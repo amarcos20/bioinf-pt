@@ -12,7 +12,7 @@ jobs:
   verificar:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Testes do Worker
         run: cd worker && node --test test/*.test.js
       - name: O gerador corre sem erros

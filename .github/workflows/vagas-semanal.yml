@@ -18,7 +18,7 @@ jobs:
   recolher:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: python3 scripts/vagas.py
       - name: Commit se há rascunhos novos
         run: |
