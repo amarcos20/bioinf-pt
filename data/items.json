@@ -302,22 +302,5 @@
     "summary": "O concurso geral de bolsas de doutoramento da FCT abre todos os anos, em 2026 entre 2 e 31 de março, e há ainda concursos próprios de universidades e institutos. Este guia aponta para as fontes oficiais.",
     "title": "Bolsas de doutoramento em Portugal: o concurso da FCT e os das instituições",
     "url": "https://www.fct.pt/"
-  },
-  {
-    "id": "teste-apagar-0xbc",
-    "category": "eventos",
-    "kind": "Conferência",
-    "title": "TESTE apagar",
-    "date": "2027-01-10",
-    "dateLabel": "10 jan 2027",
-    "location": "Online",
-    "summary": "Entrada de teste do ciclo formulário-painel-publicação. Apagar depois do teste.",
-    "details": "Entrada de teste do ciclo formulário-painel-publicação. Apagar depois do teste.\n\nTipo: Conferência. Modalidade: Online.",
-    "source": "Bioinf.pt (teste)",
-    "url": "https://www.bioinf.pt",
-    "published": true,
-    "submitted": true,
-    "addedAt": "2026-12-22T20:23:12",
-    "badge": "Novo"
   }
 ]
