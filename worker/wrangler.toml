@@ -15,5 +15,5 @@ EMAIL_FROM = "Bioinf.pt <onboarding@resend.dev>"
 
 # Painel /admin: domínio da equipa Zero Trust (ex.: equipa.cloudflareaccess.com) e AUD da aplicação Access.
 # Sem estes dois valores o painel responde sempre 403.
-# CF_ACCESS_TEAM_DOMAIN = "..."   (ou define-o no painel do Worker)
-# CF_ACCESS_AUD = "..."
+CF_ACCESS_TEAM_DOMAIN = "bioinf.cloudflareaccess.com"
+CF_ACCESS_AUD = "ef76418eabd9fd81473f680079b54c24fa41f09c9baa4b2ad2ba7ca54e9ad6e7"
