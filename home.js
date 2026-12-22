@@ -51,10 +51,8 @@ const b=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bioinf.pt//PT","BE
 const h=e.target.closest(".ev>button");if(h)toggle(h.parentNode)};
 const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;f(b);draw()},press=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
 seg("type",b=>{ft=b.dataset.v;press("type",ft)});seg("where",b=>{fw=fw==b.dataset.v?"":b.dataset.v;press("where",fw||"-")});$("q").oninput=()=>draw();
-const go=e=>{const b=e.target.closest("[data-go]");if(!b)return;ft=fw="";$("q").value="";press("type","");press("where","-");draw(b.dataset.go);$("e-"+b.dataset.go).scrollIntoView({block:"center"})};$("closing").onclick=$("strip").onclick=go;
+const go=e=>{const b=e.target.closest("[data-go]");if(!b)return;ft=fw="";$("q").value="";press("type","");press("where","-");draw(b.dataset.go);$("e-"+b.dataset.go).scrollIntoView({block:"center"})};$("closing").onclick=go;
 draw();
-const TS=[[900, 900], [900, 1320], [900, 803], [800, 1060]],IM=["assets/home/tile-1.jpg","assets/home/tile-2.jpg","assets/home/tile-3.jpg","assets/home/tile-4.jpg"];
-$("strip").innerHTML=ev.filter(e=>e.date>today).slice(0,4).map((e,i)=>`<button class="tile" data-go="${e.id}"><span class="im"><img src="${IM[i]}" width="${TS[i][0]}" height="${TS[i][1]}" loading="lazy" decoding="async" alt=""></span><strong>${esc(e.title)}</strong><span class="m">${range(e)} de ${M[+e.date.slice(5,7)-1].toLowerCase()}, ${esc(e.location.split(" · ")[0])}</span></button>`).join("");
 /* cursos, ler */
 $("cities").innerHTML=D.cities.map(([c,v])=>`<li><h3>${c}</h3><div class="cs">${v.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}<span>${esc(x.instituicao)}</span></a>`).join("")}</div></li>`).join("");
 const P=D.posts[0],art=p=>"blog/"+p.id+".html";
@@ -66,7 +64,7 @@ function swap(){if(document.hidden||hh)return;const el=$("sw");pi=(pi+1)%places.
 if(!still)setInterval(swap,2600);
 /* frase letra a letra com o scroll */
 const sp=$("sayp");sp.setAttribute("aria-label",sp.textContent);sp.setAttribute("role","text");sp.innerHTML=sp.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i class="off">${c}</i>`).join("")}</span>`).join(" ");const ls=[...sp.querySelectorAll("i")];
-const tiles=[...document.querySelectorAll(".tile")],lis=[...document.querySelectorAll("#cities li")],secs=["agenda","oportunidades","cursos","ler"];
+const lis=[...document.querySelectorAll("#cities li")],secs=["agenda","oportunidades","cursos","ler"];
 /* liquid glass: o destaque desliza entre secções com as duas pontas a velocidades diferentes */
 const nav=$("nav"),blob=$("blob"),links=[...nav.querySelectorAll("a:not(.add)")];let act=null,hov=null,B={l:0,r:0,vl:0,vr:0,init:0},ba=0;
 function aim(){const x=hov||act;links.forEach(a=>a.classList.toggle("lit",a==x));blob.style.opacity=x&&x.offsetWidth?1:0;if(!ba)ba=requestAnimationFrame(slide)}
@@ -78,18 +76,16 @@ nav.addEventListener("pointermove",e=>{const b=nav.getBoundingClientRect();nav.s
 /* refração nas margens do vidro (Chrome e Edge); os outros ficam com vidro fosco */
 const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)))||(/Chrome\//.test(navigator.userAgent)&&!/Mobile.*Safari.*iPhone/.test(navigator.userAgent));let lw0=0;
 function lens(){if(!chromium||!matchMedia("(hover:hover) and (min-width:1101px)").matches)return;const w=nav.offsetWidth,h=nav.offsetHeight;if(Math.abs(w-lw0)<1)return;lw0=w;const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),d=x.createImageData(w,h),R=h/2,band=R*.86;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const cx=Math.max(R,Math.min(w-R,i+.5)),dx=i+.5-cx,dy=j+.5-R,q=Math.hypot(dx,dy)||1,e=R-q,m=e<0?0:Math.pow(Math.max(0,1-e/band),2.2),o=(j*w+i)*4;d.data[o]=128-dx/q*m*127;d.data[o+1]=128-dy/q*m*127;d.data[o+2]=128;d.data[o+3]=255}x.putImageData(d,0,0);const f=$("lgm");f.setAttribute("href",c.toDataURL());f.setAttribute("width",w);f.setAttribute("height",h);nav.style.backdropFilter="url(#lg) blur("+(innerWidth<1101?9:4)+"px) saturate(1.5)"}
-const foot=document.querySelector("footer"),topEl=$("top");let lc=0,hh=false,tq=-1,sf=0;
+const foot=document.querySelector("footer"),topEl=$("top");let lc=0,hh=false,sf=0;
 function readNav(R,y){const hit=k=>R[k].top<=y&&R[k].bottom>y;topEl.classList.toggle("light",!(hit("say")||hit("oportunidades")||hit("cursos")||hit("foot")));topEl.classList.toggle("tint",hit("say")||hit("oportunidades"));let k=null;for(const s of secs)if(R[s].top<innerHeight*.42)k=s;const n=links.find(a=>a.hash=="#"+(k||"topo"));if(n!=act){act=n;links.forEach(a=>a==n?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));aim()}}
 function onscroll(){sf=0;const vh=innerHeight,R={};
 /* leituras todas juntas (sem misturar com escritas, para não forçar layout) */
-for(const k of["say","strip","agenda","oportunidades","cursos","ler"])R[k]=$(k).getBoundingClientRect();R.foot=foot.getBoundingClientRect();
+for(const k of["say","agenda","oportunidades","cursos","ler"])R[k]=$(k).getBoundingClientRect();R.foot=foot.getBoundingClientRect();
 const r=R.say,cd=lis.map(l=>{const b=l.getBoundingClientRect();return Math.abs(b.top+b.height/2-vh*.5)});
 /* escritas */
 const p=still?1:Math.min(1,Math.max(0,(vh*.45-r.top)/(r.height-vh*.8))),c=Math.ceil(p*ls.length);
 if(c>lc)for(let i=lc;i<c;i++)ls[i].classList.remove("off");else for(let i=c;i<lc;i++)ls[i].classList.add("off");lc=c;
 const hid=r.top<-vh;if(hid!==hh){hh=hid;$("hero").style.visibility=hid?"hidden":"";if(window.hx)hid?hx.pause():hx.play()}
-const q=!still&&innerWidth>860?Math.round(Math.max(0,Math.min(1,R.strip.top/vh))*500)/500:-1;
-if(q!==tq){tq=q;tiles.forEach((e,i)=>e.style.transform=q<0?"":`translateY(${q*[0,150,60,240][i]}px)`)}
 let best=0,bd=1e9;cd.forEach((d,i)=>{if(d<bd){bd=d;best=i}});lis.forEach((l,i)=>l.classList.toggle("on",i==best));
 readNav(R,innerWidth<1101?vh-43:50)}
 const sched=()=>{if(!sf)sf=requestAnimationFrame(onscroll)};
