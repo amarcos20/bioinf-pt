@@ -1,210 +1,174 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bioinf.pt | Conectar a bioinformática em Portugal</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-qOhFsq0QMV2REqNwk5hGH5bZE9SkX6gt6yeyKdYPv+U=' https://challenges.cloudflare.com; style-src 'self'; style-src-attr 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://bioinf-pt-submissoes.afonso-marcos20.workers.dev https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
-  <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de Bioinformática e Biologia Computacional em Portugal." />
-  <meta property="og:title" content="Bioinf.pt | Conectar a bioinformática em Portugal" />
-  <meta property="og:description" content="Eventos, formações e ciência computacional num só lugar." />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Bioinf.pt" />
-  <meta property="og:locale" content="pt_PT" />
-  <meta property="og:image" content="https://www.bioinf.pt/assets/logo-wordmark.png" />
-  <meta name="twitter:card" content="summary" />
-  <link rel="canonical" href="https://www.bioinf.pt/" />
-  <meta property="og:url" content="https://www.bioinf.pt/" />
-  <link rel="icon" href="assets/favicon.png" />
-  <link rel="preload" href="assets/fonts/inter-latin-6327a8.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="assets/fonts/fonts.css?v=20261222" />
-  <link rel="stylesheet" href="styles.css?v=20261222" />
-  <script>document.documentElement.classList.add("js")</script>
-</head>
-<body data-view="inicio">
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="index.html" aria-label="Bioinf.pt, início">
-        <img class="brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
-      </a>
-      <nav class="topnav" aria-label="Secções">
-        <a class="nav-link is-active" href="index.html" data-view="inicio">Início</a>
-        <a class="nav-link" href="eventos.html" data-view="eventos">Eventos</a>
-        <a class="nav-link" href="formacoes.html" data-view="formacoes">Formações</a>
-        <a class="nav-link" href="noticias.html" data-view="novidades">Notícias</a>
-        <a class="nav-link" href="bolsas.html" data-view="bolsas">Bolsas</a>
-        <a class="nav-link" href="carreiras.html" data-view="carreiras">Carreiras</a>
-        <a class="nav-link" href="blog.html" data-view="blog">Blog</a>
-      </nav>
-      <div class="top-actions">
-        <button class="btn-dark" id="openSubmit" type="button">Adicionar<span class="lbl-long"> momento</span></button>
-        <button class="burger" id="menuOpen" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuPanel">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <aside class="menu-panel" id="menuPanel" aria-label="Menu de secções" aria-hidden="true">
-    <div class="menu-head">
-      <img class="menu-brand-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
-      <button class="menu-close" id="menuClose" type="button" aria-label="Fechar menu">×</button>
-    </div>
-    <nav class="menu-nav">
-      <a class="menu-item is-active" href="index.html" data-view="inicio" style="--i:0"><span class="menu-item-title">Início</span><span class="menu-item-desc">O que está a acabar ou a começar primeiro</span></a>
-      <a class="menu-item" href="eventos.html" data-view="eventos" style="--i:1"><span class="menu-item-title">Eventos</span><span class="menu-item-desc">Conferências, encontros e competições</span></a>
-      <a class="menu-item" href="formacoes.html" data-view="formacoes" style="--i:2"><span class="menu-item-title">Formações</span><span class="menu-item-desc">Cursos, mestrados e workshops</span></a>
-      <a class="menu-item" href="noticias.html" data-view="novidades" style="--i:3"><span class="menu-item-title">Notícias</span><span class="menu-item-desc">Novidades de ciência e tecnologia</span></a>
-      <a class="menu-item" href="bolsas.html" data-view="bolsas" style="--i:4"><span class="menu-item-title">Bolsas</span><span class="menu-item-desc">Bolsas de investigação e prazos</span></a>
-      <a class="menu-item" href="carreiras.html" data-view="carreiras" style="--i:5"><span class="menu-item-title">Carreiras</span><span class="menu-item-desc">Vagas e oportunidades em Portugal</span></a>
-      <a class="menu-item" href="blog.html" data-view="blog" style="--i:6"><span class="menu-item-title">Blog</span><span class="menu-item-desc">Artigos da comunidade sobre temas atuais</span></a>
-    </nav>
-    <p class="menu-foot">Projeto comunitário independente · Portugal</p>
-  </aside>
-
-  <main>
-    <section class="masthead wrap">
-      <h1>Conectar a bioinformática em Portugal</h1>
-      <p class="standfirst">Eventos, formações, bolsas e vagas num só lugar.</p>
-      <div class="masthead-meta">
-        <span>Curadoria independente</span><span class="sep">·</span>
-        <span id="resultCount"></span>
-      </div>
-    </section>
-
-    <section class="wrap" id="featuredSection" aria-label="Em destaque">
-      <div id="featured"></div>
-    </section>
-
-    <section class="wrap soon" id="soonSection" aria-labelledby="soonTitle" hidden>
-      <h2 id="soonTitle">A terminar em breve</h2>
-      <ul class="soon-list" id="soonList"></ul>
-    </section>
-
-    <section class="wrap agenda" id="agenda">
-      <div class="agenda-head">
-        <div>
-          <h2 id="sectionTitle">Agenda</h2>
-          <p class="section-intro" id="sectionIntro">O que está a acabar ou a começar primeiro, de eventos, formações, notícias, bolsas e carreiras.</p>
-        </div>
-        <div class="agenda-tools">
-          <label class="search">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
-            <input id="searchInput" type="search" placeholder="Pesquisar por cidade, tema ou instituição" aria-label="Pesquisar na agenda" />
-          </label>
-          <label class="sort">Ordenar
-            <select id="sortSelect" aria-label="Ordenar resultados">
-              <option value="date">Datas mais próximas</option>
-              <option value="recentes">Adicionados há pouco</option>
-              <option value="title">Título (A–Z)</option>
-            </select>
-          </label>
-        </div>
-      </div>
-      <div id="cardsGrid"><p class="empty">A carregar a agenda…</p></div>
-      <p class="empty" id="emptyState" hidden>Sem resultados para essa pesquisa. Experimenta outra cidade ou tema, ou <button class="linklike" id="emptySubmit" type="button">adiciona um momento</button>.</p>
-    </section>
-
-    <section class="reveal wrap about">
-      <div class="about-grid">
-        <div>
-          <h2>O que partilhamos</h2>
-          <p>Três frentes para quem faz bioinformática em Portugal.</p>
-        </div>
-        <div class="about-cols">
-          <div>
-            <h3>Eventos e comunidade</h3>
-            <p>Conferências, escolas, hackathons e competições onde a comunidade se encontra.</p>
-          </div>
-          <div>
-            <h3>Formação prática</h3>
-            <p>Cursos, mestrados e workshops, de pipelines genómicos a dados FAIR e IA aplicada à saúde.</p>
-          </div>
-          <div>
-            <h3>Oportunidades e carreiras</h3>
-            <p>Bolsas, vagas e prazos, sempre com a fonte oficial para confirmar detalhes.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="reveal wrap contact" id="contacto" aria-labelledby="contactTitle">
-      <div class="contact-inner">
-        <div>
-          <h2 id="contactTitle">Falta alguma coisa? Fala connosco.</h2>
-          <p>Um evento que não está na agenda, uma entrada com a data errada, uma ideia para o blog ou uma parceria. Respondemos por email.</p>
-        </div>
-        <div class="contact-actions">
-          <a class="btn-dark" id="contactMail" href="mailto:ola@bioinf.pt?subject=Bioinf.pt">Enviar email</a>
-          <a class="entry-meta" href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer-grid">
-      <div class="footer-brand">
-        <img class="footer-logo" src="assets/logo-wordmark.png" alt="Bioinf.pt" />
-        <p>Projeto comunitário independente, feito em Portugal.</p>
-      </div>
-      <div>
-        <h3>Portal</h3>
-        <a href="index.html">Início</a>
-        <a href="eventos.html">Eventos</a>
-        <a href="formacoes.html">Formações</a>
-        <a href="noticias.html">Notícias</a>
-        <a href="bolsas.html">Bolsas</a>
-        <a href="carreiras.html">Carreiras em Portugal</a>
-        <a href="blog.html">Blog</a>
-        <button class="linklike footer-link" id="footerSubmit" type="button">Adicionar momento</button>
-      </div>
-      <div>
-        <h3>Contacto</h3>
-        <a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a>
-        <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">GitHub</a>
-        <a href="privacidade.html">Privacidade</a>
-        <p class="footer-note">Sem afiliação oficial às instituições referenciadas.</p>
-      </div>
-    </div>
-    <div class="wrap footer-bottom">© 2026 Bioinf.pt · Feito em Portugal · <a href="https://github.com/amarcos20/bioinf-pt" target="_blank" rel="noopener">Código aberto</a></div>
-  </footer>
-
-  <dialog class="modal article-modal" id="detailModal" aria-labelledby="detailTitle">
-    <button class="modal-close" id="detailClose" type="button" aria-label="Fechar">×</button>
-    <div id="detailBody"></div>
-  </dialog>
-
-  <dialog class="modal" id="submitModal" aria-labelledby="submitTitle">
-    <button class="modal-close" id="submitClose" type="button" aria-label="Fechar">×</button>
-    <h2 id="submitTitle">Adicionar momento</h2>
-    <div id="stepType">
-      <p class="modal-sub">O que queres partilhar com a comunidade? Cada proposta é revista antes de aparecer no site.</p>
-      <div class="type-grid" id="typeGrid"></div>
-    </div>
-    <form id="submitForm" class="submit-form" hidden novalidate>
-      <button class="linklike back-link" type="button" id="backToType">← Mudar tipo</button>
-      <p class="type-chip" id="typeChip"></p>
-      <div id="dynFields"></div>
-      <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
-      <label class="check"><input type="checkbox" name="consent" /> <span>Confirmo que a informação é verdadeira e que posso partilhá-la. Percebo que será revista antes de ser publicada.</span></label>
-      <div id="turnstileBox"></div>
-      <p class="form-error" id="formError" role="alert" hidden></p>
-      <div class="form-actions">
-        <button class="btn-ghost" type="button" id="submitCancel">Cancelar</button>
-        <button class="btn-dark" type="submit" id="submitBtn">Enviar para revisão</button>
-      </div>
-    </form>
-    <div id="stepDone" hidden>
-      <p class="done-title">Recebido. Obrigado!</p>
-      <p class="modal-sub" id="doneMsg">A tua proposta vai ser revista e, se estiver tudo certo, aparece na agenda nos próximos dias.</p>
-      <p class="modal-sub">Falta explicar alguma coisa? <a id="doneMail" href="mailto:ola@bioinf.pt">Escreve-nos por email</a> e juntamos à tua proposta.</p>
-      <div class="form-actions"><button class="btn-dark" type="button" id="doneClose">Fechar</button></div>
-    </div>
-  </dialog>
-
-  <script src="config.js?v=20261222"></script>
-  <script src="app.js?v=20261222"></script>
-</body>
-</html>
+<html lang="pt-PT"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bioinf.pt | Conectar a bioinformática em Portugal</title>
+<meta name="description" content="Bioinf.pt: eventos, formações, bolsas e novidades de bioinformática e biologia computacional em Portugal.">
+<link rel="preload" href="assets/fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="assets/favicon.png">
+<style>
+@font-face{font-family:"Inter Tight";src:url(assets/fonts/inter-tight-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(assets/fonts/newsreader-var.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--ink:#18233A;--soft:#56607A;--line:#D5DAE3;--green:#0B6B4F;--leaf:#DDEEE6;--red:#D32424;--pad:clamp(20px,2.4vw,40px);--sans:"Inter Tight",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{font:400 17px/1.45 var(--sans);color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
+main{overflow:clip}a{color:inherit;text-underline-offset:.2em}button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.top{position:fixed;inset:0 0 auto;z-index:20;height:0;color:#fff;transition:color .3s}
+.logo{position:absolute;left:var(--pad);top:22px;height:56px;display:flex;align-items:center;padding:0 24px;border-radius:99px;background:#fff;line-height:0;overflow:hidden;box-shadow:0 8px 28px #00000c24}.logo img{width:126px;display:block}.logo canvas{position:absolute;inset:0;width:100%;height:100%}
+.nav{position:absolute;left:50%;top:22px;transform:translateX(-50%);height:56px;padding:5px;display:flex;border-radius:99px;isolation:isolate;
+background:linear-gradient(180deg,#ffffff66,#ffffff4a 45%,#ffffff57);-webkit-backdrop-filter:blur(9px) saturate(1.6);backdrop-filter:blur(9px) saturate(1.6);
+box-shadow:inset 0 1px 1px #ffffff99,inset 0 -1px 1px #ffffff40,inset 1px 0 1px #ffffff33,inset -1px 0 1px #ffffff33,0 10px 34px #00000c40;transition:background .3s,box-shadow .3s}
+.nav:before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(110px 70px at var(--mx,50%) var(--my,50%),#ffffff59,#fff0)}.nav:hover:before{opacity:1}
+.nav a{position:relative;display:flex;align-items:center;gap:8px;padding:0 17px;border-radius:99px;text-decoration:none;font-weight:500;font-size:18px;letter-spacing:-.01em;white-space:nowrap;transition:color .22s}.nav svg{display:none;width:23px;height:23px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.nav a.lit{color:var(--ink)}#blob{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:99px;z-index:-1;background:#fffffff0;box-shadow:inset 0 -2px 5px #18233a1f,0 3px 12px #00000c33;opacity:0;transition:opacity .25s}
+.nav a.home{display:none}.nav .add{background:var(--ink);color:#fff;margin-left:6px;padding:0 22px;transition:background .2s}.nav .add:hover{background:var(--green)}
+.tint .nav{background:linear-gradient(180deg,#00000c2e,#00000c47)}
+.light{color:var(--ink)}.light .nav{background:linear-gradient(180deg,#ffffffd1,#eef1f6b8);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px #18233a14,0 10px 34px #18233a26}.light #blob{background:#fff;box-shadow:inset 0 0 0 1px #18233a12,0 3px 12px #18233a30}.light .logo{box-shadow:inset 0 0 0 1px #18233a14,0 8px 28px #18233a1c}
+.hero{position:sticky;top:0;height:100svh;min-height:560px;background:#F6F8F7;color:var(--ink);overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.hero canvas.ok{opacity:1}
+.hero h1{position:absolute;left:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;padding:0 clamp(24px,7.5vw,120px);font-weight:500;font-size:clamp(40px,5.6vw,104px);letter-spacing:-.045em;line-height:1}
+.hero h1 .sub{display:block;margin-top:clamp(18px,2vw,30px);font-size:clamp(17px,1.35vw,22px);font-weight:400;letter-spacing:-.01em;line-height:1.4;color:var(--soft);max-width:26em}
+.hero h1,.pills{z-index:1}
+.swap{display:grid;justify-items:start}.swap>span{grid-area:1/1;white-space:nowrap}.swap .gh{visibility:hidden}.swap .s{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
+.pills{position:absolute;left:0;bottom:clamp(24px,4.5vh,44px);display:flex;justify-content:flex-start;gap:12px;flex-wrap:wrap;padding:0 clamp(24px,7.5vw,120px);max-width:min(46vw,640px)}
+.pill{border:1.5px solid #18233a40;padding:9px 16px;font-weight:500;background:#ffffffe6;transition:background .2s,color .2s,border-color .2s}.pill:hover{background:var(--ink);color:#fff;border-color:var(--ink)}.pill.now{background:var(--red);border-color:var(--red);color:#fff}.pill.now:hover{background:var(--ink);border-color:var(--ink)}
+.rest{position:relative;z-index:2;background:#fff}
+.all{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(28px,3vw,48px) var(--pad) 0}.read .all{grid-column:1/-1;margin:0}#agenda .all{margin-top:clamp(36px,4vw,60px)}.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--green)}.opp>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.opp>div p{flex-basis:100%;margin-bottom:12px}.cur .all .btn:hover{background:var(--green);color:#fff}
+.say{background:var(--green);color:#fff;min-height:175svh}.say .st{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4vw,56px);padding:0 var(--pad);text-align:center}
+.say p{font-weight:500;font-size:clamp(38px,6.3vw,112px);line-height:1.02;letter-spacing:-.045em;max-width:12.5em}.say .w{display:inline-block;white-space:nowrap}.say i{font-style:normal;display:inline-block;transition:opacity .25s,transform .45s cubic-bezier(.2,1.3,.4,1)}.say i.off{opacity:0;transform:translateY(.45em) rotate(9deg)}
+.dots{display:flex;gap:14px}.dots b{width:16px;height:16px;background:#fff}.dots b:nth-child(2){background:#F25C5C}
+.strip{padding:clamp(20px,2vw,32px) var(--pad) clamp(90px,11vw,170px);display:grid;grid-template-columns:5fr 2.5fr 3fr 2.2fr;gap:clamp(12px,1.3vw,20px);align-items:start}
+.tile{text-align:left;display:block;will-change:transform}.tile .im{overflow:hidden;display:block;background:#00000C}.tile img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.tile:hover img{transform:scale(1.06)}
+.tile:nth-child(1) .im{aspect-ratio:1/.95}.tile:nth-child(2) .im{aspect-ratio:3/4.4}.tile:nth-child(3) .im{aspect-ratio:1/1.05}.tile:nth-child(4) .im{aspect-ratio:3/4}
+.tile strong{display:block;font-weight:600;font-size:clamp(18px,1.4vw,22px);line-height:1.2;margin-top:12px;letter-spacing:-.01em}.tile:first-child strong{font-size:clamp(24px,2.5vw,40px);letter-spacing:-.03em;line-height:1.05}.tile span.m{color:var(--soft)}
+h2{font-weight:500;font-size:clamp(44px,7.4vw,132px);line-height:.95;letter-spacing:-.05em}
+#agenda{padding:0 0 clamp(80px,9vw,150px)}#agenda h2,.tools{margin-left:var(--pad);margin-right:var(--pad)}
+.tools{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:clamp(24px,3vw,44px);margin-bottom:clamp(36px,4vw,60px)}
+.tools input{flex:1 1 260px;min-width:0;border:0;border-bottom:2px solid var(--ink);padding:10px 0;font-size:20px;background:none;border-radius:0}.tools input::placeholder{color:var(--soft)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{padding:9px 15px;font-weight:500;border:1.5px solid var(--line)}.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.month h3{padding:26px var(--pad) 10px;font-weight:500;font-size:20px;color:var(--green)}
+.ev{border-top:1px solid var(--line);position:relative;transition:color .25s}.ev:before{content:"";position:absolute;inset:0;background:var(--green);transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.3,.8,.3,1)}
+.ev>button{position:relative;width:100%;text-align:left;display:grid;grid-template-columns:minmax(120px,2fr) 9fr minmax(130px,2.4fr);gap:4px 20px;align-items:baseline;padding:18px var(--pad)}
+.ev .t{font-weight:500;font-size:clamp(25px,3.5vw,60px);line-height:1.04;letter-spacing:-.04em;transition:transform .35s cubic-bezier(.3,.8,.3,1)}.ev .d{font-weight:500;font-size:19px}.ev .p span{display:block}
+.ev .late{color:var(--red);font-weight:600}
+.ev.open{color:#fff}.ev.open:before{transform:none}.ev.open .late{color:#fff}
+.more{position:relative;display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .35s,visibility .35s}.ev.open .more{grid-template-rows:1fr;visibility:visible}.more>div{overflow:hidden}
+.more .in{padding:4px var(--pad) 32px;margin-left:calc((100% - 2*var(--pad) - 40px)*2/13.4 + 20px)}.more p{font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:38em}.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.acts a,.acts button{border:1.5px solid #fff;padding:10px 16px;font-weight:500;text-decoration:none}.acts a:hover,.acts button:hover{background:#fff;color:var(--green)}
+.empty{padding:32px var(--pad);font-size:20px}
+@media(hover:hover){.ev:hover{color:#fff}.ev:hover:before{transform:none}.ev:hover .t{transform:translateX(14px)}.ev:hover .late{color:#fff}}
+.opp{background:var(--red);color:#fff;padding:clamp(72px,9vw,140px) var(--pad);display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end}.opp p{font-size:clamp(20px,1.9vw,28px);line-height:1.35;max-width:27em;margin-bottom:24px}.btn{display:inline-block;background:#fff;color:var(--ink);text-decoration:none;font-weight:600;padding:13px 20px}.btn:hover{background:var(--ink);color:#fff}
+.cur{background:#00000C;color:#fff;padding:clamp(80px,9vw,150px) 0 clamp(60px,7vw,110px);position:relative}.cur h2{padding:0 var(--pad)}.cur ol{list-style:none;padding:0;margin-top:clamp(36px,4vw,64px)}
+.cur li{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;padding:6px var(--pad);align-items:center}.cur h3{font-weight:500;font-size:clamp(52px,10vw,176px);line-height:.98;letter-spacing:-.06em;color:#6E7689;transition:color .3s}
+.cur li.on h3{color:#fff}.cur .cs{opacity:.0;transition:opacity .3s}.cur li.on .cs{opacity:1}.cur .cs:focus-within{opacity:1}
+.cur .cs a{display:block;text-decoration:none;font-weight:500;font-size:clamp(19px,1.6vw,25px);line-height:1.25;padding:6px 0}.cur .cs a:hover{text-decoration:underline}.cur .cs span{display:block;font-size:16px;font-weight:400;color:#B4BDD0}
+.read{padding:clamp(80px,9vw,150px) var(--pad);display:grid;grid-template-columns:7fr 5fr;gap:clamp(36px,5vw,90px)}.read h2{grid-column:1/-1}
+.lead{display:block;text-decoration:none}.lead .im{display:block;overflow:hidden;aspect-ratio:16/9;background:#00000C;margin-bottom:20px}.lead img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}.lead:hover img{transform:scale(1.05)}
+.lead h3{font-weight:500;font-size:clamp(30px,3.5vw,58px);line-height:1.02;letter-spacing:-.04em}.lead p{margin-top:14px;max-width:46ch;font-size:19px;color:var(--soft)}
+.list a{display:block;text-decoration:none;border-top:1px solid var(--line);padding:18px 0 22px}.list a:first-child{border-top:0;padding-top:0}.list h3{font-weight:500;font-size:clamp(21px,1.7vw,27px);line-height:1.18;letter-spacing:-.02em}.list span{color:var(--soft);font-size:16px}.list a:hover h3{color:var(--green)}
+footer{position:relative;z-index:2;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;padding:30px var(--pad)}footer div{display:flex;gap:24px;flex-wrap:wrap}
+@media(max-width:1100px) and (min-width:861px){
+.logo{top:14px;left:14px;height:48px;padding:0 18px}.logo img{width:108px}
+.nav{position:fixed;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));height:58px;max-width:calc(100vw - 16px)}.nav a{padding:0 11px;font-size:16px;gap:0}.nav svg{display:block}.nav a span{max-width:0;overflow:hidden;opacity:0;transition:max-width .35s cubic-bezier(.3,.8,.25,1),opacity .2s,margin .35s}.nav a.lit span{max-width:112px;opacity:1;margin-left:7px}.nav .add{width:48px;padding:0;justify-content:center;margin-left:4px}.nav .add span{display:none}.pills{bottom:92px!important}footer{padding-bottom:96px!important}
+}
+@media(max-width:860px){
+.logo{top:14px;left:14px;height:48px;padding:0 18px}.logo img{width:108px}
+.nav{position:fixed;top:auto;bottom:calc(14px + env(safe-area-inset-bottom));height:58px;max-width:calc(100vw - 16px)}.nav a{padding:0 11px;font-size:16px;gap:0}.nav svg{display:block}.nav a span{max-width:0;overflow:hidden;opacity:0;transition:max-width .35s cubic-bezier(.3,.8,.25,1),opacity .2s,margin .35s}.nav a.lit span{max-width:112px;opacity:1;margin-left:7px}.nav .add{width:48px;padding:0;justify-content:center;margin-left:4px}.nav .add span{display:none}.pills{bottom:92px!important}footer{padding-bottom:96px!important}
+.hero h1{top:clamp(108px,17svh,150px);transform:none;font-size:clamp(40px,12.4vw,60px);padding:0 20px}.hero h1 .sub{font-size:17px;max-width:20em}.pills{max-width:none;padding:0 20px;flex-direction:column;align-items:stretch}.pill{text-align:left}
+.strip{grid-template-columns:1fr 1fr;row-gap:30px}.tile:first-child{grid-column:1/-1}.tile:nth-child(4){grid-column:2;margin-top:-20px}
+.ev>button{grid-template-columns:1fr}.ev .p span{display:inline;margin-right:12px}.more .in{margin-left:0}
+.opp,.read,.cur li{grid-template-columns:minmax(0,1fr)}.cur li{padding-top:14px;padding-bottom:14px}.cur .cs{opacity:1}.cur h3{color:#fff;font-size:17vw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* os botões acompanham a forma da barra */
+.pill,.btn,.seg button,.acts a,.acts button{border-radius:99px}.pill{padding:11px 20px}.btn{padding:14px 24px}.acts a,.acts button{padding:11px 20px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lg" x="0" y="0" width="100%" height="100%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB"><feImage id="lgm" x="0" y="0" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="64" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<header class="top light" id="top"><a class="logo" id="logo" href="#topo" aria-label="Bioinf.pt, início"><img src="assets/logo-home.png" width="126" height="29" alt="Bioinf.pt" fetchpriority="high"><canvas id="mol" aria-hidden="true"></canvas></a>
+<nav class="nav" id="nav" aria-label="Secções"><span id="blob" aria-hidden="true"></span><a class="home" href="#topo"><span>Início</span></a><a href="eventos.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="3"/><path d="M4 10.5h16M8.5 3v4M15.5 3v4"/></svg><span>Eventos</span></a><a href="formacoes.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 9.500 12 5l9.500 4.500L12 14zM6.500 11.500V16c1.500 1.500 3.400 2.200 5.500 2.200s4-.7 5.500-2.200v-4.500"/></svg><span>Formações</span></a><a href="noticias.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h11v14H6.500A1.500 1.500 0 0 1 5 17.500zM16 9h3v8.500a1.500 1.500 0 0 1-3 0M8 9h5M8 12.500h5M8 15.500h3"/></svg><span>Notícias</span></a><a href="bolsas.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.500-1 6.500 4-2 4 2-1-6.500"/></svg><span>Bolsas</span></a><a href="carreiras.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="8" width="17" height="11.5" rx="3"/><path d="M9 8V6.500A1.500 1.500 0 0 1 10.500 5h3A1.500 1.500 0 0 1 15 6.500V8M3.500 13h17"/></svg><span>Carreiras</span></a><a href="blog.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-2-1.500-4.700-2-8-2v13c3.300 0 6 .5 8 2 2-1.500 4.700-2 8-2V5c-3.300 0-6 .5-8 2zM12 7v13"/></svg><span>Blog</span></a><a class="add" href="eventos.html#adicionar" aria-label="Adicionar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Adicionar</span></a></nav></header>
+<main id="topo"><div class="hero" id="hero"><canvas id="vid" aria-hidden="true"></canvas>
+<h1 aria-label="Conectar a bioinformática em Portugal"><span aria-hidden="true">Conectar</span><span aria-hidden="true">a bioinformática</span><span class="swap" id="swap" aria-hidden="true"><span class="gh">em Portugal</span><span id="sw">em Portugal</span></span><span class="sub" aria-hidden="true">Eventos, formações, bolsas e vagas, reunidos pela comunidade.</span></h1><div class="pills" id="closing" aria-label="Prazos a fechar"><button class="pill now" data-go="bioinformatics-open-days-2027">Fecha hoje: Bioinformatics Open Days 2027</button><button class="pill" data-go="ismb-eccb-2027-copenhaga">Fecha em 23 dias: ISMB/ECCB 2027</button></div></div>
+<div class="rest"><div class="say" id="say"><div class="st"><p id="sayp">Eventos, formações, bolsas e vagas de bioinformática num só lugar</p><div class="dots" aria-hidden="true"><b></b><b></b><b></b></div></div></div>
+<div class="strip" id="strip" aria-label="A seguir na agenda"><button class="tile" data-go="bioinformatics-health-sciences-uminho-2027"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><strong>Bioinformatics in Health Sciences</strong><span class="m">8 a 26 de fevereiro, Braga</span></button><button class="tile" data-go="biostec-bioinformatics-2027-malta"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><strong>BIOSTEC 2027</strong><span class="m">19 a 21 de fevereiro, Valletta, Malta</span></button><button class="tile" data-go="ebi-rna-seq-functional-interpretation-2027"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><strong>Introduction to RNA-seq and functional interpretation (EMBL-EBI)</strong><span class="m">22 a 26 de fevereiro, Online</span></button><button class="tile" data-go="bioinformatics-open-days-2027"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><strong>Bioinformatics Open Days 2027</strong><span class="m">21 a 23 de abril, Braga</span></button></div>
+<section id="agenda"><h2>Agenda</h2><div class="tools"><input type="search" id="q" placeholder="Tema, cidade ou instituição" aria-label="Pesquisar na agenda">
+<div class="seg" id="type" role="group" aria-label="Tipo"><button data-v="" aria-pressed="true">Tudo</button><button data-v="eventos" aria-pressed="false">Eventos</button><button data-v="formacoes" aria-pressed="false">Formações</button></div>
+<div class="seg" id="where" role="group" aria-label="Local"><button data-v="pt" aria-pressed="false">Em Portugal</button><button data-v="on" aria-pressed="false">Online</button></div></div><div id="list" aria-live="polite"><div class="month"><h3>A decorrer</h3><article class="ev" id="e-european-bioinformatics-league-2027"><button aria-expanded="false"><span class="d">até 21 abr</span><span class="t">European Bioinformatics League 2027</span><span class="p"><span>Online + Braga</span><span></span></span></button><div class="more"><div><div class="in"><p>A competição nascida da Liga Portuguesa de Bioinformática ganhou escala europeia. A ronda 1 (perguntas, online) foi a 21 de dezembro; segue-se o capture the flag em fevereiro e a final nos BOD 2027.</p><div class="acts"><a href="https://eubl.org/" target="_blank" rel="noopener">Site oficial</a><button data-ics="european-bioinformatics-league-2027">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Fevereiro de 2027</h3><article class="ev" id="e-bioinformatics-health-sciences-uminho-2027"><button aria-expanded="false"><span class="d">8 a 26</span><span class="t">Bioinformatics in Health Sciences</span><span class="p"><span>Braga</span><span>Presencial</span></span></button><div class="more"><div><div class="in"><p>Curso avançado da Escola de Medicina da UMinho, de Linux e bases de dados públicas a ómicas, cloud, Python e trabalho com agentes de IA.</p><div class="acts"><a href="https://www.med.uminho.pt/en/Post-Graduation/courses/bioinf" target="_blank" rel="noopener">Site oficial</a><button data-ics="bioinformatics-health-sciences-uminho-2027">Guardar no calendário</button></div></div></div></div></article><article class="ev" id="e-biostec-bioinformatics-2027-malta"><button aria-expanded="false"><span class="d">19 a 21</span><span class="t">BIOSTEC 2027</span><span class="p"><span>Valletta, Malta</span><span>Presencial</span></span></button><div class="more"><div><div class="in"><p>Conferência conjunta do INSTICC (sediado em Setúbal) sobre engenharia biomédica e bioinformática, presidida por Hugo Gamboa, da NOVA. Segunda sede em Nanjing a 14–16 mai.</p><div class="acts"><a href="https://biostec.scitevents.org/" target="_blank" rel="noopener">Site oficial</a><button data-ics="biostec-bioinformatics-2027-malta">Guardar no calendário</button></div></div></div></div></article><article class="ev" id="e-ebi-rna-seq-functional-interpretation-2027"><button aria-expanded="false"><span class="d">22 a 26</span><span class="t">Introduction to RNA-seq and functional interpretation (EMBL-EBI)</span><span class="p"><span>Online</span><span></span></span></button><div class="more"><div><div class="in"><p>Curso virtual do EMBL-EBI com práticas na infraestrutura do instituto, sem instalar nada. 35 vagas com seleção.</p><div class="acts"><a href="https://www.ebi.ac.uk/training/events/introduction-rna-seq-and-functional-interpretation-2027/" target="_blank" rel="noopener">Site oficial</a><button data-ics="ebi-rna-seq-functional-interpretation-2027">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Abril de 2027</h3><article class="ev" id="e-bioinformatics-open-days-2027"><button aria-expanded="false"><span class="d">21 a 23</span><span class="t">Bioinformatics Open Days 2027</span><span class="p"><span>Braga</span><span>Presencial</span><span class="late">Prazo: hoje</span></span></button><div class="more"><div><div class="in"><p>O encontro nacional de estudantes de bioinformática volta ao Campus de Gualtar da UMinho. Submissões de pósteres, comunicações orais e software até 22 de dezembro de 2026.</p><div class="acts"><a href="https://bioinformaticsopendays.com/" target="_blank" rel="noopener">Site oficial</a><button data-ics="bioinformatics-open-days-2027">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Maio de 2027</h3><article class="ev" id="e-embo-embl-ai-and-biology-2027"><button aria-expanded="false"><span class="d">11 a 14</span><span class="t">EMBO | EMBL Symposium: AI and biology</span><span class="p"><span>Heidelberg, Alemanha</span><span>Híbrido</span><span class="">Prazo: 42 dias</span></span></button><div class="more"><div><div class="in"><p>Terceira edição do simpósio do EMBL sobre IA nas ciências da vida: modelos de fundação, agentes e integração de dados. Resumos até 2 fev 2027.</p><div class="acts"><a href="https://www.embl.org/about/info/course-and-conference-office/events/EES27-12/" target="_blank" rel="noopener">Site oficial</a><button data-ics="embo-embl-ai-and-biology-2027">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Junho de 2027</h3><article class="ev" id="e-ebi-data-science-life-scientists-2027"><button aria-expanded="false"><span class="d">14 a 18</span><span class="t">Data science for life scientists (EMBL-EBI)</span><span class="p"><span>Hinxton, Reino Unido</span><span>Presencial</span></span></button><div class="more"><div><div class="in"><p>Curso presencial no campus do EMBL-EBI para quem quer ganhar bases sólidas de ciência de dados aplicada à biologia. 30 vagas.</p><div class="acts"><a href="https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027" target="_blank" rel="noopener">Site oficial</a><button data-ics="ebi-data-science-life-scientists-2027">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Julho de 2027</h3><article class="ev" id="e-ismb-eccb-2027-copenhaga"><button aria-expanded="false"><span class="d">18 a 22</span><span class="t">ISMB/ECCB 2027</span><span class="p"><span>Copenhaga, Dinamarca</span><span>Híbrido</span><span class="">Prazo: 23 dias</span></span></button><div class="more"><div><div class="in"><p>A maior conferência mundial de biologia computacional junta-se à ECCB no Bella Center. Prazo de artigos para os proceedings: 14 jan 2027.</p><div class="acts"><a href="https://www.iscb.org/ismbeccb2027" target="_blank" rel="noopener">Site oficial</a><button data-ics="ismb-eccb-2027-copenhaga">Guardar no calendário</button></div></div></div></div></article></div><div class="month"><h3>Novembro de 2027</h3><article class="ev" id="e-biohackathon-europe-2027"><button aria-expanded="false"><span class="d">8 a 12</span><span class="t">BioHackathon Europe 2027</span><span class="p"><span>Chantilly, França</span><span>Presencial e online</span></span></button><div class="more"><div><div class="in"><p>A semana anual de hacking do ELIXIR para bioinformáticos e programadores. A chamada de projetos de 2027 ainda vai ser anunciada.</p><div class="acts"><a href="https://biohackathon-europe.org/attend/" target="_blank" rel="noopener">Site oficial</a><button data-ics="biohackathon-europe-2027">Guardar no calendário</button></div></div></div></div></article></div></div><p class="all"><a class="btn dark" href="eventos.html">Todos os eventos</a><a class="btn dark" href="formacoes.html">Formações</a></p></section>
+<section class="opp" id="oportunidades"><h2>Bolsas<br>e vagas</h2><div><p>A maioria dos concursos de bolsas e contratos de investigação em bioinformática em Portugal é publicada no EURAXESS e nos portais das instituições.</p><a class="btn" href="https://euraxess.ec.europa.eu/jobs/478502" target="_blank" rel="noopener">Ver no EURAXESS</a><a class="btn" href="bolsas.html">Todas as bolsas</a><a class="btn" href="carreiras.html">Vagas em Portugal</a></div></section>
+<section class="cur" id="cursos"><h2>Onde se estuda,<br>de norte a sul</h2><ol id="cities"><li class="on"><h3>Braga</h3><div class="cs"><a href="https://dges.gov.pt/simges/public/www/cursos/446" target="_blank" rel="noopener">Mestrado em Bioinformática<span>Universidade do Minho</span></a></div></li><li><h3>Porto</h3><div class="cs"><a href="https://www.dcc.fc.up.pt/pt/ensino/cursos/licenciatura-em-bioinformatica" target="_blank" rel="noopener">Licenciatura em Bioinformática<span>Universidade do Porto</span></a><a href="https://www.dcc.fc.up.pt/pt/ensino/cursos/mestrado-em-bioinformatica-e-biologia-computacional" target="_blank" rel="noopener">Mestrado em Bioinformática e Biologia Computacional<span>Universidade do Porto</span></a><a href="https://misi.icbas.up.pt/" target="_blank" rel="noopener">MISI, Mestrado em Imunologia Integrativa e de Sistemas<span>Universidade do Porto</span></a></div></li><li><h3>Aveiro</h3><div class="cs"><a href="https://www.ua.pt/pt/curso/461" target="_blank" rel="noopener">Mestrado em Bioinformática Clínica<span>Universidade de Aveiro</span></a></div></li><li><h3>Coimbra</h3><div class="cs"><a href="https://www.uc.pt/fctuc/dcv/mestrados/mestrado-em-bioinformatica-e-biologia-computacional/" target="_blank" rel="noopener">Mestrado em Bioinformática e Biologia Computacional<span>Universidade de Coimbra</span></a></div></li><li><h3>Lisboa</h3><div class="cs"><a href="https://fenix.ciencias.ulisboa.pt/degrees/bioinformatica-e-biologia-computacional-564500436615187" target="_blank" rel="noopener">Mestrado em Bioinformática e Biologia Computacional<span>Universidade de Lisboa</span></a></div></li><li><h3>Caparica</h3><div class="cs"><a href="https://www.fct.unl.pt/ensino/curso/mestrado-em-biologia-computacional-e-bioinformatica" target="_blank" rel="noopener">Mestrado em Biologia Computacional e Bioinformática<span>Universidade NOVA de Lisboa</span></a></div></li><li><h3>Barreiro</h3><div class="cs"><a href="https://unips.pt/course-details/?lang=en&amp;anoletivo=2026&amp;cursoid=375" target="_blank" rel="noopener">Licenciatura em Bioinformática<span>Instituto Politécnico de Setúbal</span></a></div></li></ol><p class="all"><a class="btn" href="formacoes.html">Ver todos os cursos</a></p></section>
+<section class="read" id="ler"><h2>Ler</h2><div id="lead"><a class="lead" href="https://www.bioinf.pt/artigo.html?p=european-bioinformatics-league-ronda-1"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><h3>Começou a primeira ronda da European Bioinformatics League</h3><p>A antiga Liga Portuguesa de Bioinformática passou a europeia. Como funcionam as três rondas, até à final nos Bioinformatics Open Days, em Braga.</p></a></div><div class="list" id="news"><a href="https://www.bioinf.pt/artigo.html?p=ia-biologia-dezembro-2026" target="_blank" rel="noopener"><h3>Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia</h3><span>Blog, por Equipa Bioinf.pt</span></a><a href="https://biopolis.pt/en/news-and-events/" target="_blank" rel="noopener"><h3>BIOPOLIS-CIBIO abre laboratório de ADN antigo e ambiental em Vairão</h3><span>BIOPOLIS-CIBIO</span></a><a href="https://www.anthropic.com/conjectures" target="_blank" rel="noopener"><h3>Anthropic lança Claude Conjectures, catálogo aberto de hipóteses em biologia</h3><span>Anthropic</span></a><a href="https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/" target="_blank" rel="noopener"><h3>AlphaFold Kinome prevê que cinases fosforilam cada proteína</h3><span>Google DeepMind / EMBL-EBI</span></a><a href="https://deepmind.google/models/gemma/cellgemma/" target="_blank" rel="noopener"><h3>Google DeepMind abre o CellGemma, modelo que prevê respostas celulares a fármacos</h3><span>Google DeepMind</span></a></div><p class="all"><a class="btn dark" href="blog.html">Todos os artigos</a><a class="btn dark" href="noticias.html">Mais notícias</a></p></section></div>
+</main><footer><span>Projeto comunitário independente, feito em Portugal.</span><div><a href="eventos.html">Eventos</a><a href="formacoes.html">Formações</a><a href="noticias.html">Notícias</a><a href="bolsas.html">Bolsas</a><a href="carreiras.html">Carreiras</a><a href="blog.html">Blog</a><a href="privacidade.html">Privacidade</a><a href="https://github.com/amarcos20/bioinf-pt">GitHub</a><a href="mailto:ola@bioinf.pt">ola@bioinf.pt</a></div></footer>
+<script src="helix.js"></script>
+<script>
+const D={"items": [{"id": "bioinformatics-open-days-2027", "category": "eventos", "date": "2027-04-21", "endDate": "2027-04-23", "location": "Braga · Presencial", "source": "Bioinformatics Open Days / Universidade do Minho", "summary": "O encontro nacional de estudantes de bioinformática volta ao Campus de Gualtar da UMinho. Submissões de pósteres, comunicações orais e software até 22 de dezembro de 2026.", "url": "https://bioinformaticsopendays.com/", "title": "Bioinformatics Open Days 2027", "pt": true, "deadline": "2026-12-22", "what": "pósteres, comunicações orais e software"}, {"id": "european-bioinformatics-league-2027", "category": "eventos", "date": "2026-12-21", "endDate": "2027-04-21", "location": "Online + Braga", "source": "European Bioinformatics League / BioData.pt", "summary": "A competição nascida da Liga Portuguesa de Bioinformática ganhou escala europeia. A ronda 1 (perguntas, online) foi a 21 de dezembro; segue-se o capture the flag em fevereiro e a final nos BOD 2027.", "url": "https://eubl.org/", "title": "European Bioinformatics League 2027", "pt": true}, {"id": "ismb-eccb-2027-copenhaga", "category": "eventos", "date": "2027-07-18", "endDate": "2027-07-22", "location": "Copenhaga, Dinamarca · Híbrido", "source": "ISCB", "summary": "A maior conferência mundial de biologia computacional junta-se à ECCB no Bella Center. Prazo de artigos para os proceedings: 14 jan 2027.", "url": "https://www.iscb.org/ismbeccb2027", "title": "ISMB/ECCB 2027", "pt": false, "deadline": "2027-01-14", "what": "artigos"}, {"id": "embo-embl-ai-and-biology-2027", "category": "eventos", "date": "2027-05-11", "endDate": "2027-05-14", "location": "Heidelberg, Alemanha · Híbrido", "source": "EMBL / EMBO", "summary": "Terceira edição do simpósio do EMBL sobre IA nas ciências da vida: modelos de fundação, agentes e integração de dados. Resumos até 2 fev 2027.", "url": "https://www.embl.org/about/info/course-and-conference-office/events/EES27-12/", "title": "EMBO | EMBL Symposium: AI and biology", "pt": false, "deadline": "2027-02-02", "what": "resumos"}, {"id": "biostec-bioinformatics-2027-malta", "category": "eventos", "date": "2027-02-19", "endDate": "2027-02-21", "location": "Valletta, Malta · Presencial", "source": "INSTICC", "summary": "Conferência conjunta do INSTICC (sediado em Setúbal) sobre engenharia biomédica e bioinformática, presidida por Hugo Gamboa, da NOVA. Segunda sede em Nanjing a 14–16 mai.", "url": "https://biostec.scitevents.org/", "title": "BIOSTEC 2027", "pt": false}, {"id": "biohackathon-europe-2027", "category": "eventos", "date": "2027-11-08", "endDate": "2027-11-12", "location": "Chantilly, França · Presencial e online", "source": "ELIXIR Europe", "summary": "A semana anual de hacking do ELIXIR para bioinformáticos e programadores. A chamada de projetos de 2027 ainda vai ser anunciada.", "url": "https://biohackathon-europe.org/attend/", "title": "BioHackathon Europe 2027", "pt": false}, {"id": "bioinformatics-health-sciences-uminho-2027", "category": "formacoes", "date": "2027-02-08", "endDate": "2027-02-26", "location": "Braga · Presencial", "source": "Escola de Medicina, Universidade do Minho", "summary": "Curso avançado da Escola de Medicina da UMinho, de Linux e bases de dados públicas a ómicas, cloud, Python e trabalho com agentes de IA.", "url": "https://www.med.uminho.pt/en/Post-Graduation/courses/bioinf", "title": "Bioinformatics in Health Sciences", "pt": true}, {"id": "ebi-rna-seq-functional-interpretation-2027", "category": "formacoes", "date": "2027-02-22", "endDate": "2027-02-26", "location": "Online", "source": "EMBL-EBI Training", "summary": "Curso virtual do EMBL-EBI com práticas na infraestrutura do instituto, sem instalar nada. 35 vagas com seleção.", "url": "https://www.ebi.ac.uk/training/events/introduction-rna-seq-and-functional-interpretation-2027/", "title": "Introduction to RNA-seq and functional interpretation (EMBL-EBI)", "pt": false}, {"id": "ebi-data-science-life-scientists-2027", "category": "formacoes", "date": "2027-06-14", "endDate": "2027-06-18", "location": "Hinxton, Reino Unido · Presencial", "source": "EMBL-EBI Training", "summary": "Curso presencial no campus do EMBL-EBI para quem quer ganhar bases sólidas de ciência de dados aplicada à biologia. 30 vagas.", "url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027", "title": "Data science for life scientists (EMBL-EBI)", "pt": false}], "posts": [{"id": "european-bioinformatics-league-ronda-1", "title": "Começou a primeira ronda da European Bioinformatics League", "summary": "A antiga Liga Portuguesa de Bioinformática passou a europeia. Como funcionam as três rondas, até à final nos Bioinformatics Open Days, em Braga."}], "news": [{"title": "Modelos abertos, APIs e conjeturas: o que a Google e a Anthropic lançaram para a biologia", "source": "Blog, por Equipa Bioinf.pt", "url": "https://www.bioinf.pt/artigo.html?p=ia-biologia-dezembro-2026"}, {"title": "BIOPOLIS-CIBIO abre laboratório de ADN antigo e ambiental em Vairão", "source": "BIOPOLIS-CIBIO", "url": "https://biopolis.pt/en/news-and-events/"}, {"title": "Anthropic lança Claude Conjectures, catálogo aberto de hipóteses em biologia", "source": "Anthropic", "url": "https://www.anthropic.com/conjectures"}, {"title": "AlphaFold Kinome prevê que cinases fosforilam cada proteína", "source": "Google DeepMind / EMBL-EBI", "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"}, {"title": "Google DeepMind abre o CellGemma, modelo que prevê respostas celulares a fármacos", "source": "Google DeepMind", "url": "https://deepmind.google/models/gemma/cellgemma/"}], "cities": [["Braga", [{"nome": "Mestrado em Bioinformática", "instituicao": "Universidade do Minho", "url": "https://dges.gov.pt/simges/public/www/cursos/446"}]], ["Porto", [{"nome": "Licenciatura em Bioinformática", "instituicao": "Universidade do Porto", "url": "https://www.dcc.fc.up.pt/pt/ensino/cursos/licenciatura-em-bioinformatica"}, {"nome": "Mestrado em Bioinformática e Biologia Computacional", "instituicao": "Universidade do Porto", "url": "https://www.dcc.fc.up.pt/pt/ensino/cursos/mestrado-em-bioinformatica-e-biologia-computacional"}, {"nome": "MISI, Mestrado em Imunologia Integrativa e de Sistemas", "instituicao": "Universidade do Porto", "url": "https://misi.icbas.up.pt/"}]], ["Aveiro", [{"nome": "Mestrado em Bioinformática Clínica", "instituicao": "Universidade de Aveiro", "url": "https://www.ua.pt/pt/curso/461"}]], ["Coimbra", [{"nome": "Mestrado em Bioinformática e Biologia Computacional", "instituicao": "Universidade de Coimbra", "url": "https://www.uc.pt/fctuc/dcv/mestrados/mestrado-em-bioinformatica-e-biologia-computacional/"}]], ["Lisboa", [{"nome": "Mestrado em Bioinformática e Biologia Computacional", "instituicao": "Universidade de Lisboa", "url": "https://fenix.ciencias.ulisboa.pt/degrees/bioinformatica-e-biologia-computacional-564500436615187"}]], ["Caparica", [{"nome": "Mestrado em Biologia Computacional e Bioinformática", "instituicao": "Universidade NOVA de Lisboa", "url": "https://www.fct.unl.pt/ensino/curso/mestrado-em-biologia-computacional-e-bioinformatica"}]], ["Barreiro", [{"nome": "Licenciatura em Bioinformática", "instituicao": "Instituto Politécnico de Setúbal", "url": "https://unips.pt/course-details/?lang=en&anoletivo=2026&cursoid=375"}]]]};
+const $=i=>document.getElementById(i),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const M=["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+const now=new Date(),today=now.toLocaleDateString("sv-SE"),day=s=>Math.round(Date.parse(s+"T12:00Z")/864e5),left=s=>day(s)-day(today);
+const nm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const ev=D.items.filter(e=>(e.endDate||e.date)>=today).sort((a,b)=>a.date<b.date?-1:1);
+/* prazos */
+const dl=D.items.filter(e=>e.deadline&&e.deadline>=today).sort((a,b)=>a.deadline<b.deadline?-1:1).slice(0,3);
+$("closing").innerHTML=dl.slice(0,2).map(e=>{const n=left(e.deadline);return`<button class="pill${n<=7?" now":""}" data-go="${e.id}">${n==0?"Fecha hoje":n==1?"Fecha amanhã":"Fecha em "+n+" dias"}: ${esc(e.title)}</button>`}).join("");
+/* agenda */
+let ft="",fw="";
+const range=e=>{const a=+e.date.slice(8),b=e.endDate&&+e.endDate.slice(8);return!b||e.endDate==e.date?a:e.date.slice(0,7)==e.endDate.slice(0,7)?a+" a "+b:"até "+b+" "+M[+e.endDate.slice(5,7)-1].slice(0,3).toLowerCase()};
+function draw(open){const q=nm($("q").value.trim());
+const L=ev.filter(e=>(!ft||e.category==ft)&&(!fw||(fw=="pt"?e.pt:/online|híbrido/i.test(e.location)))&&q.split(/\s+/).every(w=>nm([e.title,e.location,e.source,e.summary].join(" ")).includes(w)));
+const g=new Map;for(const e of L){const k=e.date<=today?"A decorrer":e.date.slice(0,7);g.set(k,[...(g.get(k)||[]),e])}
+$("list").innerHTML=L.length?[...g].map(([k,v])=>`<div class="month"><h3>${k[0]=="A"?k:M[+k.slice(5)-1]+" de "+k.slice(0,4)}</h3>${v.map(e=>{const[pl,md]=e.location.split(" · "),n=e.deadline?left(e.deadline):-1;return`<article class="ev" id="e-${e.id}"><button aria-expanded="false"><span class="d">${range(e)}</span><span class="t">${esc(e.title)}</span><span class="p"><span>${esc(pl)}</span><span>${esc(md||"")}</span>${n>=0?`<span class="${n<=7?"late":""}">${n==0?"Prazo: hoje":"Prazo: "+n+(n==1?" dia":" dias")}</span>`:""}</span></button><div class="more"><div><div class="in"><p>${esc(e.summary)}</p><div class="acts"><a href="${esc(e.url)}" target="_blank" rel="noopener">Site oficial</a><button data-ics="${e.id}">Guardar no calendário</button></div></div></div></div></article>`}).join("")}</div>`).join(""):`<p class="empty">Nada na agenda com estes filtros. Experimenta outro tema ou escolhe Tudo.</p>`;
+if(open)toggle($("e-"+open),true)}
+function toggle(a,on){if(!a)return;on=on??!a.classList.contains("open");a.classList.toggle("open",on);a.firstElementChild.setAttribute("aria-expanded",on)}
+$("list").onclick=e=>{const i=e.target.closest("[data-ics]");if(i){const x=ev.find(v=>v.id==i.dataset.ics),c=s=>s.replace(/-/g,""),end=new Date(Date.parse((x.endDate||x.date)+"T12:00Z")+864e5).toISOString().slice(0,10),t=s=>s.replace(/([,;\\])/g,"\\$1");
+const b=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Bioinf.pt//PT","BEGIN:VEVENT","UID:"+x.id+"@bioinf.pt","DTSTAMP:"+new Date().toISOString().replace(/[-:]|\.\d+/g,""),"DTSTART;VALUE=DATE:"+c(x.date),"DTEND;VALUE=DATE:"+c(end),"SUMMARY:"+t(x.title),"LOCATION:"+t(x.location),"URL:"+x.url,"END:VEVENT","END:VCALENDAR",""].join("\r\n")],{type:"text/calendar"}),l=document.createElement("a");l.href=URL.createObjectURL(b);l.download=x.id+".ics";l.click();return}
+const h=e.target.closest(".ev>button");if(h)toggle(h.parentNode)};
+const seg=(id,f)=>$(id).onclick=e=>{const b=e.target.closest("button");if(!b)return;f(b);draw()},press=(id,v)=>[...$(id).children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));
+seg("type",b=>{ft=b.dataset.v;press("type",ft)});seg("where",b=>{fw=fw==b.dataset.v?"":b.dataset.v;press("where",fw||"-")});$("q").oninput=()=>draw();
+const go=e=>{const b=e.target.closest("[data-go]");if(!b)return;ft=fw="";$("q").value="";press("type","");press("where","-");draw(b.dataset.go);$("e-"+b.dataset.go).scrollIntoView({block:"center"})};$("closing").onclick=$("strip").onclick=go;
+draw();
+const TS=[[900, 900], [900, 1320], [900, 803], [800, 1060]],IM=["assets/home/tile-1.jpg","assets/home/tile-2.jpg","assets/home/tile-3.jpg","assets/home/tile-4.jpg"];
+$("strip").innerHTML=ev.filter(e=>e.date>today).slice(0,4).map((e,i)=>`<button class="tile" data-go="${e.id}"><span class="im"><img src="${IM[i]}" width="${TS[i][0]}" height="${TS[i][1]}" loading="lazy" decoding="async" alt=""></span><strong>${esc(e.title)}</strong><span class="m">${range(e)} de ${M[+e.date.slice(5,7)-1].toLowerCase()}, ${esc(e.location.split(" · ")[0])}</span></button>`).join("");
+/* cursos, ler */
+$("cities").innerHTML=D.cities.map(([c,v])=>`<li><h3>${c}</h3><div class="cs">${v.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.nome)}<span>${esc(x.instituicao)}</span></a>`).join("")}</div></li>`).join("");
+const P=D.posts[0],art=p=>"https://www.bioinf.pt/artigo.html?p="+p.id;
+$("lead").innerHTML=`<a class="lead" href="${art(P)}"><span class="im"><img src="assets/home/lead.jpg" width="1200" height="678" loading="lazy" decoding="async" alt=""></span><h3>${esc(P.title)}</h3><p>${esc(P.summary)}</p></a>`;
+$("news").innerHTML=D.news.map(n=>`<a href="${esc(n.url)}" target="_blank" rel="noopener"><h3>${esc(n.title)}</h3><span>${esc(n.source)}</span></a>`).join("");
+/* a última parte da frase muda de cidade, descodificada a partir de A C G T */
+const places=["em Portugal","em Braga","no Porto","em Aveiro","em Coimbra","em Lisboa","na Caparica","no Barreiro"];let pi=0;
+function swap(){if(document.hidden||hh)return;const el=$("sw");pi=(pi+1)%places.length;const to=places[pi];let f=0;el.className=pi?"s":"";const iv=setInterval(()=>{f++;const k=Math.floor(f/1.6);el.textContent=[...to].map((c,i)=>i<k||c==" "?c:"ACGT"[Math.random()*4|0]).join("");if(k>=to.length)clearInterval(iv)},45)}
+if(!still)setInterval(swap,2600);
+/* frase letra a letra com o scroll */
+const sp=$("sayp");sp.setAttribute("aria-label",sp.textContent);sp.setAttribute("role","text");sp.innerHTML=sp.textContent.split(" ").map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>`<i class="off">${c}</i>`).join("")}</span>`).join(" ");const ls=[...sp.querySelectorAll("i")];
+const tiles=[...document.querySelectorAll(".tile")],lis=[...document.querySelectorAll("#cities li")],secs=["agenda","oportunidades","cursos","ler"];
+/* liquid glass: o destaque desliza entre secções com as duas pontas a velocidades diferentes */
+const nav=$("nav"),blob=$("blob"),links=[...nav.querySelectorAll("a:not(.add)")];let act=null,hov=null,B={l:0,r:0,vl:0,vr:0,init:0},ba=0;
+function aim(){const x=hov||act;links.forEach(a=>a.classList.toggle("lit",a==x));blob.style.opacity=x&&x.offsetWidth?1:0;if(!ba)ba=requestAnimationFrame(slide)}
+function slide(){ba=0;const x=hov||act;if(!x||!x.offsetWidth)return;const L=x.offsetLeft,R=L+x.offsetWidth;if(!B.init||still){B.l=L;B.r=R;B.vl=B.vr=0;B.init=1}const right=L+R>B.l+B.r,kl=right?.10:.17,kr=right?.17:.10;B.vl=(B.vl+(L-B.l)*kl)*.68;B.vr=(B.vr+(R-B.r)*kr)*.68;B.l+=B.vl;B.r+=B.vr;const sq=Math.min(4,Math.abs(B.vl+B.vr)*.12);blob.style.left=B.l+"px";blob.style.width=Math.max(20,B.r-B.l)+"px";blob.style.top=blob.style.bottom=5+sq+"px";if(Math.abs(L-B.l)+Math.abs(R-B.r)+Math.abs(B.vl)+Math.abs(B.vr)>.2)ba=requestAnimationFrame(slide);else{blob.style.left=L+"px";blob.style.width=R-L+"px";blob.style.top=blob.style.bottom="5px"}}
+new ResizeObserver(()=>{if(!ba)ba=requestAnimationFrame(slide)}).observe(nav);
+links.forEach(a=>{a.addEventListener("pointerenter",e=>{if(e.pointerType!="touch"){hov=a;aim()}});a.addEventListener("focus",()=>{if(a.matches(":focus-visible")){hov=a;aim()}})});
+nav.addEventListener("pointerleave",()=>{hov=null;aim()});nav.addEventListener("focusout",()=>{hov=null;aim()});nav.querySelector(".add").addEventListener("pointerenter",()=>{hov=null;aim()});
+nav.addEventListener("pointermove",e=>{const b=nav.getBoundingClientRect();nav.style.setProperty("--mx",e.clientX-b.left+"px");nav.style.setProperty("--my",e.clientY-b.top+"px")});
+/* refração nas margens do vidro (Chrome e Edge); os outros ficam com vidro fosco */
+const chromium=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)))||(/Chrome\//.test(navigator.userAgent)&&!/Mobile.*Safari.*iPhone/.test(navigator.userAgent));let lw0=0;
+function lens(){if(!chromium||!matchMedia("(hover:hover) and (min-width:1101px)").matches)return;const w=nav.offsetWidth,h=nav.offsetHeight;if(Math.abs(w-lw0)<1)return;lw0=w;const c=document.createElement("canvas");c.width=w;c.height=h;const x=c.getContext("2d"),d=x.createImageData(w,h),R=h/2,band=R*.86;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const cx=Math.max(R,Math.min(w-R,i+.5)),dx=i+.5-cx,dy=j+.5-R,q=Math.hypot(dx,dy)||1,e=R-q,m=e<0?0:Math.pow(Math.max(0,1-e/band),2.2),o=(j*w+i)*4;d.data[o]=128-dx/q*m*127;d.data[o+1]=128-dy/q*m*127;d.data[o+2]=128;d.data[o+3]=255}x.putImageData(d,0,0);const f=$("lgm");f.setAttribute("href",c.toDataURL());f.setAttribute("width",w);f.setAttribute("height",h);nav.style.backdropFilter="url(#lg) blur("+(innerWidth<1101?9:4)+"px) saturate(1.5)"}
+const foot=document.querySelector("footer"),topEl=$("top");let lc=0,hh=false,tq=-1,sf=0;
+function readNav(R,y){const hit=k=>R[k].top<=y&&R[k].bottom>y;topEl.classList.toggle("light",!(hit("say")||hit("oportunidades")||hit("cursos")||hit("foot")));topEl.classList.toggle("tint",hit("say")||hit("oportunidades"));let k=null;for(const s of secs)if(R[s].top<innerHeight*.42)k=s;const n=links.find(a=>a.hash=="#"+(k||"topo"));if(n!=act){act=n;links.forEach(a=>a==n?a.setAttribute("aria-current","true"):a.removeAttribute("aria-current"));aim()}}
+function onscroll(){sf=0;const vh=innerHeight,R={};
+/* leituras todas juntas (sem misturar com escritas, para não forçar layout) */
+for(const k of["say","strip","agenda","oportunidades","cursos","ler"])R[k]=$(k).getBoundingClientRect();R.foot=foot.getBoundingClientRect();
+const r=R.say,cd=lis.map(l=>{const b=l.getBoundingClientRect();return Math.abs(b.top+b.height/2-vh*.5)});
+/* escritas */
+const p=still?1:Math.min(1,Math.max(0,(vh*.45-r.top)/(r.height-vh*.8))),c=Math.ceil(p*ls.length);
+if(c>lc)for(let i=lc;i<c;i++)ls[i].classList.remove("off");else for(let i=c;i<lc;i++)ls[i].classList.add("off");lc=c;
+const hid=r.top<-vh;if(hid!==hh){hh=hid;$("hero").style.visibility=hid?"hidden":"";if(window.hx)hid?hx.pause():hx.play()}
+const q=!still&&innerWidth>860?Math.round(Math.max(0,Math.min(1,R.strip.top/vh))*500)/500:-1;
+if(q!==tq){tq=q;tiles.forEach((e,i)=>e.style.transform=q<0?"":`translateY(${q*[0,150,60,240][i]}px)`)}
+let best=0,bd=1e9;cd.forEach((d,i)=>{if(d<bd){bd=d;best=i}});lis.forEach((l,i)=>l.classList.toggle("on",i==best));
+readNav(R,innerWidth<1101?vh-43:50)}
+const sched=()=>{if(!sf)sf=requestAnimationFrame(onscroll)};
+addEventListener("scroll",sched,{passive:true});addEventListener("resize",sched);onscroll();
+/* hélice de ADN do hero (helix.js) */
+window.hx=window.Helix?Helix($("vid")):null;
+$("cities").onpointerover=e=>{const l=e.target.closest("li");if(l)lis.forEach(x=>x.classList.toggle("on",x==l))};
+/* moléculas que passam sobre o nome */
+let mw=0,mh=0,md=1;const mc=$("mol"),mx=mc.getContext("2d"),G="#0E9A6B",V="#E12726",mol=[{y:.12,v:9,x:.1,d:[[0,3,4,G],[4,0,4,G],[10,1,2.5,V]]},{y:.62,v:-6,x:.6,l:1,d:[[0,0,3.4,V],[6,4,4.4,V]]},{y:.3,v:5,x:.85,d:[[0,2,4,G],[4,4,4,G]]}];
+function msize(){mw=mc.offsetWidth;mh=mc.offsetHeight;md=Math.min(2,devicePixelRatio||1);mc.width=mw*md;mc.height=mh*md}new ResizeObserver(msize).observe(mc);msize();
+function molec(t){const w=mw,h=mh;mx.setTransform(md,0,0,md,0,0);mx.clearRect(0,0,w,h);for(const m of mol){const S=w+30,x=((m.x*w+m.v*t)%S+S)%S-15,y=h*m.y+Math.sin(t+m.x*8)*3;if(m.l){const[a,b]=m.d;mx.strokeStyle=V;mx.lineWidth=1.4;mx.beginPath();mx.moveTo(x+a[2]/2,y+a[2]/2);mx.lineTo(x+b[0]+2,y+b[1]+2);mx.stroke()}for(const[a,b,z,c]of m.d){mx.fillStyle=c;mx.fillRect(x+a,y+b,z,z)}}}
+let ml=0;if(still)molec(1);else(function f(t){requestAnimationFrame(f);if(document.hidden||t-ml<40)return;ml=t;molec(t/1e3)})(0);
+links.forEach(a=>a.addEventListener("click",()=>{hov=null}));addEventListener("resize",()=>{lens();aim()});document.fonts.ready.then(()=>{lens();aim()});
+</script></body></html>
