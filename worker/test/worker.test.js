@@ -197,3 +197,91 @@ test("sem RESEND_API_KEY a submissão guarda o rascunho e não envia email", asy
   assert.equal(s.emails.length, 0);
   assert.equal(s.list.length, 1);
 });
+
+// ---- painel /admin: gestão do que já está publicado
+const pubItem = { id: "p-1", category: "eventos", kind: "Conferência", title: "Conferência Publicada", date: "2027-03-01", dateLabel: "1 mar 2027", location: "Porto", summary: "Resumo", details: "Det", source: "Org", url: "https://e.pt/p1", badge: "Novo", published: true, extra: "mantém" };
+async function adminSetup(list) {
+  resetAccessCache();
+  const s = fake(list); const a = await access(); withCerts(s, a.jwks);
+  const h = { "Cf-Access-Jwt-Assertion": a.jwt };
+  const get = (p) => call(p, { headers: h }, s, aenv);
+  const act = (p, body, extra = {}) => call(p, { method: "POST", headers: { ...h, "content-type": "application/json", ...extra }, body: JSON.stringify(body) }, s, aenv);
+  const rev = async (id) => (await (await get("/admin/api/published")).json()).items.find((x) => x.id === id).rev;
+  return { s, get, act, rev };
+}
+const fields = { title: "Título novo editado", date: "2027-04-01", dateLabel: "1 abr 2027", deadline: "", location: "Lisboa", summary: "Novo resumo", details: "Novos detalhes", source: "Outra Org", url: "https://e.pt/novo", badge: "" };
+
+test("/admin/api/published lista só publicadas", async () => {
+  const { get } = await adminSetup([pubItem, draft]);
+  const l = await (await get("/admin/api/published")).json();
+  assert.deepEqual(l.items.map((x) => x.id), ["p-1"]);
+  assert.ok(l.items[0].rev);
+});
+
+test("remover apaga a entrada com mensagem clara", async () => {
+  const { s, act, rev } = await adminSetup([pubItem, draft]);
+  const r = await act("/admin/api/remove", { id: "p-1", rev: await rev("p-1") });
+  assert.equal(r.status, 200);
+  assert.deepEqual(s.list.map((x) => x.id), ["x-1"]);
+  assert.match(s.puts.at(-1), /^Remove do painel \(eu@example\.com\): p-1$/);
+});
+
+test("despublicar mantém a entrada e volta aos rascunhos", async () => {
+  const { s, get, act, rev } = await adminSetup([pubItem]);
+  assert.equal((await act("/admin/api/unpublish", { id: "p-1", rev: await rev("p-1") })).status, 200);
+  assert.equal(s.list[0].published, false);
+  assert.equal(s.list[0].title, pubItem.title);
+  assert.deepEqual((await (await get("/admin/api/list")).json()).items.map((x) => x.id), ["p-1"]);
+  assert.match(s.puts.at(-1), /^Despublica no painel/);
+});
+
+test("editar altera campos, preserva os restantes e remove o prazo vazio", async () => {
+  const { s, act, rev } = await adminSetup([{ ...pubItem, deadline: "2027-02-01" }]);
+  const r = await act("/admin/api/edit", { id: "p-1", rev: await rev("p-1"), fields });
+  assert.equal(r.status, 200);
+  const it = s.list[0];
+  assert.equal(it.title, fields.title); assert.equal(it.url, fields.url); assert.equal(it.published, true);
+  assert.equal(it.extra, "mantém"); assert.ok(!("deadline" in it));
+  assert.match(s.puts.at(-1), /^Edita no painel/);
+});
+
+test("editar valida os campos", async () => {
+  const { s, act, rev } = await adminSetup([pubItem]);
+  const rv = await rev("p-1");
+  assert.equal((await act("/admin/api/edit", { id: "p-1", rev: rv, fields: { ...fields, url: "http://x.pt" } })).status, 400);
+  assert.equal((await act("/admin/api/edit", { id: "p-1", rev: rv, fields: { ...fields, date: "2027-13-40" } })).status, 400);
+  assert.equal((await act("/admin/api/edit", { id: "p-1", rev: rv, fields: { ...fields, title: "abc" } })).status, 400);
+  assert.equal(s.puts.length, 0);
+});
+
+test("entrada inexistente, alterada entretanto ou rascunho: erro claro e nada gravado", async () => {
+  const { s, act, rev } = await adminSetup([pubItem, draft]);
+  const rv = await rev("p-1");
+  const gone = await act("/admin/api/remove", { id: "nao-existe", rev: "x" });
+  assert.equal(gone.status, 404); assert.match((await gone.json()).error, /já não existe/);
+  s.list = s.list.map((x) => (x.id === "p-1" ? { ...x, title: "Alterado por outro" } : x));
+  for (const a of ["remove", "unpublish", "edit"]) {
+    const r = await act("/admin/api/" + a, { id: "p-1", rev: rv, fields });
+    assert.equal(r.status, 409); assert.match((await r.json()).error, /mudou/);
+  }
+  assert.equal((await act("/admin/api/remove", { id: "x-1", rev: "x" })).status, 409); // rascunho não se remove por aqui
+  assert.equal(s.puts.length, 0);
+  assert.equal(s.list.length, 2);
+});
+
+test("novas rotas recusam pedidos sem JWT, origem alheia e corpo inválido", async () => {
+  resetAccessCache();
+  const s = fake([pubItem]);
+  for (const [p, m] of [["/admin/api/published", "GET"], ["/admin/api/remove", "POST"], ["/admin/api/unpublish", "POST"], ["/admin/api/edit", "POST"]])
+    assert.equal((await call(p, { method: m, headers: { "content-type": "application/json" }, body: m === "POST" ? JSON.stringify({ id: "p-1", rev: "x" }) : undefined }, s, aenv)).status, 403, p);
+  const { act } = await adminSetup([pubItem]);
+  assert.equal((await act("/admin/api/remove", { id: "p-1", rev: "x" }, { Origin: "https://evil.example" })).status, 403);
+  assert.equal((await act("/admin/api/remove", { id: "p-1" })).status, 400);
+  assert.equal(s.puts.length, 0);
+});
+
+test("JS do painel tem sintaxe válida", async () => {
+  const { get } = await adminSetup([]);
+  const js = await (await get("/admin/app.js")).text();
+  assert.doesNotThrow(() => new Function(js));
+});

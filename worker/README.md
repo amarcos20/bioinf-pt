@@ -49,6 +49,16 @@ Configuração (uma vez, na conta Cloudflare; gratuito até 50 utilizadores):
 
 Se quiseres deixar de receber emails, apaga os segredos `RESEND_API_KEY` e `OWNER_EMAIL`: o Worker passa a guardar só o rascunho e a revisão faz-se no painel.
 
+### Gerir o que já está publicado
+
+O separador **Publicado** do painel lista as entradas com `published: true`, filtráveis por categoria (eventos, formações, notícias, bolsas, carreiras), com data/prazo e link para a fonte. Cada entrada tem:
+
+- **Editar**: formulário com título, data, texto da data, prazo, local, resumo, detalhes, fonte, URL e badge. Guardar faz commit («Edita no painel (email): id»).
+- **Despublicar**: põe `published: false`; sai do site, fica guardada e volta ao separador Rascunhos («Despublica no painel (email): id»).
+- **Remover**: apaga a entrada, depois de confirmação com o título («Remove do painel (email): id»).
+
+Rotas, todas sob `/admin/api/` e com o mesmo JWT da Cloudflare Access: `GET published`, `POST edit`, `POST unpublish`, `POST remove`. Antes de gravar, o Worker relê `data/items.json` e usa o SHA atual; cada pedido leva a impressão digital (`rev`) da entrada vista no painel. Se a entrada já não existir (404) ou tiver mudado entretanto (409), o painel mostra o erro e não grava nada. Sem novos segredos nem variáveis.
+
 ## Testes
 
 ```bash
