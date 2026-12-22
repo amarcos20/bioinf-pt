@@ -47,6 +47,7 @@ O Bioinf.pt agrega e organiza informação pública. Cada entrada aponta para a 
 - EmbeddingGemma for Biomedicine junta imagem médica, texto clínico e single-cell (dez 2026, Online): https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed
 - European Bioinformatics League 2027 (antiga Liga Portuguesa de Bioinformática) (21 dez 2026 – 21 abr 2027, Online + Braga): https://eubl.org/
 - Bolsas de doutoramento em Portugal: o concurso da FCT e os das instituições (Guia permanente, Portugal · Online): https://www.fct.pt/
+- TESTE apagar (10 jan 2027, Online): https://www.bioinf.pt
 - Bioinformatics in Health Sciences (18.ª edição) (8–26 fev 2027, Braga · Presencial): https://www.med.uminho.pt/en/Post-Graduation/courses/bioinf
 - BIOSTEC 2027 (inclui BIOINFORMATICS 2027) (19–21 fev 2027, Valletta, Malta · Presencial): https://biostec.scitevents.org/
 - Introduction to RNA-seq and functional interpretation (EMBL-EBI) (22–26 fev 2027, Online): https://www.ebi.ac.uk/training/events/introduction-rna-seq-and-functional-interpretation-2027/
