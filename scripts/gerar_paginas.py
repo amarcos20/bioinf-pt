@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE_URL = seo.BASE_URL  # domínio público (igual a ALLOWED_ORIGINS em worker/wrangler.toml)
 base = (ROOT / "scripts" / "base.html").read_text(encoding="utf-8")
 
+# rodapé: o da página inicial é o único original, para todas as páginas ficarem iguais
+RODAPE_MARCA = "<!-- rodapé: copiado de index.html por gerar_paginas.py -->"
+_rodape = re.search(r"<footer>.*?</footer>", (ROOT / "index.html").read_text(encoding="utf-8"), re.S)
+if not _rodape or RODAPE_MARCA not in base:
+    sys.exit("ERRO: falta o <footer> em index.html ou a marca do rodapé em scripts/base.html")
+base = base.replace(RODAPE_MARCA, _rodape.group(0).replace("<footer>", '<footer class="footer">', 1), 1)
+
 PAGES = {
     "eventos.html": ("eventos", "Eventos", "Conferências, encontros e competições da comunidade em Portugal."),
     "formacoes.html": ("formacoes", "Formações", "Licenciaturas e mestrados em bioinformática em Portugal, e workshops e escolas para aprender na prática."),
