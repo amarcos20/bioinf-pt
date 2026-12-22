@@ -40,7 +40,6 @@ O Bioinf.pt agrega e organiza informação pública. Cada entrada aponta para a 
 - AlphaGenome 2 prevê o efeito de variantes de DNA por tipo celular (11 nov 2026, Online): https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/
 - Isomorphic Labs levanta 5 mil milhões de dólares (17 nov 2026, Londres · Online): https://www.rdworldonline.com/isomorphic-labs-raises-5-billion-in-biotechs-biggest-venture-round/
 - Google DeepMind abre o CellGemma, modelo que prevê respostas celulares a fármacos (1 dez 2026, Online): https://deepmind.google/models/gemma/cellgemma/
-- Novidades de ciência e tecnologia para seguir no Observador (Referência contínua, Online): https://observador.pt/
 - Onde encontrar vagas de investigação em Portugal: EURAXESS e concursos FCT (Guia permanente, Portugal · Online): https://euraxess.ec.europa.eu/jobs/478502
 - AlphaFold Kinome prevê que cinases fosforilam cada proteína (10 dez 2026, Online): https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
 - Anthropic lança Claude Conjectures, catálogo aberto de hipóteses em biologia (17 dez 2026, Online): https://www.anthropic.com/conjectures
