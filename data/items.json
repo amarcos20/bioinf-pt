@@ -286,5 +286,22 @@
     "summary": "O concurso geral de bolsas de doutoramento da FCT abre todos os anos, em 2026 entre 2 e 31 de março, e há ainda concursos próprios de universidades e institutos. Este guia aponta para as fontes oficiais.",
     "title": "Bolsas de doutoramento em Portugal: o concurso da FCT e os das instituições",
     "url": "https://www.fct.pt/"
+  },
+  {
+    "id": "4th-edition-of-course-on-computational-bioscienc-3nks",
+    "category": "eventos",
+    "kind": "Conferência",
+    "title": "4th Edition of Course on Computational Biosciences",
+    "date": "2027-02-02",
+    "dateLabel": "2–4 fev 2027",
+    "location": "Coimbra · Presencial",
+    "summary": "Curso presencial de três dias sobre biociências computacionais com sistemas de computação avançada, com módulos de ómicas, modelação molecular e HPC. Destina-se a investigadores e profissionais das ciências da vida interessados em bioinformática e biologia computacional.",
+    "details": "Curso presencial de três dias sobre biociências computacionais com sistemas de computação avançada, com módulos de ómicas, modelação molecular e HPC. Destina-se a investigadores e profissionais das ciências da vida interessados em bioinformática e biologia computacional.\n\nTipo: Conferência. Inscrições até 19 jan 2027. Modalidade: Presencial.",
+    "source": "Centro Nacional de Computação Avançada (CNCA) / ACNCA",
+    "url": "https://indico.acnca.pt/event/46/",
+    "deadline": "2027-01-19",
+    "published": false,
+    "submitted": true,
+    "addedAt": "2026-12-22T21:12:45"
   }
 ]
